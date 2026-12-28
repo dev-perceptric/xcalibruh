@@ -14,7 +14,7 @@ import { adminClient } from "./supabase/server";
 //
 // Settings (all optional):
 //   NURTURE_START      only workspaces made on or after this time get them (default 2026-12-28)
-//   NURTURE_REPLY_TO   where replies go (default hello@xcalibruh.com)
+//   NURTURE_REPLY_TO   where replies go (default support@xcalibruh.com)
 //   NURTURE_SIGN_NAME  a person to show on the help email ("Sam Reed"), with NURTURE_SIGN_ROLE under it
 //   NURTURE_OFF=1      stops them
 
@@ -24,7 +24,7 @@ const AWAY_EVERY = 90 * DAY;
 const PER_RUN = 50;
 
 const start = () => process.env.NURTURE_START?.trim() || "2026-12-28T00:00:00Z";
-const replyTo = () => process.env.NURTURE_REPLY_TO?.trim() || "hello@xcalibruh.com";
+const replyTo = () => process.env.NURTURE_REPLY_TO?.trim() || "support@xcalibruh.com";
 const signer = (): Sign | null => {
   const name = process.env.NURTURE_SIGN_NAME?.trim();
   return name ? { name, role: process.env.NURTURE_SIGN_ROLE?.trim() || "Xcalibruh" } : null;

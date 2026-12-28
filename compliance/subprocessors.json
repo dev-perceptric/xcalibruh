@@ -26,6 +26,18 @@
       "active": true
     },
     {
+      "id": "purelymail",
+      "name": "Purelymail",
+      "purpose": "Sending account and alert emails",
+      "data": "The email address and name of the person written to, and the email itself",
+      "location": "Not set yet",
+      "transfer": "",
+      "dpa": "",
+      "dpa_note": "None signed yet",
+      "since": "2026-12-28",
+      "active": true
+    },
+    {
       "id": "anthropic",
       "name": "Anthropic, PBC",
       "purpose": "AI writing and the posting agent",

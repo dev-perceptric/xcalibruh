@@ -10,4 +10,5 @@ f=$DIR/backups/$(date -u +%Y-%m-%d-%H%M%S).dump
 dc exec -T db pg_dump -U supabase_admin -d postgres -Fc > "$f.part" || { rm -f "$f.part"; die "the backup failed"; }
 [ "$(stat -c %s "$f.part")" -gt 20000 ] || { rm -f "$f.part"; die "the backup is empty"; }
 mv "$f.part" "$f"
-find "$DIR/backups" -name '*.dump' -mtime +7 -delete
+# 6 days here and a nightly run make 7 at most, which the privacy policy promises.
+find "$DIR/backups" -name '*.dump' -mmin +8640 -delete

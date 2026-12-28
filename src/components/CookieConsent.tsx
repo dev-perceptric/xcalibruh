@@ -107,3 +107,10 @@ export function CookieConsent() {
 
 /** Opens the banner again, with the choices shown (for a "Cookie settings" link). */
 export const openCookieSettings = () => window.dispatchEvent(new Event("cb-consent-open"));
+
+/** The same, as a button for pages rendered on the server. */
+export const CookieSettings = () => (
+  <Button variant="ghost" size="sm" onClick={openCookieSettings}>
+    Cookie settings
+  </Button>
+);

@@ -1,7 +1,7 @@
 // What Xcalibruh keeps and for how long, and the order a workspace is deleted in. Free of Supabase so tests run it.
 // - Sign-in states last 1 hour, closed Inbox items 180 days, agent chats 365 days after their last message, finished
-//   jobs and server errors 2 days. Backups hold a copy up to 5 days longer
-//  , so a removed channel is gone everywhere within 7 days. The hourly upkeep deletes what's older (prune.ts).
+//   jobs and server errors 2 days. Backups hold a copy up to 7 days longer
+//   (ops/backup.sh). The privacy policy (src/app/privacy) shows these times. The hourly upkeep deletes what's older (prune.ts).
 // - Deleting a workspace cancels its subscription first (a failure retries the job, so nobody is billed for a workspace
 //   that's gone), then ends every channel's access on its network (best effort: one failure never stops the rest),
 //   then deletes its files, and only then its rows, which takes everything else with them.

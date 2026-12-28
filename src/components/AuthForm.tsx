@@ -434,6 +434,14 @@ export function AuthForm({ mode, next, email, notice, google: googleOn = false, 
           </form>
         </>
       )}
+      {mode === "signup" && !policiesPublished() ? (
+        <p className="mt-3 text-[13px] text-muted">
+          How we handle your data:{" "}
+          <Link href="/privacy" target="_blank" className={`${footLink} ${TOUCH_LINK}`}>
+            Privacy Policy
+          </Link>
+        </p>
+      ) : null}
       {mode === "reset" ? null : (
         <p className="mt-5 text-[14px] text-muted max-sm:mt-2">
           {mode === "mfa" ? (
