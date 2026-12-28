@@ -71,7 +71,7 @@ export function ChannelsView({ channels, ready, error, brands = [] }: { channels
                   title={c.name}
                   sub={<span className="block truncate">{c.username ? `@${c.username}` : "X"}</span>}
                 >
-                  {mixed ? <span className="mr-2 hidden text-[12px] text-muted sm:block">{brandName(c.brand_id)}</span> : null}
+                  {mixed ? <span className="mr-2 hidden text-[13px] text-muted sm:block">{brandName(c.brand_id)}</span> : null}
                   {c.status === "reconnect" ? (
                     <Button variant="danger" size="sm" onClick={() => connect()}>
                       <RefreshCw /> Reconnect
@@ -96,13 +96,13 @@ export function ChannelsView({ channels, ready, error, brands = [] }: { channels
               ))}
             </Rows>
           ) : (
-            <p className="rounded-lg bg-panel px-4 py-6 text-center text-[13px] text-muted shadow-card">No matches</p>
+            <p className="rounded-lg bg-panel px-4 py-6 text-center text-[14px] text-muted shadow-card">No matches</p>
           )}
         </section>
       ) : (
         <section className="flex flex-col items-start gap-5">
           <NetworkLogo id="x" size={32} />
-          <h2 className="text-[22px] leading-[1.15] font-medium tracking-[-0.025em] text-balance">
+          <h2 className="text-[30px] leading-[1.15] text-balance">
             Connect your X account. <span className="text-muted">Post to it from the calendar.</span>
           </h2>
           <ConnectX ready={ready}>Connect X account</ConnectX>

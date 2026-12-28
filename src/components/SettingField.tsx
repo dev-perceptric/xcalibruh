@@ -16,7 +16,7 @@ export function SettingField({ f, value, locked = false, onChange }: { f: Networ
     const now = value || f.initial!;
     const to = (on: boolean) => f.options!.find((o) => ["on", "yes"].includes(o.value) === on)?.value;
     return (
-      <div className="flex min-h-9 items-center gap-2 text-[13px]">
+      <div className="flex min-h-9 items-center gap-2 text-[14px]">
         <span className="flex shrink-0 text-muted [&_svg]:size-4">{icon}</span>
         <span className="min-w-0 flex-1 text-body">{f.label}</span>
         <Switch on={["on", "yes"].includes(now)} label={f.label} disabled={locked || f.options!.length < 2} onChange={(on) => onChange(to(on) ?? now)} />
@@ -37,7 +37,7 @@ export function SettingField({ f, value, locked = false, onChange }: { f: Networ
     );
   const len = [...value].length;
   return (
-    <Field label={label} icon={icon} aside={f.max ? <span className={`text-[12px] tabular-nums ${len > f.max ? "text-danger" : "text-muted"}`}>{len} / {f.max}</span> : null}>
+    <Field label={label} icon={icon} aside={f.max ? <span className={`text-[13px] tabular-nums ${len > f.max ? "text-danger" : "text-muted"}`}>{len} / {f.max}</span> : null}>
       <Input aria-label={f.label} value={value} readOnly={locked} placeholder={f.placeholder} onChange={(e) => onChange(e.target.value)} />
     </Field>
   );

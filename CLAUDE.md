@@ -3,14 +3,18 @@
 Write, schedule and measure posts on X from one calendar. Next.js and Supabase. It posts to X and nothing else.
 
 ## Look
-- Inter 13px, a 4px grid, plain grays for text. A light gray shell (`shell`) holds the sidebar, and the page is one white raised panel with a header bar (`Page`).
-- Corners grow with the size of the thing: 6px tags, 8px inputs, 12px cards and menus, 16px dialogs. Buttons, chips and switches are pills. Raised things have a ring shadow, not a border.
-- The one primary action is a dark gray pill (`brand`) with white text. Yellow (`signal`) is the one accent, always a fill with ink on it: never yellow text or icons.
+- Warm paper, near-black ink, hairlines and one blue (`signal`), all from the tokens in `globals.css`. Blue marks the one thing that's on, live or chosen. Red, amber and green only tell a state.
+- Newsreader (`font-serif font-light`) for titles and big numbers, Inter 14px for everything you read or press, IBM Plex Mono for counts, times, keys and state words.
+- Screens are flat and split by hairlines, with a small plus (`.plus`) where two cross. Only cards, menus and dialogs have a shadow. Buttons are pills; the one primary action is ink and turns blue on hover. State marks are squares.
+- Texture is made of pixels: the 4px dither (`.px-fill`, `Dither.tsx`), fields of plus marks (`PixelField`), meters of 6px blocks (`Meter`), a dashed blue marker for what's selected (`.dash-l`, `.dash-b`).
+- Drawings are the blocky line figures in `hairlineFigures.ts`, from our copy of Hairline in `src/vendor/hairline`. One for each empty screen, never as decoration on a busy one.
+- Things move in steps, about 16 a second (`src/lib/pixels.ts`), stop when off screen and rest with reduced motion. Nothing you do all day waits for an animation.
+- The homepage is `src/app/page.tsx` with `src/components/home`. Its CSS is scoped under `.home`. Prices come from `plans.ts`, and it only says what the app does today.
+- In a CSS file, don't give a rule both values and nested rules: the build has dropped the values.
 - Use the shared parts in `src/components/ui.tsx`, `Overlay.tsx`, `Select.tsx` and `Dialogs.tsx`. No `<select>`, `window.prompt`, `window.confirm` or `window.alert`.
 - A screen has one primary action; its variants sit in the arrow beside it (`SplitButton`). A row shows at most one button, and the rest go in its "..." menu.
 - An icon with no word beside it always has a tooltip and a label (`IconButton`).
 - A published post shows as it looks on X (`network/NetworkPage.tsx`). Everything on it is real. "Go viral" (`viral.ts`) is the one exception: made up for fun, says so, and stays in that person's browser.
-- A new look is planned. Keep components on the tokens in `globals.css`, so it's a change of tokens and shared parts.
 
 ## Words
 - People read "X account"; the code, the database and the API say "channel".

@@ -92,7 +92,7 @@ export function MediaView({ files, ai = false }: { files: File[]; ai?: boolean }
   );
   const shown = files.length || gens.pending.length;
   return (
-    <Page icon={<ImageIcon />} title="Media" count={files.length || undefined} actions={
+    <Page title="Media" count={files.length || undefined} actions={
         shown ? (
           <>
             {files.length > 8 ? (
@@ -141,7 +141,7 @@ export function MediaView({ files, ai = false }: { files: File[]; ai?: boolean }
                     </IconButton>
                   </span>
                 </div>
-                <figcaption className="flex items-center gap-2 border-t border-line px-3 py-2 text-[12px]">
+                <figcaption className="flex items-center gap-2 border-t border-line px-3 py-2 text-[13px]">
                   <span className="min-w-0 flex-1 truncate">{f.name}</span>
                   <span className="text-faint tabular-nums">{mb(f.size)}</span>
                 </figcaption>

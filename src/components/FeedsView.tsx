@@ -157,7 +157,7 @@ function FeedDialog({ feed, channels, brands, brandId, onClose, onDone }: { feed
         {mine.length ? (
           <MultiSelect<string> ariaLabel="X accounts" noun={["X account", "X accounts"]} placeholder="Pick X accounts" values={picked} onChange={setPicked} options={mine.map((c) => ({ value: c.id, label: c.name, icon: <NetworkLogo id={c.network} size={14} /> }))} />
         ) : (
-          <span className="text-[12px] text-muted">Connect an X account that posts text first</span>
+          <span className="text-[13px] text-muted">Connect an X account that posts text first</span>
         )}
       </Field>
       <Field
@@ -186,7 +186,7 @@ function FeedDialog({ feed, channels, brands, brandId, onClose, onDone }: { feed
           ]}
         />
       </Field>
-      {error ? <p className="text-[12px] text-danger">{error}</p> : null}
+      {error ? <p className="text-[13px] text-danger">{error}</p> : null}
     </Modal>
   );
 }

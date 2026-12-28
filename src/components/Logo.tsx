@@ -1,7 +1,7 @@
 import { NAME, SWORD } from "./logoMarks";
 
 // Xcalibruh's logo: two crossed swords, the X, and the name. The wordmark goes where there's room, the swords alone in
-// small square spaces, the icon on a rounded ink tile. Tones: light for white and gray, dark for ink and photos.
+// small square spaces, the icon on a blue tile. Tones: light for paper, dark for ink and the blue.
 
 type Props = {
   variant?: "wordmark" | "stacked" | "icon";
@@ -26,14 +26,14 @@ export function Logo({ variant = "wordmark", tone = "light", className = "", tit
   if (variant === "icon")
     return (
       <svg viewBox="0 0 48 48" className={`shrink-0 ${className}`} {...a11y}>
-        <rect width="48" height="48" rx="13" className="fill-on-signal" />
+        <rect width="48" height="48" rx="8" className="fill-signal" />
         <g transform="translate(9 9) scale(1.25)">
-          <Swords ink="fill-white" edge="stroke-on-signal" />
+          <Swords ink="fill-white" edge="stroke-signal" />
         </g>
       </svg>
     );
-  const ink = tone === "dark" ? "fill-white" : "fill-on-signal";
-  const edge = tone === "dark" ? "stroke-on-signal" : "stroke-white";
+  const ink = tone === "dark" ? "fill-white" : "fill-ink";
+  const edge = tone === "dark" ? "stroke-ink" : "stroke-canvas";
   return (
     <svg viewBox={variant === "stacked" ? "0 0 24 24" : "0 0 122 24"} className={`shrink-0 ${className}`} {...a11y}>
       <Swords ink={ink} edge={edge} />

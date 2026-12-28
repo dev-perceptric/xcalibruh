@@ -58,7 +58,8 @@ GitHub runs these on every push to `main`. The database tests start their own Po
 | Folder | What's in it |
 |---|---|
 | `src/app` | Pages, API routes |
-| `src/components` | The interface |
+| `src/components` | The interface. `home` is the homepage |
+| `src/vendor/hairline` | Our copy of the line figures |
 | `src/lib` | The rules: posting, billing, teams, AI |
 | `src/lib/providers/x.ts` | Everything that talks to X |
 | `supabase/migrations` | The database |
@@ -68,5 +69,5 @@ GitHub runs these on every push to `main`. The database tests start their own Po
 ## What's next
 
 1. Post through Post for Me, so people can connect X without us having our own X app.
-2. The new look, for the website and the app.
-3. Hosting, the domain and live keys.
+2. Hosting, the domain and live keys.
+3. Terms and privacy pages. Sign-up links to them.

@@ -5,7 +5,7 @@ import { sessionClaims } from "./lib/jwt";
 
 // Keeps the Supabase session fresh and sends signed-out people to /login. Invites, review links and report links open
 // signed out. /mfa and /mfa/setup need a session at any level; getCtx (src/lib/session.ts)
-// decides who has to go there.
+// decides who has to go there. The homepage is for people who are signed out; everyone else lands on their calendar.
 const OPEN = ["/login", "/signup", "/reset", "/auth/", "/secure/", "/l/", "/invite/", "/review/", "/r/", "/.well-known/"];
 
 const HOME = "/calendar";
@@ -49,14 +49,14 @@ export async function proxy(request: NextRequest) {
   // so a page doesn't wait on a round trip to Supabase Auth.
   const user = await sessionClaims(sb);
   const path = request.nextUrl.pathname;
-  const open = OPEN.some((p) => path === p || path.startsWith(p));
+  const open = path === "/" || OPEN.some((p) => path === p || path.startsWith(p));
   if (!user && !open) {
     const url = publicUrl("/login", request.headers);
     // An app's sign-in request (OAuth) comes back here after logging in, with all its parameters.
     url.search = path === "/oauth/authorize" ? `?next=${encodeURIComponent(path + request.nextUrl.search)}` : "";
     return NextResponse.redirect(url);
   }
-  if (user && (path === "/login" || path === "/signup")) {
+  if (user && (path === "/" || path === "/login" || path === "/signup")) {
     const url = publicUrl(safeNext(request.nextUrl.searchParams.get("next")), request.headers);
     return NextResponse.redirect(url);
   }

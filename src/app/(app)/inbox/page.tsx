@@ -1,4 +1,3 @@
-import { Inbox } from "lucide-react";
 import { LinkButton, Page } from "@/components/ui";
 import { ToolIntro } from "@/components/ToolIntro";
 import { InboxView } from "@/components/InboxView";
@@ -18,7 +17,7 @@ export default async function InboxPage() {
   const any = await hasItems(ctx.workspaceId, ids);
   if (!any)
     return (
-      <Page icon={<Inbox />} title="Inbox">
+      <Page title="Inbox">
         <ToolIntro
           figure="basket"
           title="Answer comments and messages"
@@ -29,7 +28,7 @@ export default async function InboxPage() {
     );
   const [threads, errors] = await Promise.all([listThreads(ctx.workspaceId, { status: "open", channelIds: ids }), inboxErrors(channels.map((c) => c.id))]);
   return (
-    <Page icon={<Inbox />} title="Inbox" flush>
+    <Page title="Inbox" flush>
       <InboxView channels={channels} errors={errors} initial={threads} />
     </Page>
   );
