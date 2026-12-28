@@ -1,0 +1,29 @@
+# Sends each Supabase path to its service. Traefik in front does HTTPS.
+{
+	auto_https off
+	admin off
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	# Files people upload are shown as files, never run as pages.
+	header X-Content-Type-Options nosniff
+	header /storage/v1/* Content-Security-Policy "default-src 'none'; media-src 'self'; img-src 'self'; style-src 'unsafe-inline'; sandbox"
+
+	handle_path /auth/v1/* {
+		reverse_proxy auth:9999
+	}
+	handle_path /rest/v1/* {
+		reverse_proxy rest:3000
+	}
+	handle_path /storage/v1/* {
+		reverse_proxy storage:5000 {
+			header_up X-Forwarded-Prefix /storage/v1
+		}
+	}
+	handle {
+		respond 404
+	}
+}

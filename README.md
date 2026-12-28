@@ -42,6 +42,27 @@ To connect an X account, use one of these:
 
 The app also runs the posting jobs. Set `RUN_JOBS=0` on a copy that should only serve pages.
 
+## Hosting
+
+One server with Docker and a Traefik that already gives other apps their HTTPS. Point `@`, `www` and `db` of the domain at it (A records), then, on the server:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dev-perceptric/xcalibruh/main/ops/setup.sh -o xcalibruh-setup.sh
+```
+
+```bash
+sudo bash xcalibruh-setup.sh
+```
+
+It asks for the Post for Me key and a mailbox (both can wait), makes every other secret itself, and starts the app with its own database in `/docker/xcalibruh`. Run it again any time to add what you skipped. Another domain: `sudo DOMAIN=example.com bash xcalibruh-setup.sh`.
+
+- **Updates:** a push to `main` goes live by itself within about 10 minutes, once GitHub's checks pass. If the new version doesn't start, the one before comes back. New files in `supabase/migrations` run on their own. The log is `/docker/xcalibruh/deploy.log`.
+- **Other keys** (AI, Stripe): add them to `/docker/xcalibruh/app.env`, then run setup again.
+- **Without a mailbox** sign-ups are closed, except the one account setup makes for you.
+- **Backups:** the database, every night and before each update, 7 days, in `/docker/xcalibruh/backups`. They're on the same server and don't include uploaded files, so copy them elsewhere before launch. Keep a copy of `/docker/xcalibruh/.env` in a password manager too: without its `TOKEN_KEY` the saved X sign-ins can't be read.
+
+`ops/docker-compose.yml` already has the settings in the next section.
+
 ## Supabase Auth settings
 
 - **Sign-in emails:** point the mail templates at `APP_URL/email-templates/<name>.html` (`confirmation`, `magic-link`, `recovery`, `invite`, `email-change`, `reauthentication`).
@@ -66,6 +87,7 @@ GitHub runs these on every push to `main`. The database tests start their own Po
 | `src/lib` | The rules: posting, billing, teams, AI |
 | `src/lib/providers` | Everything that talks to X: `x.ts` directly, `postforme.ts` through Post for Me |
 | `supabase/migrations` | The database |
+| `ops` | Hosting: setup, updates, backups |
 | `packages` | The JavaScript client, the command line tool and the MCP connector |
 | `claude-plugin` | The plugin for Claude |
 

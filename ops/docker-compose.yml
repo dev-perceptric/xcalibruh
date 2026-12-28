@@ -1,0 +1,202 @@
+# Xcalibruh on one server, behind a Traefik that's already there. ops/setup.sh starts it and writes the values.
+# Everything is this project's own: no container, volume or database is shared with another app on the server.
+# No port is published. Only the app and the API gateway are on Traefik's network; the database never is. Their names
+# start with "xcalibruh-" because names on that network are shared with other apps.
+name: xcalibruh
+
+x-common: &common
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  db:
+    <<: *common
+    image: supabase/postgres:17.6.1.136
+    mem_limit: 2g
+    command: postgres -c config_file=/etc/postgresql/postgresql.conf -c log_min_messages=fatal
+    environment:
+      POSTGRES_HOST: /var/run/postgresql
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXP: 3600
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - db-config:/etc/postgresql-custom
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  auth:
+    <<: *common
+    image: supabase/gotrue:v2.200.0
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: 9999
+      API_EXTERNAL_URL: https://${API_DOMAIN}/auth/v1
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${POSTGRES_PASSWORD}@db:5432/postgres
+      GOTRUE_SITE_URL: https://${DOMAIN}
+      GOTRUE_URI_ALLOW_LIST: https://${DOMAIN}/**
+      GOTRUE_JWT_SECRET: ${JWT_SECRET}
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_EXP: 3600
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      # Sign-ups always confirm their address. Without email they're closed, or anyone could sign up as someone else.
+      GOTRUE_MAILER_AUTOCONFIRM: "false"
+      GOTRUE_DISABLE_SIGNUP: ${SIGNUPS_CLOSED}
+      GOTRUE_PASSWORD_MIN_LENGTH: 8
+      GOTRUE_MFA_TOTP_ENROLL_ENABLED: "true"
+      GOTRUE_MFA_TOTP_VERIFY_ENABLED: "true"
+      GOTRUE_HOOK_PASSWORD_VERIFICATION_ATTEMPT_ENABLED: "true"
+      GOTRUE_HOOK_PASSWORD_VERIFICATION_ATTEMPT_URI: pg-functions://postgres/public/hook_password_verification_attempt
+      GOTRUE_HOOK_MFA_VERIFICATION_ATTEMPT_ENABLED: "true"
+      GOTRUE_HOOK_MFA_VERIFICATION_ATTEMPT_URI: pg-functions://postgres/public/hook_mfa_verification_attempt
+      GOTRUE_SMTP_HOST: ${SMTP_HOST}
+      GOTRUE_SMTP_PORT: ${SMTP_PORT}
+      GOTRUE_SMTP_USER: ${SMTP_USER}
+      GOTRUE_SMTP_PASS: ${SMTP_PASS}
+      GOTRUE_SMTP_ADMIN_EMAIL: ${SMTP_USER}
+      GOTRUE_SMTP_SENDER_NAME: Xcalibruh
+      GOTRUE_MAILER_OTP_LENGTH: 6
+      GOTRUE_MAILER_OTP_EXP: 3600
+      GOTRUE_MAILER_TEMPLATES_CONFIRMATION: https://${DOMAIN}/email-templates/confirmation.html
+      GOTRUE_MAILER_SUBJECTS_CONFIRMATION: Confirm your email for Xcalibruh
+      GOTRUE_MAILER_TEMPLATES_MAGIC_LINK: https://${DOMAIN}/email-templates/magic-link.html
+      GOTRUE_MAILER_SUBJECTS_MAGIC_LINK: "{{ .Token }} is your Xcalibruh sign-in code"
+      GOTRUE_MAILER_TEMPLATES_RECOVERY: https://${DOMAIN}/email-templates/recovery.html
+      GOTRUE_MAILER_SUBJECTS_RECOVERY: Reset your Xcalibruh password
+      GOTRUE_MAILER_TEMPLATES_INVITE: https://${DOMAIN}/email-templates/invite.html
+      GOTRUE_MAILER_SUBJECTS_INVITE: You're invited to Xcalibruh
+      GOTRUE_MAILER_TEMPLATES_EMAIL_CHANGE: https://${DOMAIN}/email-templates/email-change.html
+      GOTRUE_MAILER_SUBJECTS_EMAIL_CHANGE: Confirm your new Xcalibruh email
+      GOTRUE_MAILER_TEMPLATES_REAUTHENTICATION: https://${DOMAIN}/email-templates/reauthentication.html
+      GOTRUE_MAILER_SUBJECTS_REAUTHENTICATION: "{{ .Token }} is your Xcalibruh security code"
+
+  rest:
+    <<: *common
+    image: postgrest/postgrest:v14.18
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${POSTGRES_PASSWORD}@db:5432/postgres
+      PGRST_DB_SCHEMAS: public,storage
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${JWT_SECRET}
+      PGRST_DB_USE_LEGACY_GUCS: "false"
+      # Without this, anyone can read the list of tables.
+      PGRST_OPENAPI_MODE: disabled
+
+  storage:
+    <<: *common
+    image: supabase/storage-api:v1.112.8
+    depends_on: { db: { condition: service_healthy }, rest: { condition: service_started } }
+    environment:
+      ANON_KEY: ${ANON_KEY}
+      SERVICE_KEY: ${SERVICE_ROLE_KEY}
+      POSTGREST_URL: http://rest:3000
+      PGRST_JWT_SECRET: ${JWT_SECRET}
+      AUTH_JWT_SECRET: ${JWT_SECRET}
+      DATABASE_URL: postgres://supabase_storage_admin:${POSTGRES_PASSWORD}@db:5432/postgres
+      # The largest, for account exports. Each bucket has its own smaller limit in the database.
+      FILE_SIZE_LIMIT: 21474836480
+      STORAGE_BACKEND: file
+      FILE_STORAGE_BACKEND_PATH: /var/lib/storage
+      TENANT_ID: stub
+      REGION: stub
+      GLOBAL_S3_BUCKET: stub
+      ENABLE_IMAGE_TRANSFORMATION: "false"
+      REQUEST_ALLOW_X_FORWARDED_PATH: "true"
+    volumes:
+      - files:/var/lib/storage
+
+  # Supabase's three services at one address (API_DOMAIN).
+  xcalibruh-api:
+    <<: *common
+    image: caddy:2.10-alpine
+    depends_on: [auth, rest, storage]
+    environment:
+      CADDY_VERSION: ${CADDY_VERSION:-}
+    volumes:
+      - ./src/ops/Caddyfile:/etc/caddy/Caddyfile:ro
+    networks: [default, edge]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${TRAEFIK_NETWORK}
+      traefik.http.routers.xcalibruh-api.rule: Host(`${API_DOMAIN}`)
+      traefik.http.routers.xcalibruh-api.entrypoints: ${TRAEFIK_ENTRY}
+      traefik.http.routers.xcalibruh-api.tls: "true"
+      traefik.http.routers.xcalibruh-api.tls.certresolver: ${TRAEFIK_RESOLVER}
+      traefik.http.routers.xcalibruh-api.service: xcalibruh-api
+      traefik.http.services.xcalibruh-api.loadbalancer.server.port: "80"
+
+  xcalibruh-web:
+    <<: *common
+    image: xcalibruh-web:latest
+    mem_limit: 2g
+    build:
+      context: ./src
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-}
+        NEXT_PUBLIC_SUPABASE_URL: https://${API_DOMAIN}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${ANON_KEY}
+    depends_on: [xcalibruh-api]
+    # The keys you add by hand (Post for Me, AI, Stripe). Every name is in .env.example.
+    env_file: [app.env]
+    environment:
+      HOSTNAME: 0.0.0.0
+      APP_URL: https://${DOMAIN}
+      SITE_URL: https://${DOMAIN}
+      NEXT_PUBLIC_SUPABASE_URL: https://${API_DOMAIN}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${ANON_KEY}
+      SUPABASE_SERVICE_ROLE_KEY: ${SERVICE_ROLE_KEY}
+      SUPABASE_JWT_SECRET: ${JWT_SECRET}
+      TOKEN_KEY: ${TOKEN_KEY}
+      SELF_IPS: ${SELF_IPS}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASS: ${SMTP_PASS}
+      ALERT_FROM: Xcalibruh <${SMTP_USER}>
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 60s
+    networks: [default, edge]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${TRAEFIK_NETWORK}
+      traefik.http.routers.xcalibruh.rule: Host(`${DOMAIN}`) || Host(`www.${DOMAIN}`)
+      traefik.http.routers.xcalibruh.entrypoints: ${TRAEFIK_ENTRY}
+      traefik.http.routers.xcalibruh.tls: "true"
+      traefik.http.routers.xcalibruh.tls.certresolver: ${TRAEFIK_RESOLVER}
+      traefik.http.routers.xcalibruh.middlewares: xcalibruh-www
+      traefik.http.routers.xcalibruh.service: xcalibruh
+      traefik.http.routers.xcalibruh-http.rule: Host(`${DOMAIN}`) || Host(`www.${DOMAIN}`)
+      traefik.http.routers.xcalibruh-http.entrypoints: ${TRAEFIK_HTTP}
+      traefik.http.routers.xcalibruh-http.middlewares: xcalibruh-https
+      traefik.http.routers.xcalibruh-http.service: xcalibruh
+      traefik.http.middlewares.xcalibruh-https.redirectscheme.scheme: https
+      traefik.http.middlewares.xcalibruh-https.redirectscheme.permanent: "true"
+      traefik.http.middlewares.xcalibruh-www.redirectregex.regex: ^https://www\.(.*)
+      traefik.http.middlewares.xcalibruh-www.redirectregex.replacement: https://$${1}
+      traefik.http.middlewares.xcalibruh-www.redirectregex.permanent: "true"
+      traefik.http.services.xcalibruh.loadbalancer.server.port: "3000"
+
+volumes:
+  db-data:
+  db-config:
+  files:
+
+networks:
+  default:
+  edge:
+    external: true
+    name: ${TRAEFIK_NETWORK}
