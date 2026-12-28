@@ -106,7 +106,8 @@ const SECTIONS: LegalSection[] = [
           rows={[
             ["OVHcloud", "Servers for the app, the database and your files"],
             ["Post for Me", "X sign-in, posting and results"],
-            ["Purelymail", "Sending email"],
+            ["Amazon Web Services", "Sending email"],
+            ["Purelymail", "The mailbox you write to us at"],
             ["Stripe", "Payments, if you buy a plan"],
             ["Anthropic", "AI writing and the agent, if you use them"],
             ["fal.ai", "AI pictures and videos, if you use them"],

@@ -66,7 +66,8 @@ It asks for the Post for Me key and a mailbox (both can wait), makes every other
 
 ## Supabase Auth settings
 
-- **Sign-in emails:** point the mail templates at `APP_URL/email-templates/<name>.html` (`confirmation`, `magic-link`, `recovery`, `invite`, `email-change`, `reauthentication`).
+- **Email through Claritia**, our own email service: once the app is live, `sudo bash /docker/xcalibruh/src/ops/emails.sh`. It makes the key, lists the DNS records and switches the app and sign-in over. `off` at the end goes back to the mailbox. About $0.10 per 1,000 emails (check).
+- **Sign-in emails** without it: point the mail templates at `APP_URL/email-templates/<name>.html` (`confirmation`, `magic-link`, `recovery`, `invite`, `email-change`, `reauthentication`).
 - **Limits on guessing:** turn on the password hook `pg-functions://postgres/public/hook_password_verification_attempt` and the two-factor hook `pg-functions://postgres/public/hook_mfa_verification_attempt`.
 - **Redirects:** allow `APP_URL/**`.
 

@@ -26,10 +26,21 @@
       "active": true
     },
     {
-      "id": "purelymail",
-      "name": "Purelymail",
+      "id": "aws",
+      "name": "Amazon Web Services, Inc.",
       "purpose": "Sending account and alert emails",
       "data": "The email address and name of the person written to, and the email itself",
+      "location": "United States (Ohio)",
+      "transfer": "",
+      "dpa": "https://aws.amazon.com/service-terms/",
+      "since": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "purelymail",
+      "name": "Purelymail",
+      "purpose": "The mailbox for emails you write to us",
+      "data": "Your email address and what you write to us",
       "location": "Not set yet",
       "transfer": "",
       "dpa": "",
