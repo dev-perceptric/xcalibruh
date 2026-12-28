@@ -108,7 +108,8 @@ if ! grep -q '^POSTFORME_API_KEY=.' "$DIR/app.env"; then
     say "the key works"
   fi
 fi
-if [ -z "$(get SMTP_PASS)" ]; then
+# Emails through Claritia (ops/emails.sh) need no mailbox here.
+if [ -z "$(get SMTP_PASS)$(get CLARITIA_API_KEY)" ]; then
   say "Email, for sign-up and password emails. Skip it for now and sign-ups stay closed, except the account you make below"
   u=$(ask "  Mailbox, like hello@$DOMAIN (Enter to skip)")
   if [ -n "$u" ]; then
@@ -119,7 +120,7 @@ if [ -z "$(get SMTP_PASS)" ]; then
     put SMTP_HOST "${h:-smtp.purelymail.com}"; put SMTP_PORT 465; put SMTP_USER "$u"; put SMTP_PASS "$p"
   fi
 fi
-if [ -n "$(get SMTP_PASS)" ]; then put SIGNUPS_CLOSED false; else
+if [ -n "$(get SMTP_PASS)$(get CLARITIA_API_KEY)" ]; then put SIGNUPS_CLOSED false; else
   put SIGNUPS_CLOSED true; put SMTP_HOST ""; put SMTP_PORT 465; put SMTP_USER "hello@$DOMAIN"; put SMTP_PASS ""
 fi
 

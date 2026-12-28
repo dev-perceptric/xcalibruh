@@ -63,6 +63,10 @@ services:
       GOTRUE_HOOK_PASSWORD_VERIFICATION_ATTEMPT_URI: pg-functions://postgres/public/hook_password_verification_attempt
       GOTRUE_HOOK_MFA_VERIFICATION_ATTEMPT_ENABLED: "true"
       GOTRUE_HOOK_MFA_VERIFICATION_ATTEMPT_URI: pg-functions://postgres/public/hook_mfa_verification_attempt
+      # On once ops/emails.sh ran: the app sends these emails through Claritia, and the SMTP settings below aren't used.
+      GOTRUE_HOOK_SEND_EMAIL_ENABLED: ${SIGNIN_HOOK_ON:-false}
+      GOTRUE_HOOK_SEND_EMAIL_URI: https://${DOMAIN}/api/email/signin
+      GOTRUE_HOOK_SEND_EMAIL_SECRETS: ${SEND_EMAIL_HOOK_SECRET:-}
       GOTRUE_SMTP_HOST: ${SMTP_HOST}
       GOTRUE_SMTP_PORT: ${SMTP_PORT}
       GOTRUE_SMTP_USER: ${SMTP_USER}
@@ -163,6 +167,10 @@ services:
       SUPABASE_JWT_SECRET: ${JWT_SECRET}
       TOKEN_KEY: ${TOKEN_KEY}
       SELF_IPS: ${SELF_IPS}
+      CLARITIA_API_KEY: ${CLARITIA_API_KEY:-}
+      CLARITIA_WEBHOOK_SECRET: ${CLARITIA_WEBHOOK_SECRET:-}
+      SEND_EMAIL_HOOK_SECRET: ${SEND_EMAIL_HOOK_SECRET:-}
+      # Used only without a Claritia key.
       SMTP_HOST: ${SMTP_HOST}
       SMTP_PORT: ${SMTP_PORT}
       SMTP_USER: ${SMTP_USER}
