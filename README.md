@@ -58,6 +58,7 @@ It asks for the Post for Me key and a mailbox (both can wait), makes every other
 
 - **Updates:** a push to `main` goes live by itself within about 10 minutes, once GitHub's checks pass. If the new version doesn't start, the one before comes back. New files in `supabase/migrations` run on their own. The log is `/docker/xcalibruh/deploy.log`.
 - **Other keys** (AI, Stripe): add them to `/docker/xcalibruh/app.env`, then run setup again.
+- **Sign in with Google:** make an OAuth client (Web application) in Google Cloud with the redirect URI `https://db.<your domain>/auth/v1/callback`, then `sudo bash /docker/xcalibruh/src/ops/google.sh`. It asks for the client ID and secret.
 - **Without a mailbox** sign-ups are closed, except the one account setup makes for you.
 - **Backups:** the database, every night and before each update, 7 days, in `/docker/xcalibruh/backups`. They're on the same server and don't include uploaded files, so copy them elsewhere before launch. Keep a copy of `/docker/xcalibruh/.env` in a password manager too: without its `TOKEN_KEY` the saved X sign-ins can't be read.
 
