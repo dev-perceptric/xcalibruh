@@ -1,0 +1,618 @@
+@import "tailwindcss";
+
+/* The sidebar collapsed to icons: data-rail="collapsed" on <html>, on a computer only (Sidebar.tsx). */
+@custom-variant rail {
+  @media (width >= 48rem) {
+    &:where([data-rail="collapsed"] *) {
+      @slot;
+    }
+  }
+}
+
+/*
+ * Xcalibruh's look: a calm style. A light
+ * gray shell with the sidebar on it and the page as one white raised panel: a white header bar, then a paper work area
+ * where white cards sit on soft ring shadows. Inter at a 13px base, a 4px grid. Buttons, chips and switches are pills;
+ * tags 6px, inputs 8px, cards 12px, dialogs 16px. Yellow is the one accent, Zite's palette: the logo, focus, the open
+ * sidebar item, today, picked things, about 5% of a screen. Yellow is always a fill with ink on it, never yellow text
+ * or icons on white. The one primary action is dark gray. Other hues only mean status or object type.
+ * The raw tokens keep Twenty's names; the Tailwind names (ink, panel, line, brand...) map onto them so every screen
+ * reads the same tokens. Dark mode: data-theme="dark" on <html> swaps the tokens, not the components.
+ */
+
+:root,
+[data-theme="light"] {
+  /* Primary: dark gray for the one main action; a soft yellow halo for focus */
+  --accent-3: #f2f2f2; --accent-5: #fff2b1; --accent-9: #333333; --accent-10: #1f1f1f; --accent-11: #171717;
+  --accent-flash: #fffced;
+  /* Signal: Zite's yellows, about 5% of a screen. 9 is the fill, 10 its hover and ring, 11 gold text, on-signal the
+     ink that sits on a yellow fill. */
+  --signal-1: #fffced; --signal-3: #fff6c7; --signal-6: #fff2b1; --signal-7: #ffe674; --signal-9: #ffd202;
+  --signal-10: #e6bd00; --signal-11: #7a5c00; --on-signal: #262209;
+  /* Older names for the yellow, kept so every screen reads the same tokens */
+  --yolk-3: #fff6c7; --yolk-9: #ffd202; --yolk-10: #e6bd00; --on-yolk: #262209;
+  /* Surfaces: a gray shell, white panels, a near-white canvas, gray fills for hover and pressed */
+  --bg-primary: #ffffff; --bg-secondary: #fafafa; --bg-tertiary: #f5f5f5; --bg-quaternary: #ededed; --bg-shell: #f5f5f5;
+  --bg-inverted: #333333; --bg-danger: #fde8e8; --overlay: rgba(15, 15, 15, 0.28); --hover: rgba(15, 15, 15, 0.04);
+  /* Text */
+  --text-primary: #171717; --text-body: #262626; --text-secondary: #5e5e5e; --text-tertiary: #8f8f8f; --text-light: #c4c4c4;
+  --text-extra-light: #dcdcdc; --text-inverted: #ffffff; --text-on-accent: #ffffff; --text-danger: #b91c1c;
+  /* Lines: a soft ring around panels, gray hairlines inside them */
+  --border-frame: #e5e5e5; --border-strong: #d4d4d4; --border-medium: #ebebeb; --border-light: #f2f2f2; --border-blue: #e6bd00; --border-danger: #f5c2c2;
+  /* Status */
+  --status-success: #086444; --status-error: #dc2626; --status-warning: #9a3412; --status-info: #171717;
+  --status-success-bg: #0c8c5e14; --status-error-bg: #dc262614; --status-warning-bg: #ea7a1a1f; --status-info-bg: #1717170d;
+  /* Tag palette: step 3 fill, step 9 solid, step 11 text */
+  --red-3: #fde8e8; --red-9: #dc2626; --red-11: #a8201a;
+  --orange-3: #ffe9cc; --orange-9: #ea7a1a; --orange-11: #9a3412;
+  --yellow-3: #fff6c7; --yellow-9: #ffd202; --yellow-11: #7a5c00;
+  --green-3: #e3f4ec; --green-9: #0c8c5e; --green-11: #086444;
+  --turquoise-3: #e0f6f4; --turquoise-9: #15a39a; --turquoise-11: #0b6f69;
+  --sky-3: #e3f2fe; --sky-9: #2f9bf0; --sky-11: #0b5a9e;
+  --blue-3: #e2effd; --blue-9: #2563eb; --blue-11: #1e4f9a;
+  --purple-3: #e9e3fd; --purple-9: #6d45e6; --purple-11: #5429d6;
+  --pink-3: #fde8f0; --pink-9: #e0457f; --pink-11: #a61e55;
+  --gray-3: #ededed; --gray-9: #8f8f8f; --gray-11: #3d3d3d;
+  /* Shadows: a 1px ring plus soft layers. Raised things lean on these, never a dark border. */
+  --sh-rest: 0 4px 4px -12px rgba(0,0,0,.02), 0 12px 12px -6px rgba(0,0,0,.02), 0 6px 6px -3px rgba(0,0,0,.02), 0 3px 3px -1.5px rgba(0,0,0,.02), 0 1px 1px -.5px rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.06);
+  --sh-hover: 0 24px 24px -12px rgba(0,0,0,.04), 0 12px 12px -6px rgba(0,0,0,.02), 0 6px 6px -3px rgba(0,0,0,.04), 0 3px 3px -1.5px rgba(0,0,0,.08), 0 1px 1px -.5px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.08);
+  --sh-chip: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.06);
+  --sh-outline: 0 0 0 1px rgba(0,0,0,.1), 0 1px 3px rgba(0,0,0,.16);
+  --sh-primary: 0 0 0 1px rgba(0,0,0,.8), 0 1px 3px rgba(0,0,0,.4), 1px 4px 8px rgba(0,0,0,.12);
+  --sh-signal: 0 0 0 1px #e6bd00, 0 1px 3px rgba(122,92,0,.3), 1px 4px 8px rgba(122,92,0,.12);
+  --sh-menu: 0 12px 32px -6px rgba(0,0,0,.12), 0 0 0 1px rgba(111,107,107,.1), 0 1px 3px rgba(63,70,75,.1);
+  --sh-modal: 0 0 0 1px rgba(0,0,0,.04), 0 1px 1px -.5px rgba(0,0,0,.04), 0 6px 6px -3px rgba(0,0,0,.04), 0 12px 12px -6px rgba(0,0,0,.03), 0 24px 48px -16px rgba(0,0,0,.18);
+  --sh-input: 0 0 0 1px rgba(0,0,0,.1), 0 1px 3px rgba(0,0,0,.16);
+  --sh-input-hover: 0 0 0 1px rgba(0,0,0,.18), 0 1px 3px rgba(0,0,0,.16);
+  --sh-pill: 0 1px 2px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.08);
+  --sh-picked: 0 0 0 1px #e6bd00;
+  --sh-track: inset 0 0 0 1px #ebebeb;
+  /* Focus: a dark 2px ring that reads on white (3:1 and up), with the yellow as a soft halo outside it */
+  --sh-focus: 0 0 0 2px #171717, 0 0 0 5px rgba(255,210,2,.45);
+  --sh-error: 0 0 0 1px rgba(220,38,38,.6), 0 1px 3px rgba(0,0,0,.16), 0 0 0 3px rgba(220,38,38,.12);
+  --shadow-light: var(--sh-chip);
+  --shadow-strong: var(--sh-menu);
+  --shadow-super-heavy: var(--sh-modal);
+  --shadow-bottom-panel: 0px 0px 20px 0px rgba(0, 0, 0, 0.06);
+  --shadow-underline: 0px 1px 0px 0px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] {
+  --accent-3: #272725; --accent-5: #4a420f; --accent-9: #42423e; --accent-10: #4d4d48; --accent-11: #f5f5f0;
+  --accent-flash: #2e2a0c;
+  --signal-1: #262209; --signal-3: #2e2a0c; --signal-6: #4a420f; --signal-7: #6b5e12; --signal-9: #ffd202;
+  --signal-10: #e6bd00; --signal-11: #ffe674; --on-signal: #262209;
+  --yolk-3: #2e2a0c; --yolk-9: #ffd202; --yolk-10: #e6bd00; --on-yolk: #262209;
+  --bg-primary: #1f1f1d; --bg-secondary: #1a1a18; --bg-tertiary: #272725; --bg-quaternary: #2e2e2b; --bg-shell: #161614;
+  --bg-inverted: #f5f5f0; --bg-danger: #3d1a14; --overlay: rgba(0, 0, 0, 0.55); --hover: rgba(255, 255, 255, 0.05);
+  --text-primary: #e8e8e3; --text-body: #d9d9d4; --text-secondary: #9a9a95; --text-tertiary: #6b6b67; --text-light: #52524e;
+  --text-extra-light: #3d3d39; --text-inverted: #171717; --text-on-accent: #171717; --text-danger: #f87171;
+  --border-frame: #333331; --border-strong: #3d3d39; --border-medium: #2c2c29; --border-light: #252523; --border-blue: #ffd202; --border-danger: #5c2419;
+  --status-success: #5fc79a; --status-error: #f87171; --status-warning: #fdba74; --status-info: #f5f5f0;
+  --status-success-bg: #5fc79a24;
+  --red-3: #3d1a14; --red-11: #ff9d80; --orange-3: #3a2410; --orange-11: #fdba74;
+  --yellow-3: #3a2c05; --yellow-11: #ffd166; --green-3: #12301f; --green-11: #5fc79a;
+  --turquoise-3: #0c302d; --turquoise-11: #5fdcd1; --sky-3: #0f2c4d; --sky-11: #7cc3ff;
+  --blue-3: #13253f; --blue-9: #3d7bf2; --blue-11: #93c5fd; --purple-3: #261d45; --purple-11: #c4b5fd;
+  --pink-3: #3d1426; --pink-11: #ff94bb; --gray-3: #2c2c29; --gray-9: #6b6b67; --gray-11: #c4c4bf;
+  --sh-rest: 0 1px 2px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.08);
+  --sh-hover: 0 12px 24px -8px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.12);
+  --sh-chip: 0 1px 2px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.08);
+  --sh-outline: 0 0 0 1px rgba(255,255,255,.12), 0 1px 3px rgba(0,0,0,.5);
+  --sh-primary: 0 0 0 1px rgba(255,255,255,.14), 0 1px 3px rgba(0,0,0,.5);
+  --sh-signal: 0 0 0 1px #e6bd00, 0 1px 3px rgba(0,0,0,.5);
+  --sh-menu: 0 12px 32px -6px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.1);
+  --sh-modal: 0 24px 48px -12px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.1);
+  --sh-input: 0 0 0 1px rgba(255,255,255,.14), 0 1px 3px rgba(0,0,0,.5);
+  --sh-input-hover: 0 0 0 1px rgba(255,255,255,.24), 0 1px 3px rgba(0,0,0,.5);
+  --sh-pill: 0 1px 2px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.1);
+  --sh-picked: 0 0 0 1px #ffd202;
+  --sh-track: inset 0 0 0 1px #2c2c29;
+  --sh-focus: 0 0 0 2px #e8e8e3, 0 0 0 5px rgba(255,210,2,.3);
+  --sh-error: 0 0 0 1px rgba(248,113,113,.7), 0 0 0 3px rgba(248,113,113,.18);
+  --shadow-underline: 0px 1px 0px 0px rgba(0, 0, 0, 0.32);
+}
+
+:root {
+  --space-0_5: 2px; --space-1: 4px; --space-1_5: 6px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
+  --icon-sm: 14px; --icon-md: 16px; --icon-lg: 20px; --icon-xl: 24px;
+  --duration-instant: 120ms; --duration-fast: 150ms; --duration-normal: 280ms; --duration-slow: 560ms;
+  --duration-quick: 150ms; --duration-calm: 280ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --sidebar-width: 240px; --side-panel-width: 500px; --header-height: 48px; --row-height: 32px;
+}
+
+/* `static`: campaign and brand dots name these colors at runtime, so all of them have to be in the stylesheet. */
+@theme inline static {
+  --color-tone-gray: var(--gray-9);
+  --color-tone-blue: var(--blue-9);
+  --color-tone-violet: var(--purple-9);
+  --color-tone-green: var(--green-9);
+  --color-tone-amber: var(--orange-9);
+  --color-tone-red: var(--red-9);
+  --color-tone-turquoise: var(--turquoise-9);
+  --color-tone-sky: var(--sky-9);
+  --color-tone-pink: var(--pink-9);
+  --color-tone-yellow: var(--yellow-9);
+}
+
+/* Tailwind names on the tokens. `inline` keeps the var() so dark mode swaps at runtime. */
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Inter is variable, so every weight is one step heavier than the stock scale: text reads firmer. */
+  --font-weight-normal: 450; --font-weight-medium: 550; --font-weight-semibold: 650; --font-weight-bold: 700;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 4px grid in pixels, whatever the root size. The root is Twenty's 13px, so Tailwind's rem-based widths and type
+     sizes are pinned to pixels here to keep their usual size. */
+  --spacing: 4px;
+  --container-3xs: 256px; --container-2xs: 288px; --container-xs: 320px; --container-sm: 384px; --container-md: 448px;
+  --container-lg: 512px; --container-xl: 576px; --container-2xl: 672px; --container-3xl: 768px; --container-4xl: 896px;
+  --container-5xl: 1024px; --container-6xl: 1152px; --container-7xl: 1280px;
+  --text-xs: 11px; --text-xs--line-height: 1.5;
+  --text-sm: 12px; --text-sm--line-height: 1.5;
+  --text-base: 13px; --text-base--line-height: 1.5;
+  --text-lg: 16px; --text-lg--line-height: 1.4;
+  --text-xl: 20px; --text-xl--line-height: 1.3;
+  --text-2xl: 24px; --text-2xl--line-height: 1.2;
+  --text-3xl: 30px; --text-3xl--line-height: 1.15;
+  --text-4xl: 36px; --text-4xl--line-height: 1.1;
+  --text-5xl: 48px; --text-5xl--line-height: 1.05;
+  --text-6xl: 60px; --text-6xl--line-height: 1.05;
+  --text-7xl: 72px; --text-7xl--line-height: 1;
+  --text-8xl: 96px; --text-8xl--line-height: 1;
+  --text-9xl: 128px; --text-9xl--line-height: 1;
+
+  /* Text */
+  --color-ink: var(--text-primary);
+  --color-text: var(--text-primary);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-secondary);
+  --color-faint: var(--text-tertiary);
+  --color-light: var(--text-light);
+  --color-inverted: var(--text-inverted);
+
+  /* Surfaces and borders */
+  --color-panel: var(--bg-primary);
+  --color-canvas: var(--bg-secondary);
+  /* The white card, the paper work area, the gray shell and gray tags */
+  --color-card: var(--bg-primary);
+  --color-paper: var(--bg-secondary);
+  --color-paper-deep: var(--bg-shell);
+  --color-chip: var(--bg-quaternary);
+  --color-side: var(--bg-shell);
+  --color-shell: var(--bg-shell);
+  /* See-through, so hover reads the same on white, on paper and on the gray shell */
+  --color-hover: var(--hover);
+  --color-pressed: var(--bg-quaternary);
+  --color-solid: var(--bg-inverted);
+  --color-line: var(--border-medium);
+  --color-line-light: var(--border-light);
+  --color-line-strong: var(--border-strong);
+  --color-frame: var(--border-frame);
+  --color-scrim: var(--overlay);
+
+  /* Dark gray for the one primary action and the open item; links read in ink */
+  --color-brand: var(--accent-9);
+  --color-brand-hover: var(--accent-10);
+  --color-brand-ink: var(--accent-11);
+  --color-brand-soft: var(--accent-3);
+  --color-brand-pale: var(--accent-3);
+  --color-brand-halo: var(--accent-5);
+  --color-brand-line: var(--border-blue);
+  --color-brand-flash: var(--accent-flash);
+  --color-fire: var(--orange-9);
+  /* The main series in a chart: a white-label report's accent when its page sets --chart, else ink */
+  --color-chart: var(--chart, var(--text-primary));
+
+  /* Yellow for the signal, Zite's palette: the logo, focus, the open item, today and picked things. Always a fill with
+     ink on it (on-signal); signal-ink is the one gold for small text. */
+  --color-signal: var(--signal-9);
+  --color-signal-strong: var(--signal-10);
+  --color-signal-pale: var(--signal-1);
+  --color-signal-ink: var(--signal-11);
+  --color-signal-soft: var(--signal-3);
+  --color-signal-line: var(--signal-6);
+  --color-on-signal: var(--on-signal);
+  --color-yolk: var(--signal-9);
+  --color-yolk-hover: var(--signal-10);
+  --color-yolk-soft: var(--signal-3);
+  --color-on-yolk: var(--on-signal);
+
+  /* Status: step 11 text on its step 3 fill */
+  --color-success: var(--green-11);
+  --color-success-soft: var(--green-3);
+  --color-warning: var(--orange-11);
+  --color-warning-soft: var(--orange-3);
+  --color-danger: var(--red-11);
+  --color-danger-soft: var(--red-3);
+  --color-danger-line: var(--border-danger);
+  --color-violet: var(--purple-11);
+  --color-violet-soft: var(--purple-3);
+  --color-turquoise: var(--turquoise-11);
+  --color-turquoise-soft: var(--turquoise-3);
+  --color-sky: var(--sky-11);
+  --color-sky-soft: var(--sky-3);
+  --color-pink: var(--pink-11);
+  --color-pink-soft: var(--pink-3);
+  --color-yellow: var(--yellow-11);
+  --color-yellow-soft: var(--yellow-3);
+  --color-gray-soft: var(--gray-3);
+  --color-blue: var(--blue-11);
+  --color-blue-soft: var(--blue-3);
+
+  /* Solid tones for dots and status edges (a brand's dot, a post's edge on the calendar) */
+
+  /* Corners grow with the size of the thing: tags 6px, inputs and tabs 8px, cards and menus 12px, dialogs 16px.
+     Buttons, chips, switches and segmented controls are pills (rounded-full). */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+
+  /* Shadows: a ring and soft layers for raised things (card or rest), chips and tabs (chip, pill on hover), outline
+     buttons and inputs (outline, input), the primary button (primary), the yellow button (signal), a picked chip's
+     yellow ring (picked), menus (pop or menu) and dialogs (modal). */
+  --shadow-xs: var(--sh-chip);
+  --shadow-sm: var(--sh-chip);
+  --shadow-chip: var(--sh-chip);
+  --shadow-pill: var(--sh-pill);
+  --shadow-card: var(--sh-rest);
+  --shadow-rest: var(--sh-rest);
+  --shadow-hover: var(--sh-hover);
+  --shadow-outline: var(--sh-outline);
+  --shadow-input: var(--sh-input);
+  --shadow-input-hover: var(--sh-input-hover);
+  --shadow-picked: var(--sh-picked);
+  --shadow-track: var(--sh-track);
+  --shadow-focus: var(--sh-focus);
+  --shadow-error: var(--sh-error);
+  --shadow-primary: var(--sh-primary);
+  --shadow-signal: var(--sh-signal);
+  --shadow-pop: var(--sh-menu);
+  --shadow-menu: var(--sh-menu);
+  --shadow-modal: var(--sh-modal);
+}
+
+html {
+  font-size: 13px;
+}
+html,
+body {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  font-weight: 450;
+}
+
+/* On a touch screen: no gray flash on a tap, no wait for a second tap, a long press on a button doesn't select its
+   words, and text boxes are 16px, because iPhones zoom the whole page into anything smaller. */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, summary, label, [role="button"], [role="option"] { touch-action: manipulation; }
+button { -webkit-user-select: none; user-select: none; }
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select, [contenteditable="true"] { font-size: 16px; }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-feature-settings: "ss07" 1, "ss08" 1, "liga" 0;
+  }
+  b,
+  strong {
+    font-weight: 650;
+  }
+  a {
+    transition: background 0.1s ease;
+  }
+  /* Keyboard focus: a dark 2px ring set 2px off the edge, so it shows on white and on yellow alike (yellow alone is
+     under 2:1 on white). Boxes that draw their own ring use shadow-focus, which pairs the same dark ring with a
+     yellow halo. */
+  :focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+  }
+  ::placeholder {
+    color: var(--text-tertiary);
+  }
+  code,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+::selection {
+  background: var(--signal-6);
+  color: var(--text-primary);
+}
+
+/* Section labels: Inter at caption size, medium weight, secondary gray, sentence case. Mono is only for code, keys
+   and ids now. `.bracket` is kept so older labels still read, and adds nothing. */
+@layer components {
+  .label-mono {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+  /* Small metadata captions */
+  .fig {
+    font-size: 11px;
+    font-weight: 450;
+    line-height: 1.5;
+    color: var(--text-tertiary);
+  }
+  /* A card's header row: 40px, a medium-weight label, a hairline under it */
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    padding: 0 var(--space-3);
+    border-bottom: 1px solid var(--border-medium);
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--text-primary);
+  }
+  /* A section header inside a page */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--text-primary);
+  }
+  /* Framed blocks are cards now: the old corner marks are gone. */
+  .frame {
+    position: relative;
+  }
+}
+
+/* Numbers in tables and meters */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Page background behind content: white, like Twenty's content panel. */
+.paper {
+  background-color: var(--bg-primary);
+}
+/* The dotted canvas, for maps and workflow diagrams only */
+.canvas-dots,
+.dot-grid {
+  background-color: var(--bg-secondary);
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Line figures (components/Hairline.tsx): white solids, ink outlines, and yellow on the one part that answers the
+   pointer, like the figures on xcalibruh.com. */
+.hl {
+  --hairline-plate: var(--bg-primary);
+  --hairline-hi: var(--text-primary);
+  --hairline-edge: var(--text-body);
+  --hairline-mid: var(--text-tertiary);
+  --hairline-lo: var(--text-light);
+  --hairline-stroke: 1.1;
+}
+.hl .sil.hi {
+  fill: var(--signal-9);
+  stroke: var(--on-signal);
+}
+
+/* A plain hairline */
+.ticks {
+  height: 1px;
+  background: var(--border-medium);
+}
+
+/* Thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--signal-9);
+}
+
+/* A Twenty toggle, for checkboxes that switch something on or off: add class "toggle". */
+input[type="checkbox"].toggle {
+  appearance: none;
+  position: relative;
+  width: 28px;
+  height: 16px;
+  margin: 0;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: background var(--duration-fast) ease;
+}
+input[type="checkbox"].toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform var(--duration-fast) ease;
+}
+input[type="checkbox"].toggle:checked {
+  background: var(--signal-9);
+}
+input[type="checkbox"].toggle:checked::after {
+  transform: translateX(12px);
+}
+
+/* Motion: three speeds (120, 150, 280ms), two curves (ease-out, spring), transform and opacity only. Leaving is
+   quicker than arriving. Motion answers what people do; what moves by itself is work in progress (loaders) and the one
+   figure on a screen with nothing on it yet. Menus, dialogs and sheets move with src/lib/motion.ts. */
+
+/* The loader: the mark's four squares blinking in turn. */
+.loader {
+  display: inline-grid;
+  grid-template-columns: repeat(2, var(--l, 6px));
+  gap: calc(var(--l, 6px) / 3);
+  flex-shrink: 0;
+}
+.loader > i {
+  width: var(--l, 6px);
+  height: var(--l, 6px);
+  border-radius: calc(var(--l, 6px) / 3);
+  background: currentColor;
+  animation: loader-blink 1.2s infinite;
+}
+.loader > i:nth-child(2) { animation-delay: 0.15s; }
+.loader > i:nth-child(4) { animation-delay: 0.3s; }
+.loader > i:nth-child(3) { animation-delay: 0.45s; }
+@keyframes loader-blink { 50% { opacity: 0.2; } }
+
+/* Skeleton bars while a list loads: soft gray that breathes (opacity only, no gradient). */
+.bone {
+  border-radius: var(--radius-xs);
+  background: var(--bg-quaternary);
+  animation: bone 1.6s ease-in-out infinite;
+}
+@keyframes bone { 50% { opacity: 0.55; } }
+
+/* Things arriving: rows, panels, menus. */
+.rise { animation: rise var(--duration-normal) var(--ease-out) both; animation-delay: var(--d, 0ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes appear { from { opacity: 0; } }
+/* A bar grows from the baseline when its chart arrives. */
+.grow-up { transform-origin: bottom; animation: grow-up var(--duration-normal) var(--ease-out) both; animation-delay: var(--d, 0ms); }
+@keyframes grow-up { from { transform: scaleY(0); } }
+@media print { .grow-up, .rise { animation: none; } }
+/* The copy of a closed menu or dialog, fading (leaveBehind): nothing inside it starts over. */
+[data-leaving] * { animation: none !important; transition: none !important; }
+/* A row that just arrived flashes pale yellow and fades to normal. */
+.row-new { animation: rise var(--duration-normal) var(--ease-out) both, row-flash 1.6s ease-out; }
+@keyframes row-flash { from { background: var(--accent-flash); } }
+
+/* Answers to a press: a pop, a ring, a check that draws itself, a word that flips. */
+.pop-once { animation: pop-once var(--duration-normal) var(--ease-spring); }
+@keyframes pop-once { 40% { transform: scale(1.3); } }
+/* "Go viral": hearts drift up over the post once (--x is how far each one drifts sideways). */
+.float-up { opacity: 0; animation: float-up 1.8s var(--ease-out) var(--d, 0ms); }
+@keyframes float-up {
+  from { opacity: 0; transform: translate(0, 40px) scale(0.6); }
+  15% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--x, 0), -70dvh) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .float-up { animation: none; } }
+.ring-once { animation: ring-once 500ms var(--ease-out); }
+@keyframes ring-once { from { box-shadow: 0 0 0 0 var(--accent-5); } to { box-shadow: 0 0 0 10px transparent; } }
+.draw-check path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw 360ms var(--ease-out) 100ms forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.flip-word { animation: flip-word 380ms var(--ease-out); }
+@keyframes flip-word {
+  45% { transform: translateY(-40%); opacity: 0; }
+  55% { transform: translateY(40%); opacity: 0; }
+}
+/* Criteria words in a sentence underline themselves on load. */
+.under-draw { position: relative; }
+.under-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: max(2px, 0.07em);
+  background: var(--accent-5);
+  transform-origin: left;
+  animation: under-draw 520ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+  transition: background var(--duration-instant);
+}
+.under-draw:hover::after,
+.under-draw[aria-expanded="true"]::after { background: var(--accent-9); }
+@keyframes under-draw { from { transform: scaleX(0); } }
+/* Fit drawn with the mark: the filled quarters pop in one after another. */
+.quarters .on { transform-box: fill-box; transform-origin: center; animation: quarter 360ms var(--ease-spring) both; }
+.quarters .on:nth-child(2) { animation-delay: 60ms; }
+.quarters .on:nth-child(3) { animation-delay: 120ms; }
+.quarters .on:nth-child(4) { animation-delay: 180ms; }
+@keyframes quarter { from { opacity: 0; transform: scale(0.4); } }
+
+/* The open row in a list takes the palest yellow, with a yellow edge on its left. */
+tr.row-sel > td {
+  background: var(--signal-1);
+}
+.row-on {
+  background: var(--signal-1);
+  box-shadow: inset 2px 0 0 var(--signal-9);
+}
+
+/* Big moments only (a list launched, a person added to a campaign): small squares burst out. */
+.burst-bit { position: fixed; z-index: 120; border-radius: 1.5px; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Colors still fade, so a change is easy to follow. Nothing moves or grows. */
+  *,
+  *::before,
+  *::after {
+    transition-property: color, background-color, border-color, box-shadow, opacity, fill, stroke !important;
+  }
+  .loader > i, .bone, .row-new, .pop-once, .ring-once, .flip-word, .under-draw::after, .quarters .on, .grow-up {
+    animation: none !important;
+  }
+  .rise, .slide-in { animation: appear var(--duration-fast) ease both !important; }
+  .draw-check path { animation: none; stroke-dashoffset: 0; }
+}
+
+/* Side panels slide in from the right. */
+.drawer-in {
+  animation: drawer-in var(--duration-normal) var(--ease-out) both;
+}
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-fade,
+  .mk-pulse,
+  .drawer-in {
+    animation: none;
+  }
+}
+
+/* Reports (/r/<token>): printed to A4 from the browser's print to PDF. Each section starts a page; charts and table
+   rows never split; fills print as shown. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: var(--bg-primary); }
+  .report { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .report-section + .report-section { break-before: page; }
+  .report figure, .report tr, .report .break-inside-avoid { break-inside: avoid; }
+  .report .shadow-card { box-shadow: none; border: 1px solid var(--border-medium); }
+}

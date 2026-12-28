@@ -1,0 +1,50 @@
+{
+  "updated": "2026-12-28",
+  "notice_days": 30,
+  "subprocessors": [
+    {
+      "id": "ovh",
+      "name": "OVH",
+      "purpose": "Servers for the app, the database and stored files",
+      "data": "All customer data: accounts, workspaces, posts, files, connected X account tokens (encrypted), analytics",
+      "location": "Not set yet",
+      "transfer": "",
+      "dpa": "https://www.ovhcloud.com/en/terms-and-conditions/contracts/",
+      "since": "",
+      "active": true
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic, PBC",
+      "purpose": "AI writing and the posting agent",
+      "data": "The text you ask the AI to work on: post drafts, prompts, brand kit details",
+      "location": "United States",
+      "transfer": "",
+      "dpa": "https://www.anthropic.com/legal/data-processing-addendum",
+      "since": "",
+      "active": true
+    },
+    {
+      "id": "fal",
+      "name": "Features & Labels, Inc. (fal.ai)",
+      "purpose": "AI pictures and videos",
+      "data": "Prompts, and pictures you ask the AI to change",
+      "location": "United States",
+      "transfer": "",
+      "dpa": "https://fal.ai/legal/data-processing-addendum",
+      "since": "",
+      "active": true
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe, Inc.",
+      "purpose": "Billing and payments",
+      "data": "Billing name, email and address; card details go straight to Stripe and never reach Xcalibruh",
+      "location": "United States",
+      "transfer": "",
+      "dpa": "https://stripe.com/legal/dpa",
+      "since": "",
+      "active": true
+    }
+  ]
+}

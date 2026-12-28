@@ -1,0 +1,12 @@
+{
+  "name": "@xcalibruh/mcp",
+  "version": "1.0.0",
+  "description": "Xcalibruh's MCP server for apps that start a local command: forwards to the hosted server at app.xcalibruh.com.",
+  "type": "module",
+  "bin": { "xcalibruh-mcp": "index.js" },
+  "files": ["index.js", "forward.js", "forward.d.ts", "README.md"],
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "homepage": "https://xcalibruh.com/mcp",
+  "keywords": ["xcalibruh", "mcp", "model context protocol", "x", "twitter"]
+}

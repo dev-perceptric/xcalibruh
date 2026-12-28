@@ -1,0 +1,20 @@
+{
+  "name": "xcalibruh",
+  "version": "1.0.0",
+  "description": "Plan, write and schedule X posts and threads with Xcalibruh, and recap what worked. Connects the Xcalibruh MCP server and adds skills for a week of posts, repurposing content and results recaps.",
+  "author": {
+    "name": "Xcalibruh",
+    "email": "hello@xcalibruh.com",
+    "url": "https://xcalibruh.com"
+  },
+  "homepage": "https://xcalibruh.com",
+  "license": "MIT",
+  "keywords": [
+    "x",
+    "twitter",
+    "scheduling",
+    "threads",
+    "content calendar",
+    "mcp"
+  ]
+}

@@ -1,0 +1,18 @@
+"use client";
+
+import { usePathname, useRouter } from "next/navigation";
+import { Plug, Rss } from "lucide-react";
+import { TabNav } from "./ui";
+
+const TABS = [
+  { value: "/channels", label: "Accounts", icon: <Plug /> },
+  { value: "/channels/feeds", label: "Feeds", icon: <Rss /> },
+];
+
+/** The Channels page's tabs, each its own address. */
+export function ChannelTabs() {
+  const path = usePathname();
+  const router = useRouter();
+  const value = TABS.find((t) => t.value !== "/channels" && path.startsWith(t.value))?.value ?? "/channels";
+  return <TabNav label="X accounts" value={value} tabs={TABS} onChange={(v) => router.push(v)} />;
+}

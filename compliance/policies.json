@@ -1,0 +1,20 @@
+{
+  "_note": "The current legal documents. Change a version (a date) when a document changes in a way people should accept again.",
+  "published": false,
+  "_published_note": "Set to true once the documents are written and live at these addresses. While false, nobody is asked to accept them.",
+  "terms": {
+    "title": "Terms of Service",
+    "version": "2026-12-28",
+    "url": "https://xcalibruh.com/terms"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "version": "2026-12-28",
+    "url": "https://xcalibruh.com/privacy"
+  },
+  "dpa": {
+    "title": "Data Processing Agreement",
+    "version": "2026-12-28",
+    "url": "https://xcalibruh.com/dpa"
+  }
+}

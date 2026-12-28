@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "xcalibruh": {
+      "type": "http",
+      "url": "https://app.xcalibruh.com/api/mcp"
+    }
+  }
+}

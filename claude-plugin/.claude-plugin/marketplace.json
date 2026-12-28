@@ -1,0 +1,5 @@
+{
+  "name": "xcalibruh",
+  "owner": { "name": "Xcalibruh", "email": "hello@xcalibruh.com" },
+  "plugins": [{ "name": "xcalibruh", "source": "./", "description": "Plan, write and schedule X posts and threads with Xcalibruh." }]
+}
