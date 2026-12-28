@@ -2,6 +2,7 @@ import "server-only";
 import { adminClient } from "./supabase/server";
 import { readSecret } from "./channels";
 import { providerOf } from "./providers";
+import { pfmId } from "./providers/postforme";
 import { stripe } from "./billing";
 import { enqueue } from "./jobs";
 import { accountPlan, deleteWorkspaceWith, revokeBlocked, type AccountWorkspace, type ChannelRef } from "./retention";
@@ -28,6 +29,11 @@ export async function revokeChannel(id: string, leaving: Set<string> = new Set([
     const p = ch ? providerOf(ch.network as string) : null;
     if (!ch || !p?.revoke) return false;
     const secret = await readSecret(id);
+    // Through Post for Me an account belongs to one workspace, so ending it never touches another.
+    if (pfmId(secret)) {
+      await p.revoke(secret);
+      return true;
+    }
     const c = ref(ch as Row);
     // The same account in another workspace may hold the same sign-in.
     const { data: others, error } = await db.from("channels").select("id, workspace_id, network, account_id").eq("network", c.network).eq("account_id", c.accountId).neq("id", id);

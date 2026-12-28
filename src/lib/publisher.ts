@@ -223,7 +223,7 @@ async function publishParts(store: Store, providers: (network: string) => Provid
       const secret = await store.secret(t.channelId, p);
       const media = await store.media(t.workspaceId, part.mediaIds);
       if (media.length !== part.mediaIds.length) throw new PostError(`A file in post ${i + 2} of the thread was deleted`);
-      out = await p.publish(secret, t.accountId, { text: part.text, media, settings, reply: { parent: i === 0 ? rootId : done[i - 1].id, root: rootId } });
+      out = await p.publish(secret, t.accountId, { text: part.text, media, settings, key: `${t.id}-${i + 2}`, reply: { parent: i === 0 ? rootId : done[i - 1].id, root: rootId } });
     } catch (e) {
       if (e instanceof AuthError) await store.reconnect(t.channelId);
       throw e;

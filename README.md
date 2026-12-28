@@ -35,7 +35,10 @@ You need Node 22 and a [self-hosted Supabase](https://supabase.com/docs/guides/s
    npm run dev
    ```
 
-To connect an X account, make an app at developer.x.com with OAuth 2.0 on, set its callback to `http://localhost:3000/integrations/social/x`, and add its two keys to `.env.local`.
+To connect an X account, use one of these:
+
+- **Post for Me** (no X app needed): make a project at postforme.dev only for Xcalibruh, set its redirect URL to `APP_URL/integrations/social/x`, and put its key in `POSTFORME_API_KEY`.
+- **Your own X app**: make one at developer.x.com with OAuth 2.0 on, set its callback to `APP_URL/integrations/social/x`, and add its two keys.
 
 The app also runs the posting jobs. Set `RUN_JOBS=0` on a copy that should only serve pages.
 
@@ -61,13 +64,12 @@ GitHub runs these on every push to `main`. The database tests start their own Po
 | `src/components` | The interface. `home` is the homepage |
 | `src/vendor/hairline` | Our copy of the line figures |
 | `src/lib` | The rules: posting, billing, teams, AI |
-| `src/lib/providers/x.ts` | Everything that talks to X |
+| `src/lib/providers` | Everything that talks to X: `x.ts` directly, `postforme.ts` through Post for Me |
 | `supabase/migrations` | The database |
 | `packages` | The JavaScript client, the command line tool and the MCP connector |
 | `claude-plugin` | The plugin for Claude |
 
 ## What's next
 
-1. Post through Post for Me, so people can connect X without us having our own X app.
-2. Hosting, the domain and live keys.
-3. Terms and privacy pages. Sign-up links to them.
+1. Hosting, the domain and live keys.
+2. Terms and privacy pages. Sign-up links to them.

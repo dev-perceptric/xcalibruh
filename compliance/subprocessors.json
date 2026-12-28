@@ -14,6 +14,18 @@
       "active": true
     },
     {
+      "id": "postforme",
+      "name": "Day Moon Development LLC (Post for Me)",
+      "purpose": "X sign-in, posting to X and post results",
+      "data": "Your X account's name and sign-in, and the posts, pictures and videos you post to X",
+      "location": "Not published",
+      "transfer": "",
+      "dpa": "",
+      "dpa_note": "None signed yet",
+      "since": "",
+      "active": true
+    },
+    {
       "id": "anthropic",
       "name": "Anthropic, PBC",
       "purpose": "AI writing and the posting agent",

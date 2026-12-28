@@ -22,9 +22,10 @@ Write, schedule and measure posts on X from one calendar. Next.js and Supabase. 
 - Plain, short and friendly. No hype.
 
 ## Posting
-- `src/lib/publisher.ts` holds the rules and is pure. `src/lib/runner.ts` runs them on Supabase. `src/lib/providers/x.ts` talks to X.
+- `src/lib/publisher.ts` holds the rules and is pure. `src/lib/runner.ts` runs them on Supabase. `src/lib/providers/x.ts` talks to X, or hands over to `postforme.ts` for an account connected through Post for Me (`extra.pfm`).
 - A post must never go out twice. Any change to these files keeps `tests/publisher.test.ts` green and adds a case for what changed.
-- A known gap: if X accepts a post and the answer is lost, the retry can't tell. X usually refuses the copy as a duplicate, and the post then shows as failed though it's live.
+- Through Post for Me every try carries the same `external_id`, so a retry finds what an earlier try sent. It has no follower counts or replies, and deletes only work when it shows the account's token.
+- A known gap with our own X app only: if X accepts a post and the answer is lost, the retry can't tell. X usually refuses the copy as a duplicate, and the post then shows as failed though it's live.
 - X charges for each post and each read. Say what a feature adds to that bill before building it. The Inbox is off unless `X_INBOX=1` (`inboxOn.ts`) for this reason.
 
 ## API and MCP

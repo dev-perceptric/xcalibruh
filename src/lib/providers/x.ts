@@ -1,8 +1,10 @@
 import { createHash } from "node:crypto";
 import { inboxOn } from "../inboxOn";
+import { forget, pfmId, pfmOauth, postForMeOn, publishThrough, statsThrough, xToken } from "./postforme";
 import { AuthError, PostError, call, form, isVideo, qs, sleep, type Account, type InboxItem, type MediaFile, type Provider, type Publishable, type Secret } from "./types";
 
-// X: OAuth 2.0 with PKCE (confidential client) and the v2 API for posts and media.
+// X: OAuth 2.0 with PKCE (confidential client) and the v2 API for posts and media. With POSTFORME_API_KEY set, people
+// connect and post through Post for Me instead (postforme.ts). An account keeps working the way it was connected.
 const API = "https://api.x.com/2";
 // like.write and tweet.moderate.write are for the Inbox (like, hide replies); older channels need a reconnect for them.
 const SCOPES = "tweet.read tweet.write users.read media.write offline.access like.write tweet.moderate.write";
@@ -145,9 +147,7 @@ export function xBody(p: Publishable, mediaIds: string[]): Record<string, unknow
   return body;
 }
 
-export const x: Provider = {
-  network: "x",
-  oauth: {
+const ownOauth: NonNullable<Provider["oauth"]> = {
     configured: () => Boolean(clientId() && clientSecret()),
     // Verify: docs show both twitter.com and x.com for the authorize page; x.com is current.
     authUrl: ({ state, redirect, verifier }) =>
@@ -181,7 +181,14 @@ export const x: Provider = {
         },
       ];
     },
+};
+
+export const x: Provider = {
+  network: "x",
+  get oauth() {
+    return postForMeOn() ? pfmOauth : ownOauth;
   },
+  refreshable: (s) => !pfmId(s) && Boolean(s.refreshToken),
   refresh: async (s: Secret) => {
     if (!s.refreshToken) throw new AuthError("X sign-in expired");
     // X rotates refresh tokens: the old one stops working once this succeeds.
@@ -191,6 +198,7 @@ export const x: Provider = {
   // POST /2/oauth2/revoke, with the app's Basic auth (confidential client). X doesn't say ending one token ends the
   // other, so both go; the first failure is reported once both were tried.
   revoke: async (s: Secret) => {
+    if (pfmId(s)) return forget(s);
     let failed: unknown = null;
     for (const [tok, hint] of [[s.refreshToken, "refresh_token"], [s.accessToken, "access_token"]] as const) {
       if (!tok) continue;
@@ -212,6 +220,7 @@ export const x: Provider = {
   publish: async (s, _accountId, p) => {
     const problem = xProblem(p) ?? xLinkProblem(p.settings);
     if (problem) throw new PostError(problem);
+    if (pfmId(s)) return publishThrough(s, p, xBody(p, []));
     const tok = s.accessToken;
     const ids: string[] = [];
     for (const m of p.media.slice(0, 4)) {
@@ -224,9 +233,11 @@ export const x: Provider = {
   },
   // DELETE /2/tweets/:id answers 200 { data: { deleted } }; a post that's gone answers 404 (NotFound: deleted).
   unpublish: async (s, _accountId, r) => {
-    await call(`${API}/tweets/${encodeURIComponent(r.id)}`, { method: "DELETE", headers: bearer(s.accessToken) }, { what: "X delete" });
+    await call(`${API}/tweets/${encodeURIComponent(r.id)}`, { method: "DELETE", headers: bearer(pfmId(s) ? await xToken(s) : s.accessToken) }, { what: "X delete" });
   },
   followers: async (s) => {
+    // Post for Me doesn't report followers.
+    if (pfmId(s)) return null;
     const r = await call<{ data: { public_metrics?: { followers_count?: number } } }>(
       `${API}/users/me?${qs({ "user.fields": "public_metrics" })}`,
       { headers: bearer(s.accessToken) },
@@ -235,6 +246,7 @@ export const x: Provider = {
     return r.data.public_metrics?.followers_count ?? null;
   },
   postStats: async (s, _accountId, remoteId) => {
+    if (pfmId(s)) return statsThrough(s, remoteId);
     type Metrics = { data?: { public_metrics?: Record<string, number>; non_public_metrics?: Record<string, number> }; errors?: unknown[] };
     const get = (fields: string) =>
       call<Metrics>(`${API}/tweets/${encodeURIComponent(remoteId)}?${qs({ "tweet.fields": fields })}`, { headers: bearer(s.accessToken) }, { what: "X post stats" });
