@@ -4,14 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { decode, dissolve, globe, onView, run, still, type Field } from "@/lib/pixels";
 import type { Sword } from "@/vendor/hairline";
 import { PixelField } from "../PixelField";
+import { ChatDemo } from "./ChatDemo";
 import { Drawn, Icon, PATHS, type IconName } from "./parts";
 
-// The top of the homepage. A request leaves the sword, takes one of three routes and lands on the globe, over and over.
+// The top of the homepage, and the drawing of what happens after you ask. A request leaves the sword, takes one of three routes and lands on the globe, over and over.
 // The drawing is one SVG with a wide and a tall layout; the sword and the globe are placed over it.
 
 const ROUTES: [IconName, string, string, string][] = [
   ["send", "Post now", "Live in seconds", "Publishing now"],
-  ["clock", "Schedule it", "Your next good hour", "Slot: Thu 8 AM"],
+  ["clock", "Schedule it", "Any day, any hour", "Slot: Thu 8 AM"],
   ["list", "Thread it", "Every part in order", "Split in 5 parts"],
 ];
 // Each step starts on the moment that causes it: the wave leaves, the card takes the post, the globe receives it, and a
@@ -42,7 +43,7 @@ function layout(wide: boolean): { size: [number, number]; lines: [string, string
         const s = y > cy ? 10 : -10;
         return [`M222 ${cy}H${i === 1 ? 480 : `434L444 ${cy + s}V${y - s}L454 ${y}H480`}`, `M768 ${y}${i === 1 ? "" : `H796L806 ${y - s}V${cy + s}L816 ${cy}`}H966`];
       }),
-      nodes: pill(246, cy - 20, 142, "Your agent") + status(240, 268, 188, [0, 1]) + Y.map((y, i) => card(480, y - 40, i)).join("") + pill(832, cy - 20, 100, "Publish") + pill(998, 330, 128, "Your followers"),
+      nodes: pill(246, cy - 20, 142, "Your chat") + status(240, 268, 188, [0, 1]) + Y.map((y, i) => card(480, y - 40, i)).join("") + pill(832, cy - 20, 100, "Publish") + pill(998, 330, 128, "Your followers"),
       sword: [-84, -28, 400],
       world: [966, 124, 192],
     };
@@ -51,22 +52,37 @@ function layout(wide: boolean): { size: [number, number]; lines: [string, string
   return {
     size: [360, 930],
     lines: Y.map((y) => [`M180 236V262M110 282H30L22 290V${y + 4}L30 ${y + 12}H42`, "M180 654V740"]),
-    nodes: pill(109, 262, 142, "Your agent") + status(88, 314, 184, [1]) + Y.map((y, i) => card(42, y - 28, i)).join("") + pill(130, 672, 100, "Publish") + pill(116, 880, 128, "Your followers"),
+    nodes: pill(109, 262, 142, "Your chat") + status(88, 314, 184, [1]) + Y.map((y, i) => card(42, y - 28, i)).join("") + pill(130, 672, 100, "Publish") + pill(116, 880, 128, "Your followers"),
     sword: [6, -10, 348],
     world: [102, 732, 156],
   };
 }
 
-export function Hero({ mcp, children }: { mcp: string; children: React.ReactNode }) {
+export function Hero({ children }: { children: React.ReactNode }) {
   const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => (title.current ? dissolve(title.current, { color: "#fdfcfc", size: 14, time: 620 }) : undefined), []);
+  return (
+    <section className="hero" id="home" data-field="">
+      <PixelField kind="rise" />
+      <div className="in px">
+        <div className="hh">
+          <h1 ref={title}>Post to X without leaving your chat.</h1>
+          <div className="late">{children}</div>
+        </div>
+        <ChatDemo />
+      </div>
+    </section>
+  );
+}
+
+/** What happens to a post after it's asked for. */
+export function Route() {
   const stage = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const swordBox = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLCanvasElement>(null);
   const sword = useRef<Sword>(null);
   const sky = useRef<Field>(null);
-
-  useEffect(() => (title.current ? dissolve(title.current, { color: "#fdfcfc", size: 14, time: 620 }) : undefined), []);
 
   useEffect(() => {
     const el = svg.current!;
@@ -112,7 +128,7 @@ export function Hero({ mcp, children }: { mcp: string; children: React.ReactNode
       legs = all<SVGPathElement>(`.w[data-w="${i}"]`);
       all(".c").forEach((c) => c.classList.remove("on"));
       dots.forEach((d) => (d.style.opacity = "0"));
-      say(0, still() ? "Request accepted" : "");
+      say(0, still() ? "Got your post" : "");
       say(1, "");
       if (still()) take();
     };
@@ -142,7 +158,7 @@ export function Hero({ mcp, children }: { mcp: string; children: React.ReactNode
     const enter: Record<Beat, () => void> = {
       go: () => {
         sword.current?.pulse();
-        say(0, "Request accepted");
+        say(0, "Got your post");
       },
       card: take,
       out: () => {},
@@ -191,18 +207,11 @@ export function Hero({ mcp, children }: { mcp: string; children: React.ReactNode
   }, []);
 
   return (
-    <section className="hero" id="home" data-field="">
+    <div className="route" data-field="">
       <PixelField kind="rise" onReady={(f) => { sky.current = f; }} />
-      <div className="in px">
-        <div className="hh">
-          <h1 ref={title}>We handle X so your agent can post.</h1>
-          <div className="late">
-            {children}
-            <CopyLine value={mcp} />
-          </div>
-        </div>
+      <div className="in">
         <div className="stage" ref={stage}>
-          <svg ref={svg} className="wires" role="img" aria-label="A request goes to Xcalibruh, which posts it now, schedules it or splits it into a thread, then publishes it to your X account" />
+          <svg ref={svg} className="wires" role="img" aria-label="What you ask goes to Xcalibruh, which posts it now, schedules it or splits it into a thread, then publishes it to your X account" />
           <div className="fig sword" ref={swordBox}>
             <Drawn
               draw={(m, el) => {
@@ -216,12 +225,12 @@ export function Hero({ mcp, children }: { mcp: string; children: React.ReactNode
           <canvas className="globe" ref={world} aria-hidden="true" />
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 
 /** The address an agent connects to, with a copy button. */
-function CopyLine({ value }: { value: string }) {
+export function CopyLine({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
   const copy = () =>
     void navigator.clipboard?.writeText(value).then(

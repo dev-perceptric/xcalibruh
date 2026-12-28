@@ -14,8 +14,8 @@ import { Blocks, Chip, Drawn, Icon, Pan, Sample, useSteps, type IconName } from 
 
 const FEATURES: { title: string; line: string; show: React.ReactNode }[] = [
   {
-    title: "Every agent, one place to post",
-    line: "Connect X once. Claude, ChatGPT, Cursor and your own scripts each get their own key, and you can switch any of them off.",
+    title: "Use the AI you already like",
+    line: "Claude today, ChatGPT tomorrow, your own script on Friday. They all post through the same place, and you can switch any of them off.",
     show: (
       <>
         <div className="fig">
@@ -32,26 +32,26 @@ const FEATURES: { title: string; line: string; show: React.ReactNode }[] = [
     ),
   },
   {
-    title: "Posts that sound like you",
-    line: "Say once how your brand writes: the tone, the words to use, the words to avoid. Agents get it with every request.",
+    title: "Sound like yourself, not like AI",
+    line: "Say once how you write: your tone, the words you use, the words you’d never use. Your AI gets it with every request.",
     show: (
       <>
         <div className="fig" style={{ width: "min(100%, 330px)" }}>
           <Hairline name="riffle" walk="loop" />
         </div>
         <div className="voice">
-          <s>We are thrilled to announce a game-changing update to our export functionality!</s>
+          <s>We are thrilled to announce an exciting new addition to our coffee lineup!</s>
           <Chip icon="pen" tone="b">
-            In your voice
+            How you’d say it
           </Chip>
-          <Sample text={"Exports used to take 40 seconds.\n\nNow they take 2. Same button."} />
+          <Sample text={"New coffee today. It tastes like blueberries.\n\nNo, we didn’t add any."} />
         </div>
       </>
     ),
   },
   {
-    title: "The rules of X, handled",
-    line: "Length, media sizes, polls and threads are checked before anything is sent, so your agent gets a clear answer and not a vague error.",
+    title: "No more “your post is too long”",
+    line: "Length, pictures, polls and threads are checked before anything goes out. If something’s off, you hear what to fix in plain words.",
     show: (
       <>
         <div className="fig">
@@ -151,9 +151,9 @@ export function Hours() {
 }
 
 const PARTS = [
-  "We deleted 60% of our onboarding.\n\nSign-ups went up. Here is what we cut and why:",
-  "First to go: the 6-step tour. Almost nobody reached step 3, and the people who did were the ones who needed it least.",
-  "Next: the “invite your team” screen. People invite a team after it works, not before.",
+  "We stopped selling our most popular coffee.\n\nSales went up. Here’s why:",
+  "People bought it because it was first on the page, not because they liked it. Most of them never came back.",
+  "Now the first thing you see is a question: how do you make your coffee? Most people pick in 10 seconds, and stay.",
 ];
 export function Thread() {
   return (
@@ -204,10 +204,10 @@ export function Retry() {
 }
 
 const USES: { title: string; line: string; figure: FigureName; icon: IconName; tag: string; text: string }[] = [
-  { title: "Turn every article into a post", line: "Watch an RSS feed. Each new entry becomes a draft, or goes straight into your queue.", figure: "dish", icon: "rss", tag: "New in your feed", text: "New on the blog: how we cut our build from 9 minutes to 70 seconds.\n\nnorthwind.dev/builds" },
-  { title: "Let good posts work again", line: "Pick a post that did well and how often it should return, so new followers see it too.", figure: "turntable", icon: "loop", tag: "Back every 8 weeks", text: "Your landing page has one job.\n\nIf a stranger can’t say what you sell in 5 seconds, start there." },
-  { title: "Get a client’s yes first", line: "Send a review link. Your client reads the week, approves or asks for a change, and needs no account.", figure: "branches", icon: "check", tag: "Approved", text: "We asked 200 regulars what they drink before 9.\n\nHere’s what they said:" },
-  { title: "Plan a month in one go", line: "Upload a CSV with dates and text. Every row is checked first, then lands on the calendar.", figure: "drawer", icon: "cal", tag: "48 posts scheduled", text: "A good grinder matters more than a good machine.\n\nSpend the money there first." },
+  { title: "You wrote a blog post. Tell people.", line: "Add your blog’s feed. Every new article becomes a draft, or goes straight into your queue.", figure: "dish", icon: "rss", tag: "New in your feed", text: "New on the blog: why your coffee tastes bitter, and the 10-second fix.\n\nnorthwind.dev/bitter" },
+  { title: "Your best post deserves a second round", line: "Most followers missed it the first time. Pick a post that did well and how often it comes back.", figure: "turntable", icon: "loop", tag: "Back every 8 weeks", text: "Your coffee isn’t bad. Your water is.\n\nTry it once with filtered water." },
+  { title: "Get a yes without the email chain", line: "Send your client one link. They read the week and approve it or ask for a change. No account needed.", figure: "branches", icon: "check", tag: "Approved", text: "We asked 200 regulars what they drink before 9.\n\nHere’s what they said:" },
+  { title: "Already have a spreadsheet? Bring it.", line: "Upload your dates and texts as a CSV. Every row is checked first, then lands on your calendar.", figure: "drawer", icon: "cal", tag: "48 posts scheduled", text: "A good grinder matters more than a good machine.\n\nSpend the money there first." },
 ];
 export function UseCases() {
   const [on, setOn] = useState(0);
@@ -222,7 +222,7 @@ export function UseCases() {
   return (
     <div className="use">
       <div className="stk">
-        <h2>Every kind of post that matters.</h2>
+        <h2>For the weeks you have no time to post.</h2>
         <ol>
           {USES.map((u, i) => (
             <li key={u.title} className={i === on ? "on" : ""}>
@@ -395,8 +395,8 @@ export function Final() {
       <PixelField kind="white" onReady={(f) => { sky.current = f; }} />
       <div className="in">
         <div>
-          <h2>One key. Your agent is on X.</h2>
-          <p>Connect the account, hand over the key, approve the first post.</p>
+          <h2>Your next post is one message away.</h2>
+          <p>Connect X, tell your AI what to say, and see it land on your calendar.</p>
           <a
             className="btn w"
             href="/signup"
@@ -406,7 +406,7 @@ export function Final() {
               pull();
             }}
           >
-            Get started
+            Start free
           </a>
         </div>
         <div className="fig">

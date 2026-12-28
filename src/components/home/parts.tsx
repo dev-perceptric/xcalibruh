@@ -12,6 +12,7 @@ export const PATHS = {
   send: "M4 12l16-8-6 16-3-7z", list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01", key: "M4 8h8v8H4zM12 12h8v4M16 12v3", check: "M5 12.5l4.5 4.5L19 7.5", x: "M6 6l12 12M18 6L6 18",
   clock: "M12 7v5l3 2M8 3h8l5 5v8l-5 5H8l-5-5V8z", down: "M6 9l6 6 6-6", retry: "M19 12v5h-14v-10h12M14 3l4 4-4 4", rss: "M5 19h.01M5 12h3l4 4v3M5 5h6l8 8v6", loop: "M4 12V7h13M14 4l3 3-3 3M20 12v5H7M10 20l-3-3 3-3",
   link: "M10 14l4-4M9 11l-4 4 4 4 4-4M15 13l4-4-4-4-4 4", pen: "M4 20l1-5L16 4l4 4L9 19z", copy: "M8 8h12v12H8zM4 16V4h12", pic: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01", cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  up: "M12 20V5M6 11l6-6 6 6", play: "M8 5l11 7-11 7z", pause: "M9 6v12M15 6v12", eye: "M2 12l5-5h10l5 5-5 5H7zM12 11v2",
 } as const;
 export type IconName = keyof typeof PATHS;
 

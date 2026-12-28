@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Hairline } from "@/components/Hairline";
-import { Hero } from "@/components/home/Hero";
+import { CalendarDemo } from "@/components/home/CalendarDemo";
+import { CopyLine, Hero, Route } from "@/components/home/Hero";
 import { Icon } from "@/components/home/parts";
 import { Code, Features, Final, Hours, Plans, Retry, Thread, UseCases, type PlanView } from "@/components/home/Sections";
 import "@/components/home/home.css";
@@ -14,17 +15,17 @@ import { PLANS, type PlanId } from "@/lib/plans";
 // The homepage, for people who are signed out (src/proxy.ts sends everyone else to their calendar). Plans and prices
 // come from plans.ts, the MCP and API addresses from APP_URL. Every claim here is something the app does today.
 
-const TITLE = "Xcalibruh: we handle X so your agent can post";
-const ABOUT = "Connect Claude, ChatGPT and any AI agent to your X account. Xcalibruh handles scheduling, threads, media and retries.";
+const TITLE = "Xcalibruh: post to X from Claude and ChatGPT";
+const ABOUT = "Tell Claude or ChatGPT what to post. Xcalibruh puts it on your calendar and sends it to X on time. No X developer account.";
 export const metadata: Metadata = { title: TITLE, description: ABOUT, openGraph: { title: TITLE, description: ABOUT, type: "website", siteName: "Xcalibruh" } };
 // APP_URL is read when the server runs, not when it's built.
 export const dynamic = "force-dynamic";
 
 const many = (n: number | null, one: string, more: string) => (n == null ? `Unlimited ${more}` : `${n} ${n === 1 ? one : more}`);
 const ABOUT_PLAN: Partial<Record<PlanId, { line: string; cubes: 1 | 3 | 10; adds: string[] }>> = {
-  creator: { line: "Your own accounts.", cubes: 1, adds: ["MCP and API", "Best times from your results"] },
-  pro: { line: "A team, with sign-off.", cubes: 3, adds: ["Client approvals", "Reports by link, PDF and email"] },
-  agency: { line: "Client work, kept apart.", cubes: 10, adds: ["Your logo on reports", "A credit limit for each brand"] },
+  creator: { line: "For you and your own accounts.", cubes: 1, adds: ["MCP and API", "Best times from your results"] },
+  pro: { line: "For a team that checks before it posts.", cubes: 3, adds: ["Client approvals", "Reports by link, PDF and email"] },
+  agency: { line: "For client work, each one kept apart.", cubes: 10, adds: ["Your logo on reports", "A credit limit for each brand"] },
 };
 const plans: PlanView[] = (Object.keys(ABOUT_PLAN) as PlanId[]).map((id) => {
   const p = PLANS[id];
@@ -33,9 +34,9 @@ const plans: PlanView[] = (Object.keys(ABOUT_PLAN) as PlanId[]).map((id) => {
 });
 
 const WAYS: { figure: "plug" | "patch" | "phone"; title: string; line: string; href: string; go: string }[] = [
-  { figure: "plug", title: "MCP server", line: "Paste one address into Claude or Cursor. Your agent gets tools for posts, threads, the queue and results.", href: "#developers", go: "See the setup" },
-  { figure: "patch", title: "REST API", line: "Plain JSON over HTTPS, with signed webhooks. Call it from a cron job, a backend or a workflow.", href: "#developers", go: "See a request" },
-  { figure: "phone", title: "The calendar", line: "Write, move and approve posts yourself, on a computer or a phone. Your agent’s drafts wait there for you.", href: "/signup", go: "Open an account" },
+  { figure: "plug", title: "From your chat", line: "Ask Claude, ChatGPT or Cursor. They can write posts and threads, fill your queue and read your results.", href: "#how", go: "See how to connect" },
+  { figure: "patch", title: "From your code", line: "One request makes a post. Call the API from a script, your backend or an n8n workflow.", href: "#developers", go: "See a request" },
+  { figure: "phone", title: "By hand", line: "Write, move and approve posts yourself, on a computer or a phone. What your AI drafted waits there for you.", href: "#product", go: "Try the calendar" },
 ];
 
 const RATES = [
@@ -47,11 +48,12 @@ const RATES = [
 ];
 
 const FAQ = [
-  ["What is Xcalibruh?", "It’s the piece between your AI agent and X. Your agent sends text, and we take care of the account connection, scheduling, threads, media, retries and results. You can also write and plan posts yourself."],
-  ["Do I need an X developer account?", "No. You sign in with X once and we handle the API side, including what X charges for each call."],
-  ["Can my agent post without asking me?", "Only when you tell it to. Through the API and MCP a post is saved as a draft unless the agent asks to schedule or publish it, and you can require approval for a whole brand."],
+  ["What is Xcalibruh?", "It lets Claude, ChatGPT and other AI apps post to your X account, and gives you one calendar to see, change and approve it all. You can also write and plan posts yourself."],
+  ["How do I connect Claude or ChatGPT?", "Add a custom connector in the app’s settings, paste the Xcalibruh link and sign in. After that, just ask. Custom connectors aren’t on every ChatGPT and Claude plan, so check yours first."],
+  ["Do I need an X developer account?", "No. You sign in with X once, like in any other app. We handle the technical side, including what X charges for each post."],
+  ["Can my AI post without asking me?", "Only if you ask it to post or schedule. Otherwise a post is saved as a draft and waits for you. On Pro and Agency you can also require a yes before your team’s posts go out."],
   ["Is automated posting allowed on X?", "Scheduling and posting your own original content is fine. Spam replies, mass follows and copied posts are not, so Xcalibruh doesn’t offer them."],
-  ["What happens if a post fails?", "When X is down or slow we try again by ourselves, with longer waits each time. A thread picks up at the part that failed. If it still doesn’t work, you get an email with the reason in plain words."],
+  ["What happens if a post fails?", "When X is down or slow we try again by ourselves. A thread picks up at the part that failed. If it still doesn’t work, you get an email that says why in plain words."],
   ["What happens after the trial?", `You pick a plan to keep posting. The ${TRIAL_DAYS} days are free and need no card, and your posts and accounts stay where they are.`],
 ];
 
@@ -65,7 +67,8 @@ export default function Home() {
             <Logo title="" />
           </a>
           <nav aria-label="Site">
-            <a href="#product">Product</a>
+            <a href="#how">How it works</a>
+            <a href="#product">Calendar</a>
             <a href="#usecases">Use cases</a>
             <a href="#developers">Developers</a>
             <a href="#pricing">Pricing</a>
@@ -76,45 +79,25 @@ export default function Home() {
               Sign in
             </Link>
             <Link className="btn k" href="/signup">
-              Get started
+              Start free
             </Link>
           </div>
         </div>
       </header>
 
       <main>
-        <Hero mcp={`${app}/api/mcp`}>
-          <p>Xcalibruh connects Claude, ChatGPT and any AI agent to your X account, then handles scheduling, threads, media and retries. You never need an X developer account.</p>
-        </Hero>
-
-        <section>
-          <div className="in px st3">
-            <div>
-              <h3>
-                <span>01 —</span> Connect
-              </h3>
-              <p>
-                <b>Link your X account</b> once and hand your agent a key. It works through MCP or the REST API.
-              </p>
-            </div>
-            <div>
-              <h3>
-                <span>02 —</span> Write
-              </h3>
-              <p>
-                <b>Your agent drafts</b> posts, threads and polls in your voice. Approve each one, or let it publish by itself.
-              </p>
-            </div>
-            <div>
-              <h3>
-                <span>03 —</span> Publish
-              </h3>
-              <p>
-                <b>Xcalibruh picks</b> the slot, uploads the media, keeps threads in order and retries when X has a bad moment.
-              </p>
-            </div>
+        <Hero>
+          <p>Tell Claude or ChatGPT what you want to say. Xcalibruh puts it on your calendar and sends it to X on time, so you can get back to work.</p>
+          <div className="row">
+            <Link className="btn k" href="/signup">
+              Start free for {TRIAL_DAYS} days
+            </Link>
+            <a className="btn" href="#how">
+              See how to connect
+            </a>
           </div>
-        </section>
+          <p className="mut sml">No card needed. No X developer account.</p>
+        </Hero>
 
         <section>
           <div className="in px wk">
@@ -132,11 +115,60 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="product">
+        <section id="how">
           <div className="in px">
             <div className="two">
-              <h2>The posting layer behind every agent.</h2>
-              <p>Models are good at writing posts. Everything after the writing is plumbing, so we built the plumbing.</p>
+              <h2>Set it up once. It takes a few minutes.</h2>
+              <div>
+                <p>This is the link your AI needs:</p>
+                <CopyLine value={`${app}/api/mcp`} />
+              </div>
+            </div>
+            <div className="st3">
+              <div>
+                <h3>
+                  <span>1.</span> Connect X
+                </h3>
+                <p>
+                  <b>Make an account and sign in with X.</b> It works like signing in to any other app.
+                </p>
+              </div>
+              <div>
+                <h3>
+                  <span>2.</span> Add the link to your AI
+                </h3>
+                <p>
+                  <b>In Claude or ChatGPT, add a custom connector,</b> paste the link above and sign in.
+                </p>
+              </div>
+              <div>
+                <h3>
+                  <span>3.</span> Just ask
+                </h3>
+                <p>
+                  <b>“Post this tomorrow at 9.”</b> It lands on your calendar and goes out on time, even with your laptop closed.
+                </p>
+              </div>
+            </div>
+          </div>
+          <Route />
+        </section>
+
+        <section id="product" className="g">
+          <div className="in px">
+            <div className="two">
+              <h2>See your whole week before anyone else does.</h2>
+              <p>Whatever you or your AI plan shows up here. Move a post, fix a word, or hold it back until you’re sure. Go on, try it.</p>
+            </div>
+            <CalendarDemo />
+          </div>
+        </section>
+
+        <section>
+          <div className="in px">
+            <div className="two">
+              <h2>You bring the idea. We do the fiddly part.</h2>
+              <p>You know what you want to say. It’s the logging in, trimming, scheduling and checking that eats your morning.</p>
             </div>
             <Features />
           </div>
@@ -146,8 +178,8 @@ export default function Home() {
           <div className="in px alt">
             <Hours />
             <div>
-              <h2>Know the best hour for every post.</h2>
-              <p>Xcalibruh learns from your own results, not from a generic chart. It finds the hours your posts do best and offers the next good slot.</p>
+              <h2>Stop guessing when to post.</h2>
+              <p>“Tuesday at 9” is somebody else’s best time. Xcalibruh looks at how your own posts did, finds your good hours and offers the next free one.</p>
               <Link className="btn" href="/signup">
                 Find your best hours
               </Link>
@@ -157,8 +189,8 @@ export default function Home() {
         <section className="g">
           <div className="in px alt">
             <div>
-              <h2>Write once. Thread it properly.</h2>
-              <p>Every part shows its own count while you write, and each reply lands under the right post. Add pictures to any part.</p>
+              <h2>Too much for one post? Make it a thread.</h2>
+              <p>Each part counts its own characters while you write, and they go out in the right order. Add pictures wherever you like.</p>
               <Link className="btn" href="/signup">
                 Write a thread
               </Link>
@@ -170,8 +202,8 @@ export default function Home() {
           <div className="in px alt">
             <Retry />
             <div>
-              <h2>When X has a bad moment, we try again.</h2>
-              <p>A post waits a minute, then goes again, with longer waits each time. A thread picks up at the part that failed, so the parts already live stay as they are.</p>
+              <h2>X is down? Go have lunch.</h2>
+              <p>We wait a minute and try again, then a bit longer each time. A thread carries on from the part that failed, so nothing goes out twice.</p>
               <a className="btn" href="#faq">
                 What happens if a post fails
               </a>
@@ -188,8 +220,8 @@ export default function Home() {
         <section className="g" id="developers">
           <div className="in px dev">
             <div>
-              <h2>The hard part of X stays out of your code.</h2>
-              <p>One call posts, schedules or threads. Signed webhooks tell you when it’s live. No OAuth app to register, no API credits to top up, no rate limits to track.</p>
+              <h2>Building something? One call posts to X.</h2>
+              <p>Post, schedule or thread with one request, and get a webhook when it’s live. You don’t register an X app, buy API credits or count rate limits.</p>
               <div className="row">
                 <Link className="btn k" href="/signup">
                   Get a key
@@ -206,8 +238,8 @@ export default function Home() {
         <section>
           <div className="in px">
             <div className="two">
-              <h2>Three ways in. One queue on the other side.</h2>
-              <p>Use whichever fits. Posts from all three land in the same calendar, with the same checks and the same history.</p>
+              <h2>Chat, code or click. It’s all one calendar.</h2>
+              <p>Use whichever fits the day. Every post gets the same checks and lands in the same place.</p>
             </div>
             <div className="way">
               {WAYS.map((w) => (
@@ -233,7 +265,7 @@ export default function Home() {
             <div className="rate">
               <div>
                 <h3>What X charges when you build it yourself</h3>
-                <p className="mut">X bills developers for every call, and a post with a link costs about 13 times more than one without. Our plans include both.</p>
+                <p className="mut">X bills developers for every single call. A post with a link costs about 13 times more than one without. Our plans include both.</p>
                 <p className="mut sml">Rates from docs.x.com, December 2026.</p>
               </div>
               <dl>
@@ -279,11 +311,12 @@ export default function Home() {
             <a className="logo" href="#home" aria-label="Xcalibruh">
               <Logo title="" />
             </a>
-            <p className="mut">The posting layer for X. Not affiliated with X Corp.</p>
+            <p className="mut">Post to X from your chat. Not affiliated with X Corp.</p>
           </div>
           <div>
             <h4>Product</h4>
-            <a href="#product">Overview</a>
+            <a href="#how">How it works</a>
+            <a href="#product">Calendar</a>
             <a href="#usecases">Use cases</a>
             <a href="#pricing">Pricing</a>
           </div>
