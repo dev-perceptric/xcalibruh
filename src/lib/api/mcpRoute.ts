@@ -34,7 +34,7 @@ export async function mcpPost(req: Request, pathKey?: string) {
     if (wait) res.headers.set("retry-after", String(wait));
     return res;
   }
-  const out = await handleMcp(body, auth.ops, auth.ctx.timezone, auth.ctx.via === "oauth" ? { hide: hiddenForApp(auth.ctx.appRedirects ?? []), oauth: true } : {});
+  const out = await handleMcp(body, auth.ops, auth.ctx.timezone, { access: auth.ctx.access, ...(auth.ctx.via === "oauth" ? { hide: hiddenForApp(auth.ctx.appRedirects ?? []), oauth: true } : {}) });
   return out === null ? json(null, 202) : json(out);
 }
 

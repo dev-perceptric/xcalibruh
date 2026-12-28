@@ -19,6 +19,7 @@ import { analytics, suggestedTimes } from "../analytics";
 import { unpublishPost } from "../unpublish";
 import { UnpublishError } from "../unpublisher";
 import { ApiError, isId } from "./input";
+import { limitOps } from "./access";
 import type { PostFields } from "./input";
 import type { ApiChannel, ApiChannelGroup, ApiCredits, ApiCtx, ApiGeneration, ApiInboxItem, ApiMedia, ApiPost, Ops } from "./types";
 import { listGroups } from "../channelGroups";
@@ -111,19 +112,21 @@ export function apiActor(ctx: Pick<ApiCtx, "keyId" | "userId" | "via">): Actor {
   return { id: ctx.userId, kind: ctx.keyId === "agent" ? "user" : ctx.via === "oauth" ? "app" : "api", label: null };
 }
 
-/** Every action runs as the request's actor, so the lib functions it reaches record it as the API or an app. */
+/** The key's or app's limits hold here, for REST and MCP alike. Every action runs as the request's actor, so the lib functions it reaches record it as the API or an app. */
 export function realOps(ctx: ApiCtx): Ops {
   const ops = opsFor(ctx);
   const who = apiActor(ctx);
-  return Object.fromEntries(Object.entries(ops).map(([k, f]) => [k, (...a: unknown[]) => runAs(who, () => (f as (...x: unknown[]) => Promise<unknown>)(...a))])) as unknown as Ops;
+  return limitOps(Object.fromEntries(Object.entries(ops).map(([k, f]) => [k, (...a: unknown[]) => runAs(who, () => (f as (...x: unknown[]) => Promise<unknown>)(...a))])) as unknown as Ops, ctx);
 }
 
 function opsFor(ctx: ApiCtx): Ops {
-  // A brand-limited member sees their brands' files and their own uploads.
-  const mediaScope: MediaScope = { brandIds: ctx.brandIds, userId: ctx.userId };
+  // A brand-limited member sees their brands' files and their own uploads. A key made for some brands doesn't see
+  // its person's uploads in the others.
+  const mediaScope: MediaScope = { brandIds: ctx.brandIds, userId: ctx.userId, onlyBrands: ctx.brandKey };
   // Webhooks see every brand's posts, so only owners and admins manage them.
   const manager = () => {
     if (ctx.role !== "owner" && ctx.role !== "admin") throw new ApiError(403, "forbidden", "Only owners and admins can manage webhooks");
+    if (ctx.brandIds) throw new ApiError(403, "forbidden", "This key works in some brands only, and webhooks send every brand's posts");
   };
   const hook = async (id: string) => {
     const h = (await listWebhooks(ctx.workspaceId)).find((x) => x.id === id);
@@ -263,9 +266,10 @@ function opsFor(ctx: ApiCtx): Ops {
       await record({ workspaceId: ctx.workspaceId, action: "post.deleted", target });
     },
     async uploadFromLink(url, alt) {
-      return (await oneMedia(await uploadFromLink(ctx.workspaceId, ctx.userId, url, alt)))!;
+      return (await oneMedia(await uploadFromLink(ctx.workspaceId, ctx.userId, url, alt, ctx.brandKey ? brandOfScope(ctx.brandIds) : null)))!;
     },
     async generate(r) {
+      if (r.sourceMediaId) await checkFiles([r.sourceMediaId]);
       const g = await startGeneration({ workspaceId: ctx.workspaceId, userId: ctx.userId, brandId: ctx.spendBrand !== undefined ? ctx.spendBrand : brandOfScope(ctx.brandIds) }, r);
       return { ...(await toGeneration(g)), credits_charged: g.status === "failed" ? 0 : g.credits, credits_left: g.creditsLeft };
     },
@@ -275,6 +279,7 @@ function opsFor(ctx: ApiCtx): Ops {
     },
     async generation(genId) {
       const g = await getGeneration(ctx.workspaceId, genId);
+      if (g.brand_id && !mayUseBrand(ctx, g.brand_id)) throw notFound("Generation");
       return toGeneration(g);
     },
     async webhooks() {

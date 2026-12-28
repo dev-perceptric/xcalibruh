@@ -52,7 +52,7 @@ export type TableSpec = {
 const POST = ["id", "workspace_id", "brand_id", "campaign_id", "created_by", "submitted_by", "text", "thread", "media_ids", "status", "publish_at", "created_at", "updated_at"];
 const AUDIT = ["id", "workspace_id", "actor_id", "actor_kind", "actor_label", "action", "target_type", "target_id", "target_label", "meta", "created_at"];
 const COMMENT = ["id", "post_id", "workspace_id", "author", "author_name", "kind", "body", "created_at"];
-const GRANT = ["id", "client_id", "workspace_id", "user_id", "created_at", "last_used_at", "revoked_at"];
+const GRANT = ["id", "client_id", "workspace_id", "user_id", "access", "created_at", "last_used_at", "revoked_at"];
 const ws = (col = "workspace_id"): Scope => ({ col, by: "workspace" });
 const me = (col: string): Scope => ({ col, by: "user" });
 
@@ -84,7 +84,7 @@ export const WORKSPACE_TABLES: TableSpec[] = [
   { table: "feeds", columns: ["id", "workspace_id", "brand_id", "url", "title", "channel_ids", "template", "mode", "seen", "last_item_guid", "active", "fetched_at", "error", "created_by", "created_at"], order: ["id"], scope: ws() },
   { table: "webhooks", columns: ["id", "workspace_id", "created_by", "url", "events", "enabled", "failures", "last_status", "last_error", "last_delivered_at", "created_at"], order: ["id"], scope: ws() },
   { table: "webhook_deliveries", columns: ["id", "webhook_id", "workspace_id", "event", "event_id", "body", "attempts", "status", "error", "run_after", "done_at", "created_at"], order: ["id"], scope: ws() },
-  { table: "api_keys", columns: ["id", "workspace_id", "user_id", "name", "created_at", "last_used_at"], order: ["id"], scope: ws() },
+  { table: "api_keys", columns: ["id", "workspace_id", "user_id", "name", "access", "brand_ids", "expires_at", "created_at", "last_used_at"], order: ["id"], scope: ws() },
   { table: "oauth_grants", file: "connected_apps", columns: GRANT, order: ["id"], scope: ws() },
   { table: "oauth_clients", file: "connected_app_names", columns: ["id", "name", "created_at"], order: ["id"], scope: { col: "id", parent: "connected_apps", key: "client_id" } },
   { table: "credit_entries", columns: ["id", "workspace_id", "key", "kind", "seq", "bucket", "period", "lot", "expires_at", "amount", "brand_id", "user_id", "tool", "model", "post_id", "note", "created_at"], order: ["id"], scope: ws() },
@@ -97,7 +97,7 @@ export const WORKSPACE_TABLES: TableSpec[] = [
 /** "Download my data": what's about the person, across every workspace. Profile and memberships come from exports.ts. */
 export const ACCOUNT_TABLES: TableSpec[] = [
   { table: "policy_acceptances", columns: ["user_id", "document", "version", "source", "accepted_at"], order: ["document", "version"], scope: me("user_id") },
-  { table: "api_keys", columns: ["id", "workspace_id", "user_id", "name", "created_at", "last_used_at"], order: ["id"], scope: me("user_id") },
+  { table: "api_keys", columns: ["id", "workspace_id", "user_id", "name", "access", "brand_ids", "expires_at", "created_at", "last_used_at"], order: ["id"], scope: me("user_id") },
   { table: "oauth_grants", file: "connected_apps", columns: GRANT, order: ["id"], scope: me("user_id") },
   { table: "oauth_clients", file: "connected_app_names", columns: ["id", "name", "created_at"], order: ["id"], scope: { col: "id", parent: "connected_apps", key: "client_id" } },
   { table: "agent_chats", columns: ["id", "workspace_id", "user_id", "title", "starred", "created_at", "updated_at"], order: ["id"], scope: me("user_id") },

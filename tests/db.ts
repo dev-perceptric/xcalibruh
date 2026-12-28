@@ -1,5 +1,5 @@
 // What Supabase has before our migration runs, for tests on a plain Postgres, and the migration itself.
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const SUPABASE = `
@@ -16,4 +16,5 @@ create function auth.uid() returns uuid language sql stable as $f$ select nullif
 create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
 `;
 
-export const SCHEMA = SUPABASE + readFileSync(join(import.meta.dirname, "../supabase/migrations/001_init.sql"), "utf8");
+const DIR = join(import.meta.dirname, "../supabase/migrations");
+export const SCHEMA = SUPABASE + readdirSync(DIR).filter((f) => f.endsWith(".sql")).sort().map((f) => readFileSync(join(DIR, f), "utf8")).join("\n");

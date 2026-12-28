@@ -1,6 +1,7 @@
 // The MCP server: JSON-RPC over plain HTTP POST (MCP's Streamable HTTP, without sessions or streams). Every request is
 // answered on its own, so any server can take it and a restart loses nothing. Pure: it runs the tools through Ops,
 // so tests drive it with fake actions.
+import { TOOL_OP, mustAllow, toolAllowed, type Access } from "./access";
 import { INBOX_TOOLS, inboxOn } from "../inboxOn";
 import { ApiError, INBOX_KINDS, MAX_BATCH, MAX_BULK, days, deleteArgs, generationInput, id, inboxQuery, inboxStatus, inboxThreadArgs, mediaLink, optionalId, postFields, postList, range, replyText, retryArgs, retryFixes, webhookInput } from "./input";
 import { MAX_NOTIFICATIONS, NOTIFICATION_TYPES, notificationQuery } from "./notifications";
@@ -271,11 +272,15 @@ export const TOOLS: Tool[] = [
   },
 ];
 
-export function instructions(timezone: string) {
+export function instructions(timezone: string, access: Access = "full") {
   return [
     "Xcalibruh schedules posts to X (Twitter) from one calendar. Channels are the connected X accounts.",
     "Call list_channels first and only use the channel ids it returns. Respect each channel's character_limit and required settings.",
-    "Save posts as drafts unless the user clearly asks to schedule or publish them.",
+    access === "full"
+      ? "Save posts as drafts unless the user clearly asks to schedule or publish them."
+      : access === "draft"
+        ? "This connection can only write drafts. Always use mode draft with a publish_at; a person schedules them in Xcalibruh."
+        : "This connection can only read. It can't write, change or publish posts.",
     `Send times as ISO 8601 with an offset. The workspace time zone is ${timezone}.`,
     "Never invent facts, numbers, quotes or customer names.",
   ].join("\n");
@@ -395,10 +400,12 @@ export async function callTool(ops: Ops, name: string, args: Json): Promise<unkn
 export const liveTools = (): Tool[] => (inboxOn() ? TOOLS : TOOLS.filter((t) => !INBOX_TOOLS.includes(t.name)));
 
 /** Options for one connection: tools to leave out (the directory listing hides AI pictures and videos). */
-export type McpOptions = { hide?: ReadonlySet<string>; oauth?: boolean };
+export type McpOptions = { hide?: ReadonlySet<string>; oauth?: boolean; access?: Access };
 
 async function one(msg: unknown, ops: Ops, timezone: string, opts: McpOptions = {}): Promise<unknown | null> {
-  const shown = liveTools().filter((t) => !opts.hide?.has(t.name));
+  const access = opts.access ?? "full";
+  const known = liveTools().filter((t) => !opts.hide?.has(t.name));
+  const shown = known.filter((t) => toolAllowed(access, t.name));
   // Apps that sign in (Claude, ChatGPT) see each tool's sign-in: ChatGPT reads securitySchemes on every tool.
   const tools = opts.oauth ? shown.map((t) => ({ ...t, securitySchemes: [{ type: "oauth2", scopes: ["mcp"] }] })) : shown;
   if (typeof msg !== "object" || msg === null || Array.isArray(msg)) return reply(null, { error: err(-32600, "Invalid request") });
@@ -416,7 +423,7 @@ async function one(msg: unknown, ops: Ops, timezone: string, opts: McpOptions = 
           protocolVersion: VERSIONS.includes(asked) ? asked : VERSIONS[0],
           capabilities: { tools: { listChanged: false } },
           serverInfo: SERVER,
-          instructions: instructions(timezone),
+          instructions: instructions(timezone, access),
         },
       });
     }
@@ -426,9 +433,10 @@ async function one(msg: unknown, ops: Ops, timezone: string, opts: McpOptions = 
       return reply(m.id, { result: { tools } });
     case "tools/call": {
       const name = params.name;
-      if (typeof name !== "string" || !tools.some((t) => t.name === name)) return reply(m.id, { error: err(-32602, `Unknown tool ${String(name)}`) });
+      if (typeof name !== "string" || !known.some((t) => t.name === name)) return reply(m.id, { error: err(-32602, `Unknown tool ${String(name)}`) });
       const args = (typeof params.arguments === "object" && params.arguments !== null && !Array.isArray(params.arguments) ? params.arguments : {}) as Json;
       try {
+        mustAllow({ access, via: opts.oauth ? "oauth" : "key" }, TOOL_OP[name]);
         const out = await callTool(ops, name, args);
         return reply(m.id, { result: { content: [{ type: "text", text: JSON.stringify(out) }], isError: false } });
       } catch (e) {

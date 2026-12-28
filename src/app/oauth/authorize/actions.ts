@@ -1,7 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { getCtx } from "@/lib/session";
+import { assertLiveSession, getCtx } from "@/lib/session";
+import { isAccess } from "@/lib/api/accessLevels";
 import { appUrl } from "@/lib/channels";
 import { backTo, cleanAuthorize, mcpUrlOf } from "@/lib/oauth/rules";
 import { connectableWorkspaces, createCode, getClient } from "@/lib/oauth/store";
@@ -21,6 +22,9 @@ export async function decide(form: FormData) {
   const workspaceId = String(form.get("workspace") ?? "");
   const allowed = await connectableWorkspaces(ctx.userId);
   if (!allowed.some((w) => w.id === workspaceId)) throw new Error("Pick a workspace you can use");
-  const code = await createCode({ clientId: ask.clientId, workspaceId, userId: ctx.userId, redirectUri: ask.redirectUri, challenge: ask.challenge, resource: ask.resource });
+  const access = form.get("access");
+  if (!isAccess(access)) throw new Error("Pick what the app can do");
+  await assertLiveSession();
+  const code = await createCode({ clientId: ask.clientId, workspaceId, userId: ctx.userId, redirectUri: ask.redirectUri, challenge: ask.challenge, resource: ask.resource, access });
   redirect(backTo(ask.redirectUri, { code, state: ask.state }));
 }

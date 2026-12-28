@@ -6,6 +6,7 @@ import type { GenRequest } from "../genRules";
 import type { Cursor, NotificationPage, NotificationType } from "./notifications";
 import type { InboxStatus } from "../inbox";
 import type { InboxKind } from "../providers/types";
+import type { Access } from "./accessLevels";
 
 export type ApiBrand = { id: string; name: string; needs_approval: boolean };
 
@@ -160,6 +161,10 @@ export type ApiCtx = {
   role: "owner" | "admin" | "editor";
   /** The brands the key's person may use, or null for every brand. */
   brandIds: string[] | null;
+  /** What the key or app may do (access.ts). Without it, everything its person can. */
+  access?: Access;
+  /** The key was made for some brands only, so its person's files in other brands stay out of reach. */
+  brandKey?: boolean;
   /** How the request signed in: an API key from Settings, or an app connected with OAuth (Claude's directory). */
   via?: "key" | "oauth";
   /** For an OAuth app: the redirect addresses it registered, which say which app it is (Claude or another). */

@@ -40,14 +40,15 @@ export function judgeUpload(claimed: string, head: Uint8Array, size: number): { 
 
 /**
  * Who is looking: members limited to some brands see those brands' files and the files they uploaded themselves.
- * `brandIds` null sees every file in the workspace.
+ * `brandIds` null sees every file in the workspace. `onlyBrands` (a key made for some brands): their own uploads count
+ * only when the file has no brand.
  */
-export type MediaScope = { brandIds: string[] | null; userId: string };
+export type MediaScope = { brandIds: string[] | null; userId: string; onlyBrands?: boolean };
 
 /** The PostgREST filter for a brand-limited member, or null for someone who sees everything. Ids must be UUIDs. */
 export function mediaFilter(scope?: MediaScope | null): string | null {
   if (!scope?.brandIds) return null;
   const brands = scope.brandIds.filter(isUuid);
-  const own = isUuid(scope.userId) ? `created_by.eq.${scope.userId}` : null;
+  const own = isUuid(scope.userId) ? (scope.onlyBrands ? `and(created_by.eq.${scope.userId},brand_id.is.null)` : `created_by.eq.${scope.userId}`) : null;
   return [brands.length ? `brand_id.in.(${brands.join(",")})` : null, own].filter(Boolean).join(",") || "id.is.null";
 }

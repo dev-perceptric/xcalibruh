@@ -12,7 +12,7 @@ export function SecureForm({ token }: { token: string }) {
     <PublicCard title={state.done ? "Signed out everywhere." : "Secure your account."} sub={state.done ? "Now set a new password." : "Sign out on every device."}>
       {state.done ? (
         <div className="mt-6 flex flex-col gap-3">
-          <p className="text-[14px] text-muted">Every device is signed out within the hour. Set a new password so the old one stops working, then turn on two-factor sign-in in Settings.</p>
+          <p className="text-[14px] text-muted">Every device is signed out within the hour.{state.removed ? ` ${state.removed === 1 ? "An API key or app" : `${state.removed} API keys or apps`} added since that sign-in ${state.removed === 1 ? "was" : "were"} removed.` : ""} Set a new password so the old one stops working, then turn on two-factor sign-in in Settings.</p>
           <LinkButton href="/reset" className="w-full justify-center max-sm:h-11">
             Set a new password
           </LinkButton>

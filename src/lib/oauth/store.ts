@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { adminClient } from "../supabase/server";
 import { hashToken } from "../crypto";
 import { ApiError } from "../api/input";
+import { savedAccess, type Access } from "../api/accessLevels";
 import type { ApiCtx } from "../api/types";
 import { record } from "../auditActor";
 import { ACCESS_SECONDS, CODE_MINUTES, REFRESH_DAYS, isAccessToken, newAccessToken, newClientId, newCode, newRefreshToken, pkceOk, redirectMatches } from "./rules";
@@ -37,11 +38,11 @@ export async function connectableWorkspaces(userId: string): Promise<{ id: strin
   return ((data ?? []) as unknown as { workspace_id: string; workspaces: { name: string } }[]).map((r) => ({ id: r.workspace_id, name: r.workspaces.name }));
 }
 
-export async function createCode(a: { clientId: string; workspaceId: string; userId: string; redirectUri: string; challenge: string; resource: string | null }): Promise<string> {
+export async function createCode(a: { clientId: string; workspaceId: string; userId: string; redirectUri: string; challenge: string; resource: string | null; access: Access }): Promise<string> {
   const code = newCode();
   const { error } = await adminClient()
     .from("oauth_codes")
-    .insert({ hash: hashToken(code), client_id: a.clientId, workspace_id: a.workspaceId, user_id: a.userId, redirect_uri: a.redirectUri, challenge: a.challenge, resource: a.resource, expires_at: new Date(Date.now() + CODE_MINUTES * 60000).toISOString() });
+    .insert({ hash: hashToken(code), client_id: a.clientId, workspace_id: a.workspaceId, user_id: a.userId, redirect_uri: a.redirectUri, challenge: a.challenge, resource: a.resource, access: a.access, expires_at: new Date(Date.now() + CODE_MINUTES * 60000).toISOString() });
   if (error) throw new Error("Couldn't finish connecting. Try again.");
   return code;
 }
@@ -73,7 +74,7 @@ export async function exchangeCode(f: Record<string, string>): Promise<Pair> {
     .eq("hash", hash)
     .is("used_at", null)
     .gt("expires_at", new Date().toISOString())
-    .select("client_id, workspace_id, user_id, redirect_uri, challenge")
+    .select("client_id, workspace_id, user_id, redirect_uri, challenge, access")
     .maybeSingle();
   if (error) throw busy();
   if (!c) {
@@ -83,14 +84,14 @@ export async function exchangeCode(f: Record<string, string>): Promise<Pair> {
   if (c.client_id !== f.client_id) throw new OAuthError("invalid_grant", "The code was issued to another app");
   if (!redirectMatches([c.redirect_uri as string], f.redirect_uri)) throw new OAuthError("invalid_grant", "The redirect_uri doesn't match the one used to sign in");
   if (!pkceOk(f.code_verifier, c.challenge as string)) throw new OAuthError("invalid_grant", "The code_verifier doesn't match the code_challenge");
-  const { error: e2 } = await db.from("oauth_grants").insert({ id: grantId, client_id: c.client_id, workspace_id: c.workspace_id, user_id: c.user_id });
+  const { error: e2 } = await db.from("oauth_grants").insert({ id: grantId, client_id: c.client_id, workspace_id: c.workspace_id, user_id: c.user_id, access: c.access });
   // A second use of the code got here first and wrote the grant as revoked.
   if (e2?.code === "23505") throw new OAuthError("invalid_grant", "The code is wrong, used or expired");
   if (e2) throw busy();
   const pair = await issue(grantId);
   // The token request comes from the app's server, so there's no browser IP to keep.
   await record(
-    { workspaceId: c.workspace_id as string, action: "app.connected", target: { type: "app", id: grantId, label: (await getClient(c.client_id as string).catch(() => null))?.name ?? null } },
+    { workspaceId: c.workspace_id as string, action: "app.connected", target: { type: "app", id: grantId, label: (await getClient(c.client_id as string).catch(() => null))?.name ?? null }, meta: { access: c.access as string } },
     { id: c.user_id as string, kind: "user", label: null, ip: null },
   );
   return pair;
@@ -152,9 +153,9 @@ const unauthorized = (message: string) => new ApiError(401, "unauthorized", mess
 export async function oauthCtx(token: string): Promise<ApiCtx> {
   if (!isAccessToken(token)) throw unauthorized("Connect again");
   const db = adminClient();
-  const { data: t, error } = await db.from("oauth_tokens").select("grant_id, access_expires_at, oauth_grants(workspace_id, user_id, revoked_at, last_used_at, oauth_clients(redirect_uris))").eq("access_hash", hashToken(token)).maybeSingle();
+  const { data: t, error } = await db.from("oauth_tokens").select("grant_id, access_expires_at, oauth_grants(workspace_id, user_id, access, revoked_at, last_used_at, oauth_clients(redirect_uris))").eq("access_hash", hashToken(token)).maybeSingle();
   if (error) throw new ApiError(503, "unavailable", "Couldn't check the sign-in just now. Try again in a moment.");
-  const g = t?.oauth_grants as unknown as { workspace_id: string; user_id: string; revoked_at: string | null; last_used_at: string | null; oauth_clients: { redirect_uris: string[] | null } | null } | null;
+  const g = t?.oauth_grants as unknown as { workspace_id: string; user_id: string; access: string; revoked_at: string | null; last_used_at: string | null; oauth_clients: { redirect_uris: string[] | null } | null } | null;
   if (!t || !g || g.revoked_at) throw unauthorized("This connection was removed. Connect again.");
   if (new Date(t.access_expires_at as string).getTime() < Date.now()) throw unauthorized("The access token expired");
   const { data: m, error: e2 } = await db.from("members").select("role, brand_ids, workspaces(name, timezone)").eq("workspace_id", g.workspace_id).eq("user_id", g.user_id).maybeSingle();
@@ -174,19 +175,20 @@ export async function oauthCtx(token: string): Promise<ApiCtx> {
     userId: g.user_id,
     role,
     brandIds: role === "owner" || role === "admin" ? null : ((m.brand_ids as string[] | null) ?? null),
+    access: savedAccess(g.access),
     via: "oauth",
     // Unknown app: treat it like Claude, so the directory's rules hold when in doubt.
     appRedirects: g.oauth_clients?.redirect_uris ?? ["https://claude.ai"],
   };
 }
 
-export type ConnectedApp = { id: string; name: string; created_at: string; last_used_at: string | null; user_id: string };
+export type ConnectedApp = { id: string; name: string; access: Access; created_at: string; last_used_at: string | null; user_id: string };
 
 /** Apps connected to this workspace with OAuth and not revoked, for Settings. */
 export async function listConnectedApps(workspaceId: string): Promise<ConnectedApp[]> {
-  const { data, error } = await adminClient().from("oauth_grants").select("id, created_at, last_used_at, user_id, oauth_clients(name)").eq("workspace_id", workspaceId).is("revoked_at", null).order("created_at", { ascending: false });
+  const { data, error } = await adminClient().from("oauth_grants").select("id, access, created_at, last_used_at, user_id, oauth_clients(name)").eq("workspace_id", workspaceId).is("revoked_at", null).order("created_at", { ascending: false });
   if (error) throw new Error(error.message);
-  return ((data ?? []) as unknown as (Omit<ConnectedApp, "name"> & { oauth_clients: { name: string } })[]).map((r) => ({ id: r.id, name: r.oauth_clients?.name ?? "MCP app", created_at: r.created_at, last_used_at: r.last_used_at, user_id: r.user_id }));
+  return ((data ?? []) as unknown as (Omit<ConnectedApp, "name"> & { oauth_clients: { name: string } })[]).map((r) => ({ id: r.id, name: r.oauth_clients?.name ?? "MCP app", access: r.access, created_at: r.created_at, last_used_at: r.last_used_at, user_id: r.user_id }));
 }
 
 export async function revokeConnectedApp(workspaceId: string, id: string) {

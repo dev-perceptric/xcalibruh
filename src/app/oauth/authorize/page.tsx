@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { PublicCard } from "@/components/PublicCard";
+import { AccessChoice } from "@/components/AccessChoice";
 import { Button } from "@/components/ui";
 import { getCtx } from "@/lib/session";
 import { appUrl } from "@/lib/channels";
@@ -44,8 +45,9 @@ export default async function Authorize({ searchParams }: { searchParams: Promis
             Connecting an app takes a member role in a workspace. Clients can&rsquo;t connect apps.
           </p>
         )}
+        {workspaces.length ? <AccessChoice legend="It can" name="access" defaultValue="full" /> : null}
         <div className="rounded-md bg-shell-deep px-3.5 py-3 text-[13px] text-body">
-          It can see your X accounts, posts, media and results, and create, change, schedule and delete posts in this workspace, with your role and brands. You can remove it any time in Settings, API and MCP.
+          It works in this workspace with your role and brands. You can remove it any time in Settings, API and MCP.
         </div>
         <div className="flex gap-2">
           <Button type="submit" name="decision" value="cancel" variant="ghost" className="flex-1 max-sm:h-11">

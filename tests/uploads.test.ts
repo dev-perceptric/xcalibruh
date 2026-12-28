@@ -97,4 +97,6 @@ test("media filter: brand-limited members see their brands' files and their own;
   // Anything that isn't a UUID never reaches the filter string.
   assert.equal(mediaFilter({ brandIds: ["x),id.neq.(0"], userId: "bad" }), "id.is.null");
   assert.equal(mediaFilter({ brandIds: [], userId: u }), `created_by.eq.${u}`);
+  // A key made for some brands: its person's uploads in other brands stay out.
+  assert.equal(mediaFilter({ brandIds: [b1], userId: u, onlyBrands: true }), `brand_id.in.(${b1}),and(created_by.eq.${u},brand_id.is.null)`);
 });

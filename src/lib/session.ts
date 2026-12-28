@@ -105,6 +105,13 @@ export async function managerCtx() {
   return ctx;
 }
 
+/** Asks Supabase Auth whether this session still exists. getCtx trusts a token until it expires (up to an hour after
+ *  "Sign out everywhere"), so making something that outlives the session, like an API key, asks first. */
+export async function assertLiveSession() {
+  const { data, error } = await (await userClient()).auth.getUser();
+  if (error || !data.user) throw new Error("Couldn't check your sign-in. Sign in again and try once more.");
+}
+
 /** getCtx for actions that write posts or channels. Throws for clients. */
 export async function writerCtx() {
   const ctx = await getCtx();

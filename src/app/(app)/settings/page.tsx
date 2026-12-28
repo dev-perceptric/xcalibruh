@@ -98,13 +98,14 @@ async function membersTab(ctx: Ctx): Promise<MembersInfo> {
 
 /** Null when the keys can't be read. */
 async function apiTab(ctx: Ctx): Promise<ApiInfo | null> {
-  const [keys, apps, hooks] = await Promise.all([
+  const [keys, apps, hooks, brands] = await Promise.all([
     listApiKeys(ctx.workspaceId).catch(() => null),
     listConnectedApps(ctx.workspaceId).catch(() => []),
     // If these can't be read, the rest of the tab still shows.
     listWebhooks(ctx.workspaceId).catch(() => null),
+    getBrandCtx().then((b) => b.brands.map((x) => ({ id: x.id, name: x.name }))),
   ]);
-  return keys ? { base: appUrl(), docs: "https://xcalibruh.com/api", keys, apps, hooks } : null;
+  return keys ? { base: appUrl(), docs: "https://xcalibruh.com/api", keys, apps, hooks, brands } : null;
 }
 
 async function billingTab(ctx: Ctx): Promise<BillingInfo> {

@@ -42,7 +42,7 @@ export function llmsTxt(origin: string): string {
     "",
     "## Sign in",
     "",
-    "- API key: make one in Xcalibruh, Settings, API and MCP. Send it as Authorization: Bearer xcb_... A key acts as the person who made it. 120 requests a minute per key.",
+    "- API key: make one in Xcalibruh, Settings, API and MCP. Send it as Authorization: Bearer xcb_... A key acts as the person who made it, and can be limited: read only, drafts only, some brands, an end date. 120 requests a minute per key.",
     `- OAuth: apps that sign people in use OAuth 2.1 with PKCE and dynamic registration: ${authServerUrl(origin)}. Access tokens work wherever a key does.`,
     `- Apps that only take a link: ${mcpUrlOf(origin)}/<key>`,
     "",

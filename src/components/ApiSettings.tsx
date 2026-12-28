@@ -7,14 +7,20 @@ import { Button, CardHead, Checkbox, CopyField, Empty, Field, IconButton, Input,
 import { HoverTip } from "./Floating";
 import { MenuButton, MenuItem } from "./Menu";
 import { Modal } from "./Overlay";
-import { askConfirm, askText, tell } from "./Dialogs";
+import { AccessChoice } from "./AccessChoice";
+import { Select } from "./Select";
+import { askConfirm, tell } from "./Dialogs";
 import { fmtDate } from "@/lib/format";
 import { addWebhook, newApiKey, removeApiKey, removeConnectedApp, removeWebhook, saveWebhookOn, sendTestWebhook } from "@/app/(app)/settings/actions";
 import { EVENTS } from "@/lib/api/events";
+import { accessLabel, keyEnded, type Access } from "@/lib/api/accessLevels";
+import type { NewKey } from "@/lib/api/keyRules";
 
 type Hook = { id: string; url: string; events: string[]; enabled: boolean; failures: number; last_status: number | null; last_error: string | null; last_delivered_at: string | null };
-type App = { id: string; name: string; created_at: string; last_used_at: string | null };
-export type ApiInfo = { base: string; docs: string; keys: { id: string; name: string; prefix: string; created_at: string; last_used_at: string | null }[]; apps: App[]; hooks: Hook[] | null };
+type App = { id: string; name: string; access: Access; created_at: string; last_used_at: string | null };
+type Key = { id: string; name: string; prefix: string; access: Access; brand_ids: string[] | null; expires_at: string | null; created_at: string; last_used_at: string | null };
+type Brand = { id: string; name: string };
+export type ApiInfo = { base: string; docs: string; keys: Key[]; apps: App[]; hooks: Hook[] | null; brands: Brand[] };
 
 const EVENT_LABEL: Record<string, string> = {
   "post.published": "A post went out",
@@ -25,20 +31,86 @@ const EVENT_LABEL: Record<string, string> = {
   "channel.reconnect": "An X account needs reconnecting",
 };
 
-/** Keys for the REST API and the MCP server. A key acts as the person who made it. */
+const ENDS = [
+  { value: 0, label: "Never" },
+  { value: 30, label: "In 30 days" },
+  { value: 90, label: "In 90 days" },
+  { value: 365, label: "In a year" },
+];
+
+/** A key's limits in one line: "Drafts only · Acme · ends Mar 3". */
+function limitsOf(k: Key, brands: Brand[]) {
+  const names = k.brand_ids?.map((id) => brands.find((b) => b.id === id)?.name).filter(Boolean);
+  return [accessLabel(k.access), names ? names.join(", ") || "its brand was deleted" : null, k.expires_at && !keyEnded(k.expires_at) ? `ends ${fmtDate(k.expires_at)}` : null].filter(Boolean).join(" · ");
+}
+
+/** Name a key and pick what it can do, where and for how long. It starts on drafts only. */
+function KeyDialog({ brands, onClose, onMade }: { brands: Brand[]; onClose: () => void; onMade: (key: string) => void }) {
+  const [busy, start] = useTransition();
+  const [name, setName] = useState("");
+  const [access, setAccess] = useState<Access>("draft");
+  const [picked, setPicked] = useState<string[] | null>(null);
+  const [days, setDays] = useState(0);
+  const [error, setError] = useState("");
+  const make = () =>
+    start(async () => {
+      const r = await newApiKey({ name, access, brandIds: picked, days: (days || null) as NewKey["days"] });
+      if (r.key) onMade(r.key);
+      else setError(r.error ?? "Couldn't make the key");
+    });
+  return (
+    <Modal
+      title="New API key"
+      onClose={onClose}
+      footer={
+        <>
+          <Button variant="plain" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button onClick={make} disabled={busy || !name.trim() || picked?.length === 0}>
+            Make key
+          </Button>
+        </>
+      }
+    >
+      <Field label="Name">
+        <Input autoFocus aria-label="Name" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} placeholder="Claude, Cursor, our website" />
+      </Field>
+      <AccessChoice legend="It can" name="key-access" value={access} onChange={setAccess} />
+      {brands.length > 1 ? (
+        <Field label="Brands">
+          <div className="flex max-h-56 flex-col overflow-y-auto rounded-md bg-shell-deep p-1">
+            <label className="flex min-h-9 cursor-pointer items-center gap-2 rounded-sm px-2.5 text-[14px] hover:bg-hover">
+              <Checkbox checked={!picked} onChange={(on) => setPicked(on ? null : [])} />
+              All brands
+            </label>
+            {brands.map((b) => (
+              <label key={b.id} className="flex min-h-9 cursor-pointer items-center gap-2 rounded-sm px-2.5 text-[14px] hover:bg-hover">
+                <Checkbox checked={picked?.includes(b.id) ?? false} onChange={(on) => setPicked(on ? [...(picked ?? []), b.id] : (picked ?? []).filter((x) => x !== b.id))} />
+                <span className="min-w-0 wrap-anywhere">{b.name}</span>
+              </label>
+            ))}
+          </div>
+        </Field>
+      ) : null}
+      <Field label="Ends">
+        <Select ariaLabel="Ends" value={days} options={ENDS} onChange={setDays} />
+      </Field>
+      {error ? (
+        <p role="alert" className="text-[13px] text-danger">
+          {error}
+        </p>
+      ) : null}
+    </Modal>
+  );
+}
+
+/** Keys for the REST API and the MCP server. A key acts as the person who made it, within its limits. */
 export function ApiSection({ api }: { api: ApiInfo }) {
   const [busy, start] = useTransition();
   const [made, setMade] = useState<{ key: string } | null>(null);
   const mcp = `${api.base}/api/mcp`;
-  const add = async () => {
-    const name = await askText("New API key", { placeholder: "Claude, Cursor, our website", ok: "Make key" });
-    if (!name) return;
-    start(async () => {
-      const r = await newApiKey(name);
-      if (r.error) await tell("Couldn't make the key", r.error);
-      else if (r.key) setMade({ key: r.key });
-    });
-  };
+  const [adding, setAdding] = useState(false);
   const del = async (k: ApiInfo["keys"][number]) => {
     if (!(await askConfirm(`Delete ${k.name}?`, { body: "Apps using this key stop working.", ok: "Delete", danger: true }))) return;
     start(async () => {
@@ -59,7 +131,7 @@ export function ApiSection({ api }: { api: ApiInfo }) {
       </Rows>
       <Panel className="overflow-hidden">
         <CardHead label="Keys" icon={<KeyRound />} count={api.keys.length}>
-          <Button variant="ghost" size="sm" disabled={busy} onClick={() => void add()}>
+          <Button variant="ghost" size="sm" disabled={busy} onClick={() => setAdding(true)}>
             <Plus /> Add
           </Button>
         </CardHead>
@@ -73,9 +145,15 @@ export function ApiSection({ api }: { api: ApiInfo }) {
                 }
                 title={k.name}
                 sub={
-                  <span className="block truncate">
-                    <span className="font-mono">{k.prefix}…</span> {k.last_used_at ? `used ${timeAgo(k.last_used_at)}` : "not used yet"}
-                  </span>
+                  <>
+                    <span className="block wrap-anywhere">
+                      {limitsOf(k, api.brands)}
+                      {keyEnded(k.expires_at) ? <span className="text-danger"> · Ended {fmtDate(k.expires_at!)}</span> : null}
+                    </span>
+                    <span className="block truncate">
+                      <span className="font-mono">{k.prefix}…</span> {k.last_used_at ? `used ${timeAgo(k.last_used_at)}` : "not used yet"}
+                    </span>
+                  </>
                 }
               >
                 <IconButton label="Delete key" align="end" onClick={() => del(k)} disabled={busy}>
@@ -90,6 +168,16 @@ export function ApiSection({ api }: { api: ApiInfo }) {
       </Panel>
       {api.apps.length ? <ConnectedApps apps={api.apps} /> : null}
       {api.hooks ? <Webhooks hooks={api.hooks} /> : null}
+      {adding ? (
+        <KeyDialog
+          brands={api.brands}
+          onClose={() => setAdding(false)}
+          onMade={(key) => {
+            setAdding(false);
+            setMade({ key });
+          }}
+        />
+      ) : null}
       {made ? (
         <Modal title="Your new key" wide onClose={() => setMade(null)} footer={<Button onClick={() => setMade(null)}>Done</Button>}>
           <p className="text-[14px] text-muted">It shows only once. Keep it somewhere safe.</p>
@@ -127,7 +215,7 @@ function ConnectedApps({ apps }: { apps: App[] }) {
               </RowIcon>
             }
             title={a.name}
-            sub={a.last_used_at ? `Used ${timeAgo(a.last_used_at)}` : `Connected ${fmtDate(a.created_at)}`}
+            sub={`${accessLabel(a.access)} · ${a.last_used_at ? `used ${timeAgo(a.last_used_at)}` : `connected ${fmtDate(a.created_at)}`}`}
           >
             <IconButton label="Remove app" align="end" onClick={() => del(a)} disabled={busy}>
               <Trash2 />

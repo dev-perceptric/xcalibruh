@@ -30,6 +30,7 @@ Write, schedule and measure posts on X from one calendar. Next.js and Supabase. 
 
 ## API and MCP
 - The REST API (`/api/v1`) and the MCP server (`/api/mcp`) run the same actions (`src/lib/api/ops.ts`). Add a feature to both or to neither.
+- A key or connected app is read only, drafts only or full access. `src/lib/api/access.ts` holds which action takes which, and both doors go through it. A new action gets its level there.
 - Every write goes through `savePost`, so limits, settings, media, plan, brands and approvals are always checked.
 - Input is checked in `src/lib/api/input.ts` and the protocol in `src/lib/api/mcp.ts`, both pure.
 - Anything the server fetches for people (webhook URLs, feeds, links to upload from) goes through `src/lib/api/fetchSafe.ts` or `src/lib/safefetch.ts`. Never call a person's URL with plain `fetch`.

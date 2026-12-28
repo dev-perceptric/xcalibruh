@@ -4,12 +4,13 @@ import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { revokeConnectedApp } from "@/lib/oauth/store";
 import { redirect, unstable_rethrow } from "next/navigation";
-import { WORKSPACE_COOKIE, canManage, getCtx, managerCtx, type Ctx, type Role } from "@/lib/session";
+import { WORKSPACE_COOKIE, assertLiveSession, canManage, getCtx, managerCtx, type Ctx, type Role } from "@/lib/session";
 import { deleteAccount, requestWorkspaceDelete } from "@/lib/workspaceDelete";
 import { BRAND_COOKIE, createBrand, createReviewLink, deleteBrand, renameBrand, revokeReviewLink, setApproval } from "@/lib/brands";
 import { createInvite, removeMember, revokeInvite, setMemberBrands, setMemberRole } from "@/lib/team";
 import { adminClient, userClient } from "@/lib/supabase/server";
 import { createApiKey, deleteApiKey } from "@/lib/api/keys";
+import { cleanNewKey, type NewKey } from "@/lib/api/keyRules";
 import { assertCanUseApprovals } from "@/lib/billing";
 import { createWebhook, deleteWebhook, setWebhookOn, testWebhook } from "@/lib/webhooks";
 import { webhookInput } from "@/lib/api/input";
@@ -191,10 +192,11 @@ export async function removeMemberFrom(userId: string) {
 
 // API and MCP keys
 
-export async function newApiKey(name: string): Promise<{ error?: string; key?: string }> {
+export async function newApiKey(input: NewKey): Promise<{ error?: string; key?: string }> {
   try {
     const ctx = await managerCtx();
-    const { key } = await createApiKey(ctx.workspaceId, ctx.userId, name);
+    await assertLiveSession();
+    const { key } = await createApiKey(ctx.workspaceId, ctx.userId, cleanNewKey(input));
     revalidatePath("/settings");
     return { key };
   } catch (e) {
