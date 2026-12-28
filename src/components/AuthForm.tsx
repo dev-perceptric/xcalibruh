@@ -436,10 +436,15 @@ export function AuthForm({ mode, next, email, notice, google: googleOn = false, 
       )}
       {mode === "signup" && !policiesPublished() ? (
         <p className="mt-3 text-[13px] text-muted">
-          How we handle your data:{" "}
+          By creating an account, you agree to the{" "}
+          <Link href="/terms" target="_blank" className={`${footLink} ${TOUCH_LINK}`}>
+            Terms
+          </Link>
+          . Our{" "}
           <Link href="/privacy" target="_blank" className={`${footLink} ${TOUCH_LINK}`}>
             Privacy Policy
-          </Link>
+          </Link>{" "}
+          says how we handle your data.
         </p>
       ) : null}
       {mode === "reset" ? null : (

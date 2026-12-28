@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CookieSettings } from "@/components/CookieConsent";
-import { PublicFrame } from "@/components/PublicCard";
+import { LegalPage, Mail, Out, Rows, type LegalSection } from "@/components/LegalPage";
 import { AUDIT_KEEP_DAYS } from "@/lib/auditLogRules";
 import { RETENTION } from "@/lib/retention";
-import POLICIES from "../../../compliance/policies.json";
 
 // The privacy policy. It says what the code does today, so a change to what's stored, for how long, or who gets it
 // changes this page too: retention.ts (keep times), ops/backup.sh (backups), compliance/subprocessors.json (companies).
@@ -12,34 +10,7 @@ import POLICIES from "../../../compliance/policies.json";
 
 export const metadata: Metadata = { title: "Privacy Policy · Xcalibruh", description: "What Xcalibruh collects, why, who helps us run it, and how to delete it.", alternates: { canonical: "/privacy" } };
 
-const MAIL = "support@xcalibruh.com";
-const updated = new Date(`${POLICIES.privacy.version}T00:00:00Z`).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
-
-function Out({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a href={href} className="text-ink underline decoration-line-strong underline-offset-4 hover:decoration-signal">
-      {children}
-    </a>
-  );
-}
-
-const Mail = () => <Out href={`mailto:${MAIL}`}>{MAIL}</Out>;
-
-/** Rows of a name and what it means, split by hairlines. */
-function Rows({ rows }: { rows: [string, React.ReactNode][] }) {
-  return (
-    <dl className="border-t border-line">
-      {rows.map(([k, v]) => (
-        <div key={k} className="grid gap-x-6 gap-y-1 border-b border-line py-3 sm:grid-cols-[190px_1fr]">
-          <dt className="font-medium text-ink">{k}</dt>
-          <dd>{v}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
+const SECTIONS: LegalSection[] = [
   {
     id: "collect",
     title: "What we collect",
@@ -218,41 +189,5 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
 ];
 
 export default function Privacy() {
-  return (
-    <PublicFrame>
-      <main className="mx-auto w-[calc(100%-32px)] max-w-[1168px] flex-1 border-x border-line px-5 pt-14 pb-[calc(80px+var(--consent-space,0px))] sm:px-8 sm:pt-20">
-        <header className="max-w-[720px]">
-          <h1 className="font-serif text-[40px] leading-[1.08] font-light text-ink sm:text-[56px]">Privacy Policy</h1>
-          <p className="mt-5 text-[17px] leading-relaxed text-muted">What Xcalibruh collects, why, who helps us run it, and how to delete it.</p>
-          <p className="mt-4 font-mono text-[13px] text-muted">Updated {updated}</p>
-        </header>
-        <div className="mt-14 grid gap-12 lg:grid-cols-[220px_minmax(0,720px)]">
-          <nav aria-label="On this page" className="hidden lg:block">
-            <ol className="sticky top-8 space-y-2 text-[14px] text-muted">
-              {SECTIONS.map((s) => (
-                <li key={s.id}>
-                  <a href={`#${s.id}`} className="hover:text-ink">
-                    {s.title}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-          <div className="space-y-12 text-[15px] leading-relaxed text-muted">
-            {SECTIONS.map((s) => (
-              <section key={s.id} id={s.id} className="scroll-mt-8 space-y-4">
-                <h2 className="font-serif text-[26px] leading-tight font-light text-ink">{s.title}</h2>
-                {s.body}
-              </section>
-            ))}
-            <p className="border-t border-line pt-6">
-              <Link href="/" className="text-ink underline decoration-line-strong underline-offset-4 hover:decoration-signal">
-                Back to Xcalibruh
-              </Link>
-            </p>
-          </div>
-        </div>
-      </main>
-    </PublicFrame>
-  );
+  return <LegalPage doc="privacy" title="Privacy Policy" line="What Xcalibruh collects, why, who helps us run it, and how to delete it." sections={SECTIONS} />;
 }
