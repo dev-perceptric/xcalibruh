@@ -23,12 +23,12 @@ export function Icon({ name }: { name: IconName }) {
   );
 }
 
-/** A square with an icon and a mono word. `tone`: b blue, r red, g green; ink without one. */
-export function Chip({ icon, tone = "", off = false, children }: { icon: IconName; tone?: "" | "b" | "r" | "g"; off?: boolean; children: React.ReactNode }) {
+/** A square with an icon (or a logo) and a mono word. `tone`: b blue, r red, g green; ink without one. */
+export function Chip({ icon, tone = "", off = false, children }: { icon: IconName | React.ReactElement; tone?: "" | "b" | "r" | "g"; off?: boolean; children: React.ReactNode }) {
   return (
     <span className={`chip ${tone} ${off ? "off" : ""}`}>
       <i>
-        <Icon name={icon} />
+        {typeof icon === "string" ? <Icon name={icon} /> : icon}
       </i>
       {children}
     </span>

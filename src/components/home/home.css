@@ -512,6 +512,16 @@ html:has(.home) {
     letter-spacing: -0.03em;
     color: #13100cc9;
   }
+  .wk li {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .wk .logo {
+    width: 22px;
+    height: 22px;
+    flex: none;
+  }
   .two {
     display: grid;
     grid-template-columns: 1.35fr 1fr;

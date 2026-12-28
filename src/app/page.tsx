@@ -6,6 +6,7 @@ import { Icon } from "@/components/home/parts";
 import { Code, Features, Final, Hours, Plans, Retry, Thread, UseCases, type PlanView } from "@/components/home/Sections";
 import "@/components/home/home.css";
 import { Logo } from "@/components/Logo";
+import { ToolLogo } from "@/components/ToolLogo";
 import { PixelField } from "@/components/PixelField";
 import { TRIAL_DAYS } from "@/lib/billing";
 import { PLANS, type PlanId } from "@/lib/plans";
@@ -121,8 +122,11 @@ export default function Home() {
               <b>Works with the agents</b> and tools you already have open
             </p>
             <ul>
-              {["Claude", "ChatGPT", "Cursor", "VS Code", "n8n", "Any MCP client"].map((x) => (
-                <li key={x}>{x}</li>
+              {(["Claude", "ChatGPT", "Cursor", "VS Code", "n8n", "Any MCP client"] as const).map((x) => (
+                <li key={x}>
+                  <ToolLogo name={x} />
+                  {x}
+                </li>
               ))}
             </ul>
           </div>

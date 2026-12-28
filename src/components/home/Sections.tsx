@@ -6,6 +6,7 @@ import { dissolve, still, type Field } from "@/lib/pixels";
 import type { Sword } from "@/vendor/hairline";
 import { Hairline, type FigureName } from "../Hairline";
 import { PixelField } from "../PixelField";
+import { ToolLogo } from "../ToolLogo";
 import { Blocks, Chip, Drawn, Icon, Pan, Sample, useSteps, type IconName } from "./parts";
 
 // The parts of the homepage that answer the pointer or play once: tabs, the hours figure, a retry, the use cases, the
@@ -21,8 +22,8 @@ const FEATURES: { title: string; line: string; show: React.ReactNode }[] = [
           <Hairline name="relay" walk="loop" />
         </div>
         <div className="chips">
-          {["Claude", "ChatGPT", "Cursor", "cron.js"].map((x) => (
-            <Chip key={x} icon="key">
+          {(["Claude", "ChatGPT", "Cursor", "cron.js"] as const).map((x) => (
+            <Chip key={x} icon={<ToolLogo name={x} />}>
               {x}
             </Chip>
           ))}
