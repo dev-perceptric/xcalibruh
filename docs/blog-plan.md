@@ -1,6 +1,6 @@
 # 200 articles for the blog
 
-Every one is for someone about to choose a tool: best-of lists, alternatives, comparisons and pricing. The first two are written. How to write the rest is in [blog.md](blog.md).
+Every one is for someone about to choose a tool: best-of lists, alternatives, comparisons and pricing. The ones marked Written are done. How to write the rest is in [blog.md](blog.md).
 
 **Data** says what's left to collect. "Ready" means every tool the title names, or the main ones it needs, is already in `content/blog/tools.json` with a price and a picture, so start there. "Collect" means read those tools' pages first. Some of them may have closed or changed their name by then: check, and swap the article for another tool if so.
 
@@ -10,16 +10,16 @@ Titles get their count ("9 Best...") when the list is final. Keywords are our ow
 
 | # | Title | Address | Keyword | Data | Status |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 10 Best Typefully Alternatives in 2027 | `typefully-alternatives` | typefully alternatives | Ready | Written |
-| 2 | Best Hypefury Alternatives in 2027 | `hypefury-alternatives` | hypefury alternatives | Ready | Planned |
-| 3 | Best Tweet Hunter Alternatives in 2027 | `tweet-hunter-alternatives` | tweet hunter alternatives | Ready | Planned |
-| 4 | Best Buffer Alternatives in 2027 | `buffer-alternatives` | buffer alternatives | Ready | Planned |
-| 5 | Best Postwise Alternatives in 2027 | `postwise-alternatives` | postwise alternatives | Ready | Planned |
-| 6 | Best Publer Alternatives in 2027 | `publer-alternatives` | publer alternatives | Ready | Planned |
-| 7 | Best Postiz Alternatives in 2027 | `postiz-alternatives` | postiz alternatives | Ready | Planned |
-| 8 | Best Circleboom Alternatives in 2027 | `circleboom-alternatives` | circleboom alternatives | Ready | Planned |
-| 9 | Best Fedica Alternatives in 2027 | `fedica-alternatives` | fedica alternatives | Ready | Planned |
-| 10 | Best Metricool Alternatives in 2027 | `metricool-alternatives` | metricool alternatives | Ready | Planned |
+| 1 | 12 Best Typefully Alternatives in 2027 | `typefully-alternatives` | typefully alternatives | Ready | Written |
+| 2 | 9 Best Hypefury Alternatives in 2027 | `hypefury-alternatives` | hypefury alternatives | Ready | Written |
+| 3 | 9 Best Tweet Hunter Alternatives in 2027 | `tweet-hunter-alternatives` | tweet hunter alternatives | Ready | Written |
+| 4 | 9 Best Buffer Alternatives in 2027 | `buffer-alternatives` | buffer alternatives | Ready | Written |
+| 5 | 9 Best Postwise Alternatives in 2027 | `postwise-alternatives` | postwise alternatives | Ready | Written |
+| 6 | 9 Best Publer Alternatives in 2027 | `publer-alternatives` | publer alternatives | Ready | Written |
+| 7 | 8 Best Postiz Alternatives in 2027 | `postiz-alternatives` | postiz alternatives | Ready | Written |
+| 8 | 9 Best Circleboom Alternatives in 2027 | `circleboom-alternatives` | circleboom alternatives | Ready | Written |
+| 9 | 9 Best Fedica Alternatives in 2027 | `fedica-alternatives` | fedica alternatives | Ready | Written |
+| 10 | 8 Best Metricool Alternatives in 2027 | `metricool-alternatives` | metricool alternatives | Ready | Written |
 | 11 | Best Hootsuite Alternatives in 2027 | `hootsuite-alternatives` | hootsuite alternatives | Collect | Planned |
 | 12 | Best Sprout Social Alternatives in 2027 | `sprout-social-alternatives` | sprout social alternatives | Collect | Planned |
 | 13 | Best SocialPilot Alternatives in 2027 | `socialpilot-alternatives` | socialpilot alternatives | Collect | Planned |
@@ -97,17 +97,17 @@ Titles get their count ("9 Best...") when the list is final. Keywords are our ow
 
 | # | Title | Address | Keyword | Data | Status |
 | --- | --- | --- | --- | --- | --- |
-| 83 | 11 Best X (Twitter) Scheduling Tools in 2027 | `x-scheduling-tools` | x scheduling tools | Ready | Written |
-| 84 | Best Free X Schedulers in 2027 | `best-free-x-schedulers` | free twitter scheduler | Ready | Planned |
-| 85 | Best X MCP Servers in 2027 | `best-x-mcp-servers` | x mcp server | Ready | Planned |
-| 86 | Best Tools to Post on X From Claude in 2027 | `best-tools-to-post-on-x-from-claude` | post to x from claude | Ready | Planned |
-| 87 | Best Tools to Post on X From ChatGPT in 2027 | `best-tools-to-post-on-x-from-chatgpt` | post to x from chatgpt | Ready | Planned |
-| 88 | Best Bulk Tweet Schedulers in 2027 | `best-bulk-tweet-schedulers` | bulk schedule tweets | Ready | Planned |
-| 89 | Best Evergreen Tweet Tools in 2027 | `best-evergreen-tweet-tools` | evergreen tweets tool | Ready | Planned |
-| 90 | Best Auto-Plug Tools for X in 2027 | `best-auto-plug-tools` | auto plug twitter | Ready | Planned |
+| 83 | 13 Best X (Twitter) Scheduling Tools in 2027 | `x-scheduling-tools` | x scheduling tools | Ready | Written |
+| 84 | 8 Best Free X Schedulers in 2027 | `best-free-x-schedulers` | free twitter scheduler | Ready | Written |
+| 85 | 8 Best X MCP Servers in 2027 | `best-x-mcp-servers` | x mcp server | Ready | Written |
+| 86 | 8 Best Tools to Post to X From Claude in 2027 | `best-tools-to-post-on-x-from-claude` | post to x from claude | Ready | Written |
+| 87 | 8 Best Tools to Post on X From ChatGPT in 2027 | `best-tools-to-post-on-x-from-chatgpt` | post to x from chatgpt | Ready | Written |
+| 88 | 9 Best Bulk Tweet Schedulers in 2027 | `best-bulk-tweet-schedulers` | bulk schedule tweets | Ready | Written |
+| 89 | 8 Best Evergreen Tweet Tools in 2027 | `best-evergreen-tweet-tools` | evergreen tweets tool | Ready | Written |
+| 90 | Best Auto-Plug Tools for X in 2027 | `best-auto-plug-tools` | auto plug twitter | Collect | Planned |
 | 91 | Best X Schedulers Under $20 a Month in 2027 | `best-cheap-x-schedulers` | cheap twitter scheduler | Ready | Planned |
-| 92 | Best X Schedulers That Don't Need a Developer Account in 2027 | `best-x-schedulers-without-a-developer-account` | x scheduler without api key | Ready | Planned |
-| 93 | Best X Schedulers With Unlimited Posts in 2027 | `best-x-schedulers-with-unlimited-posts` | unlimited tweet scheduler | Ready | Planned |
+| 92 | 9 Best X Schedulers Without a Developer Account in 2027 | `best-x-schedulers-without-a-developer-account` | x scheduler without api key | Ready | Written |
+| 93 | 9 Best X Schedulers With Unlimited Posts in 2027 | `best-x-schedulers-with-unlimited-posts` | unlimited tweet scheduler | Ready | Written |
 | 94 | Best X Analytics Tools in 2027 | `best-x-analytics-tools` | x analytics tools | Collect | Planned |
 | 95 | Best AI Tools for X in 2027 | `best-ai-tools-for-x` | ai tools for twitter | Collect | Planned |
 | 96 | Best AI Tweet Generators in 2027 | `best-ai-tweet-generators` | ai tweet generator | Collect | Planned |
@@ -119,7 +119,7 @@ Titles get their count ("9 Best...") when the list is final. Keywords are our ow
 | 102 | Best Tools to Manage Multiple X Accounts in 2027 | `best-tools-for-multiple-x-accounts` | manage multiple twitter accounts | Collect | Planned |
 | 103 | Best APIs for Posting to X in 2027 | `best-x-posting-apis` | x posting api | Collect | Planned |
 | 104 | Best X Data APIs in 2027 | `best-x-data-apis` | twitter data api | Collect | Planned |
-| 105 | Best X Content Calendar Tools in 2027 | `best-x-content-calendars` | twitter content calendar | Collect | Planned |
+| 105 | 9 Best X Content Calendar Tools in 2027 | `best-x-content-calendars` | twitter content calendar | Ready | Written |
 | 106 | Best Auto Retweet Tools in 2027 | `best-auto-retweet-tools` | auto retweet tool | Collect | Planned |
 | 107 | Best X Auto DM Tools in 2027 | `best-x-auto-dm-tools` | twitter auto dm | Collect | Planned |
 | 108 | Best X DM Management Tools in 2027 | `best-x-dm-tools` | twitter dm tool | Collect | Planned |
@@ -141,10 +141,10 @@ Titles get their count ("9 Best...") when the list is final. Keywords are our ow
 | 124 | Best White-Label Reporting Tools for X in 2027 | `best-white-label-x-reporting-tools` | white label twitter reports | Collect | Planned |
 | 125 | Best Post Approval Tools for X in 2027 | `best-x-approval-tools` | social media approval tool | Collect | Planned |
 | 126 | Best X Tools for Teams in 2027 | `best-x-tools-for-teams` | twitter tools for teams | Collect | Planned |
-| 127 | Best X Tools for Agencies in 2027 | `best-x-tools-for-agencies` | twitter tools for agencies | Collect | Planned |
+| 127 | 9 Best X Tools for Agencies in 2027 | `best-x-tools-for-agencies` | twitter tools for agencies | Ready | Written |
 | 128 | Best X Tools for Ghostwriters in 2027 | `best-x-tools-for-ghostwriters` | twitter ghostwriter tools | Collect | Planned |
-| 129 | Best X Tools for Creators in 2027 | `best-x-tools-for-creators` | twitter tools for creators | Collect | Planned |
-| 130 | Best X Tools for Founders in 2027 | `best-x-tools-for-founders` | twitter tools for founders | Collect | Planned |
+| 129 | Best X Tools for Creators in 2027 | `best-x-tools-for-creators` | twitter tools for creators | Ready | Planned |
+| 130 | 9 Best X Tools for Founders in 2027 | `best-x-tools-for-founders` | twitter tools for founders | Ready | Written |
 | 131 | Best X Tools for Startups in 2027 | `best-x-tools-for-startups` | twitter tools for startups | Collect | Planned |
 | 132 | Best X Tools for Small Businesses in 2027 | `best-x-tools-for-small-business` | twitter tools for small business | Collect | Planned |
 | 133 | Best X Tools for SaaS Companies in 2027 | `best-x-tools-for-saas` | twitter tools for saas | Collect | Planned |

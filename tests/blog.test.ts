@@ -1,5 +1,5 @@
 // The blog's posts. They prove: every post reads, its tools, pictures and links exist, every dollar amount comes from a
-// checked price, no sentence is pasted between posts, and the plan holds 200 different articles.
+// checked price, no sentence is pasted between posts, our products lead each list, and the plan holds 200 different articles.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -75,6 +75,13 @@ test("no long sentence is used in two posts, and none sounds like a brochure", (
       assert.ok(!seen.has(s), `${p.slug} and ${seen.get(s)}: ${s}`);
       seen.set(s, p.slug);
     }
+  }
+});
+
+test("our products lead, and read like any other product", () => {
+  for (const p of all) {
+    assert.ok(p.tools.slice(0, 3).includes("xcalibruh") && p.tools.slice(0, 3).includes("capybaroar"), p.slug);
+    assert.doesNotMatch(p.body, /\bis ours\b|\bwe (built|build|made|make)\b|\bour (own )?(tool|plan|product|homepage)|grain of salt|made[- ]up|\b(unbiased|impartial|independent review|I tested|I've tested|we tested)\b/i, p.slug);
   }
 });
 

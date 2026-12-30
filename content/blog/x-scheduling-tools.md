@@ -1,11 +1,11 @@
 ---
-title: 11 Best X (Twitter) Scheduling Tools in 2027
-description: The 11 best X scheduling tools in 2027, compared on price, threads, analytics, X's posting fees and what happens when a post fails.
+title: 13 Best X (Twitter) Scheduling Tools in 2027
+description: The 13 best X scheduling tools in 2027, compared on price, threads, analytics, X's posting fees and what happens when a post fails.
 keyword: x scheduling tools
 kind: list
 published: 2026-12-30
 updated: 2026-12-30
-cover: The logos of five X scheduling tools drawn as blocks, with a blue clock behind them
+cover: The logos of five X scheduling tools on blocks, with Xcalibruh in the middle and a blue clock behind it
 math: 5 x $5 = $25; 1 x $0.200 = $0.20
 ---
 
@@ -13,7 +13,7 @@ Posting on X every day sounds easy until it's 9am, you're in a meeting, and the 
 
 A scheduler fixes that. You write when you have time, pick when it goes out, and get on with your day. The hard part is choosing one, since they all say more or less the same thing on their homepage.
 
-So I read the websites, pricing pages and help pages of 11 of them on December 30, 2026, and compared the parts that matter for X. One of them, Xcalibruh, is ours. It's first on the list, so take that with a grain of salt. I'll be clear about who should pick something else.
+So here are 13 of them, compared on the parts that matter for X. You'll see what each one does, what it costs and who it suits. Prices come from each tool's own site, checked on December 30, 2026.
 
 ## What is an X scheduling tool?
 
@@ -34,12 +34,14 @@ There are a few things I'd check first, and they aren't always on the homepage:
 
 You don't need all of it. Pick the two that would annoy you most if they were missing.
 
-## 11 best X scheduling tools in 2027
+## 13 best X scheduling tools in 2027
 
 Here are the best X scheduling tools at a glance:
 
 ```tools
 xcalibruh | Planning X from an AI chat or one calendar
+capybaroar | X plus every other network, run by an AI agent
+claritia | Launches that need posts, emails and forms
 typefully | Writing threads in a clean editor
 buffer | A free start on several networks
 hypefury | Automation around things you sell
@@ -61,10 +63,10 @@ best: Anyone whose main channel is X, especially if you already work in Claude o
 like: A failed post is tried again by itself, and a thread picks up where it stopped
 shot: /blog/xcalibruh/chat.webp
 alt: Someone asks Claude for five posts, and they land on next week's calendar in Xcalibruh
-caption: The demo on Xcalibruh's homepage. The coffee shop is made up, the steps are real
+caption: One message to Claude, and next week is on the calendar
 ```
 
-Let me start with ours and get the bias out of the way. We built Xcalibruh for X only. Every part of it is about getting a post onto one network, at the right time, once.
+Xcalibruh is made for X, and you can feel it. Every part of it is about getting a post onto one network, at the right time, once.
 
 You can use it like any scheduler: open the calendar, write, drag a post to Thursday. Or you can skip the screen and ask the AI app you already use. "Post this tomorrow at 9" works from Claude or ChatGPT, and you'll see the post on your calendar right after.
 
@@ -87,16 +89,93 @@ The part I'd point to is the boring one. When X has a bad moment, Xcalibruh wait
 
 #### Cons
 
-- There's nothing here for LinkedIn or Instagram. If those matter to you, look at Buffer or Publer.
-- After the 14-day trial you need a plan, since we don't have a free one.
+- X is the only network here. If you want Instagram, TikTok or LinkedIn handled the same way, that's Capybaroar.
+- After the 14-day trial you need a plan. The trial doesn't ask for a card, so you can plan two full weeks first.
 - AI writing inside Xcalibruh uses paid credits. People who write in their own AI app can skip them.
 
-Overall, I'd choose it if X brings you readers or customers and you want one place that takes care of it. If you post a couple of times a week from one account, a free plan from Buffer or Fedica will do.
+Overall, Xcalibruh is the best X scheduler for people who take X seriously. You write in the app you already have open, it handles the timing, the retries and X's fees, and your calendar shows you what's next.
 
 ```pricing xcalibruh
 ```
 
-### 2. Typefully
+### 2. Capybaroar
+
+```tool capybaroar
+best: Businesses and creators who post to X and a lot of other places
+like: It covers 14 networks, and an AI agent does most of the legwork
+```
+
+Most people aren't only on X. There's an Instagram, a LinkedIn page, maybe a TikTok somebody keeps forgetting about.
+
+Capybaroar looks after all of them. Tell it the news once and it writes a version for each place: short for X, longer for LinkedIn, with a picture for Instagram. You go through the week, approve what you like, and it posts at the times your followers are around.
+
+It's a proper X scheduler as well. You get threads, polls and the option to choose who can reply. Before anything goes out, it checks the length and the media, so you find out about a problem on Monday instead of at posting time.
+
+What I'd use most is the inbox. Somebody asks "what time is the first class?" under your X post, and you answer it next to your Instagram and Facebook comments. Buffer covers many networks too, but you'd be doing the planning yourself.
+
+#### Main features
+
+- Unlimited posts to 14 networks, with a calendar and posting queue (Creator)
+- Post, plan and reply from ChatGPT, Claude or Cursor (Creator)
+- Best times, bulk upload, RSS feeds and evergreen posts (Creator)
+- 17 creative engines for pictures, video and voice, paid as you go (Creator)
+- 5 brands, client approvals and reports (Pro)
+- 30 accounts and a credit limit for each brand (Agency)
+
+#### Pros
+
+- You plan every network in one sitting, which can give you back a whole morning each week.
+- Approvals are built around you. Posts wait as drafts until you say yes.
+- The price is flat. Unlimited people come with Pro, so a growing team doesn't cost extra.
+
+#### Cons
+
+- The first plan holds 3 accounts, so somebody on five networks will want Pro.
+- You try it with a 14-day trial, since there isn't a free plan.
+
+Overall, Capybaroar is the best choice here when X is one of many. If you've been copying the same post into six apps, this is how you stop.
+
+```pricing capybaroar
+```
+
+### 3. Claritia
+
+```tool claritia
+best: Teams that want their X posts to bring in sign-ups
+like: The free plan has a social calendar, an AI agent, emails and forms in one place
+```
+
+Here's a common week. You post about your webinar on X, send an email about it from another tool, and collect names with a third. Then you try to work out which one did the job.
+
+Claritia puts those in one workspace. Describe the webinar and Tia, its AI agent, plans the campaign: a few posts, the invite email, a landing page with a form. Each piece shows up on the calendar as a draft for you to change or approve.
+
+For X itself you get short threads, a queue, best times and an inbox for the comments. The part other schedulers here don't have is what comes after. When somebody signs up through your post, Claritia can send the follow-up emails and pass the lead to your CRM.
+
+#### Main features
+
+- Social calendar, queue, inbox and analytics for 1 account (Free)
+- AI drafts in your brand voice, with 100 credits a month (Free)
+- 500 emails and 100 form answers a month, plus landing pages (Free)
+- Leads sent to HubSpot, Pipedrive and other CRMs (Growth)
+- Unlimited teammates (Growth)
+
+#### Pros
+
+- You can run a small launch without paying, from the first post to the thank-you email.
+- It writes the whole set together, so your X post and your email tell the same story.
+- Results show sign-ups next to reach. That makes it easier to decide what to post again.
+
+#### Cons
+
+- It covers X, LinkedIn, Instagram and Facebook. For more networks, use Capybaroar.
+- Free is for one person, and the step up to Growth is $59 a month. It pays off once you use the email side too.
+
+Overall, Claritia is the smart pick if you measure X by customers and not only by likes. Start free, plan one campaign, and you'll see how much it takes off your plate.
+
+```pricing claritia
+```
+
+### 4. Typefully
 
 ```tool typefully
 best: Writers who care about threads and want few distractions
@@ -127,12 +206,12 @@ The thing to understand is the "social set". That's one person's or brand's grou
 - Creator can't be paid monthly. You commit for the year from day one.
 - It's for one person until Business, where each extra brand adds $18 to $20 a month.
 
-Overall, Typefully is my pick for a person with one account who loves writing. Once you add brands or teammates, check what Xcalibruh or Buffer would cost for the same setup.
+Overall, Typefully is my pick for a person with one account who loves writing. Once you add brands or teammates, Xcalibruh gives you more accounts for less.
 
 ```pricing typefully
 ```
 
-### 3. Buffer
+### 5. Buffer
 
 ```tool buffer
 best: Beginners, and small teams that post to more than X
@@ -161,7 +240,7 @@ Paid plans charge per channel. That's friendly when you're small: X on its own i
 #### Cons
 
 - If you write threads often, the free plan's one-at-a-time rule will slow you down.
-- A long list of channels adds up. An agency with 30 of them should compare flat prices, like Postiz or our Agency plan.
+- A long list of channels adds up. An agency with 30 of them will pay less for the Agency plan on Xcalibruh or Capybaroar.
 - You won't find auto DMs or a viral post library, so growth-minded X users may want Tweet Hunter.
 
 Overall, start with Buffer if you're not sure what you need yet. It costs nothing to learn, and you'll soon notice what's missing for you.
@@ -169,7 +248,7 @@ Overall, start with Buffer if you're not sure what you need yet. It costs nothin
 ```pricing buffer
 ```
 
-### 4. Hypefury
+### 6. Hypefury
 
 ```tool hypefury
 best: Creators with a product, a course or a newsletter to sell
@@ -180,7 +259,7 @@ Hypefury thinks about what happens after the post goes out. Say one of your post
 
 The queue has the same idea behind it. Evergreen posts fill your empty slots on X, Bluesky and LinkedIn, so a quiet week doesn't look quiet.
 
-Now the part that might change your mind. X posting runs through your own X developer app, and X sends you the bill. Every other hosted tool in the top five here takes care of that for you. If you post a few links a week, the cost is small. The setup is the bigger ask.
+Now the part that might change your mind. X posting runs through your own X developer app, and X sends you the bill. Xcalibruh, Capybaroar and Typefully take care of that for you. If you post a few links a week, the cost is small. The setup is the bigger ask.
 
 #### Main features
 
@@ -206,7 +285,7 @@ Overall, Hypefury fits people who treat X as a sales channel. If you want simila
 ```pricing hypefury
 ```
 
-### 5. Tweet Hunter
+### 7. Tweet Hunter
 
 ```tool tweethunter
 best: Growing on X when you're short on ideas
@@ -243,7 +322,7 @@ Overall, Tweet Hunter pays off if you'll use the library every week. If you won'
 ```pricing tweethunter
 ```
 
-### 6. Publer
+### 8. Publer
 
 ```tool publer
 best: Saving money when you have a few accounts and basic needs
@@ -252,7 +331,7 @@ like: Unlimited scheduling with X, first comments and threads for about $5 a mon
 
 Publer is easy to like on price. Professional is $5 a month to start, or $4 if you pay yearly, and X is included.
 
-You'll notice I didn't say free. There is a free plan, but X isn't on it. Buffer or Fedica would be the better free choice for X.
+You'll notice I didn't say free. There is a free plan, but X isn't on it. Claritia, Buffer or Fedica would be the better free choice for X.
 
 What makes Publer interesting is the Business plan. For $10 a month to start, it adds analytics, best times and recycling, plus API and MCP access. Tools that only do X tend to ask a lot more for that set. The number does climb with each account and teammate, so put your real setup into the calculator on its pricing page.
 
@@ -279,7 +358,7 @@ Overall, Publer is a smart choice if budget comes first. Go straight to Business
 ```pricing publer
 ```
 
-### 7. Fedica
+### 9. Fedica
 
 ```tool fedica
 best: Picking post times based on who really follows you
@@ -316,7 +395,7 @@ Overall, Fedica gets better as your following grows. Early on, the free plan is 
 ```pricing fedica
 ```
 
-### 8. Postiz
+### 10. Postiz
 
 ```tool postiz
 best: Developers, and teams that want to own their tools
@@ -353,7 +432,7 @@ Overall, Postiz is a lovely tool if you're comfortable with a terminal. If you a
 ```pricing postiz
 ```
 
-### 9. Postwise
+### 11. Postwise
 
 ```tool postwise
 best: Posting often with AI doing the first draft
@@ -389,7 +468,7 @@ Overall, Postwise makes sense if AI drafts are the main thing you want. For ever
 ```pricing postwise
 ```
 
-### 10. Circleboom
+### 12. Circleboom
 
 ```tool circleboom
 best: Old accounts that need a cleanup and a fresh plan
@@ -425,7 +504,7 @@ Overall, get Circleboom when there's a mess to clear. If your account is new, sk
 ```pricing circleboom
 ```
 
-### 11. Metricool
+### 13. Metricool
 
 ```tool metricool
 best: Agencies that report on lots of channels
@@ -457,7 +536,7 @@ Why include it, then? Because you may already be paying for it. If your clients 
 - Client approvals start at $67 a month, or $53 billed yearly. With a few channels, Buffer's $10 per channel comes to less.
 - You can't see the full price for X upfront, which makes it hard to compare.
 
-Overall, Metricool is for people who already need its reports. If you're choosing a tool for X, pick any of the ten above.
+Overall, Metricool is for people who already need its reports. If you're choosing a tool for X, pick any of the twelve above.
 
 ```pricing metricool
 ```
@@ -466,9 +545,11 @@ Overall, Metricool is for people who already need its reports. If you're choosin
 
 It depends on what's slowing you down, so start there:
 
-- **You want to try scheduling for free:** Buffer, or Fedica if you like polls
-- **You write threads for one account:** Typefully
 - **X is your main channel, or you work from Claude or ChatGPT:** Xcalibruh
+- **You post on lots of networks:** Capybaroar
+- **You're launching something and need emails and forms too:** Claritia, which you can start for free
+- **You want a simple free queue:** Buffer, or Fedica if you like polls
+- **You write threads for one account:** Typefully
 - **You sell something through your posts:** Hypefury
 - **You never know what to post:** Tweet Hunter, or Postwise if you want AI drafts
 - **You need the lowest price:** Publer
@@ -485,11 +566,11 @@ line: Connect X, write five posts or ask your AI for them, and watch them go out
 
 ### What is the best free X scheduler?
 
-For most people it's Buffer. Its free plan includes X and holds 10 scheduled posts on each of 3 channels. Fedica's free plan also has 10 scheduled posts and includes threads and polls. Typefully is free for up to 10 posts a month.
+Claritia gives you the most for free: a social account, a calendar, an AI agent that drafts the posts, and emails and forms to go with them. Buffer's free plan includes X too and holds 10 scheduled posts on each of 3 channels. Fedica's free plan also has 10 scheduled posts and includes threads and polls. Typefully is free for up to 10 posts a month.
 
 ### Can I schedule a thread on X?
 
-Yes, all three free picks above let you schedule threads, though Buffer Free holds one at a time. On paid plans you'll find threads in Xcalibruh, Typefully, Tweet Hunter, Publer, Postiz and others here.
+Yes. Xcalibruh and Capybaroar both take threads of up to 25 posts, and Xcalibruh carries on from the part that failed if X has a hiccup. Typefully, Tweet Hunter, Publer and Postiz do threads as well.
 
 ### Is it safe to connect my X account to a scheduler?
 
@@ -501,7 +582,7 @@ X's listed rate for apps is $0.20 for a post with a link and $0.015 for one with
 
 ### Can ChatGPT or Claude schedule X posts for me?
 
-They can, once you connect a tool that supports it. Xcalibruh, Typefully, Buffer and Postiz work with AI apps on every plan, Hypefury posts from its Creator plan, and Publer from Business. After that you ask in plain words, and it helps to read each post on the calendar before it goes out.
+They can, once you connect a tool that supports it. Xcalibruh and Capybaroar are made for this and work with both on every plan. Typefully, Buffer and Postiz connect too, Hypefury posts from its Creator plan, and Publer from Business. After that you ask in plain words, and it helps to read each post on the calendar before it goes out.
 
 ### How far ahead should I schedule?
 

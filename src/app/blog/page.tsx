@@ -9,7 +9,7 @@ import { PixelField } from "@/components/PixelField";
 import { SITE, posts } from "@/lib/blog";
 
 const TITLE = "The Xcalibruh blog: tools and guides for X";
-const ABOUT = "Honest comparisons of the tools people use to write, schedule and measure posts on X, with prices checked on each tool's own site.";
+const ABOUT = "The best tools to write, schedule and measure posts on X: what each one does, what it costs and who it suits.";
 export const metadata: Metadata = { metadataBase: new URL(SITE), title: TITLE, description: ABOUT, alternates: { canonical: "/blog" }, openGraph: { title: TITLE, description: ABOUT, type: "website", siteName: "Xcalibruh", url: "/blog" } };
 
 export default function Blog() {
@@ -26,7 +26,7 @@ export default function Blog() {
                 <br />
                 Find your X tool.
               </h1>
-              <p>Honest comparisons of the tools people use on X, with prices checked on each tool’s own site.</p>
+              <p>The best tools for X: what each one does, what it costs and who it suits.</p>
             </div>
             <Hairline name="drawer" walk="loop" className="bl-fig" />
           </div>

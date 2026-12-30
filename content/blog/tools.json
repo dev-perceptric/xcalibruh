@@ -1,72 +1,206 @@
 {
+  "capybaroar": {
+    "name": "Capybaroar",
+    "domain": "capybaroar.com",
+    "home": "https://capybaroar.com",
+    "checked": "2026-12-30",
+    "price": "From $29 a month, or $276 a year",
+    "x": "Included",
+    "plans": [
+      "Creator: $29 a month, or $276 a year, 3 accounts, 3 people",
+      "Pro: $49 a month, or $468 a year, 5 accounts, unlimited people",
+      "Agency: $99 a month, or $948 a year, 30 accounts, unlimited people"
+    ],
+    "sources": [
+      "https://capybaroar.com/pricing",
+      "https://capybaroar.com/x-post-scheduler",
+      "https://capybaroar.com/mcp"
+    ]
+  },
+  "claritia": {
+    "name": "Claritia",
+    "domain": "tryclaritia.com",
+    "home": "https://tryclaritia.com",
+    "checked": "2026-12-30",
+    "price": "Free, then $59 a month, or $47 billed yearly",
+    "x": "Included",
+    "plans": [
+      "Free: $0, 1 social account, 1 person, 500 emails a month",
+      "Growth: $59 a month, or $47 billed yearly, 5 social accounts, unlimited teammates",
+      "Pro: $199 a month, or $159 billed yearly, 15 social accounts",
+      "Scale: $499 a month, or $399 billed yearly, 50 social accounts"
+    ],
+    "sources": [
+      "https://tryclaritia.com/pricing",
+      "https://tryclaritia.com/platform/social",
+      "https://tryclaritia.com/platform/mcp"
+    ]
+  },
   "typefully": {
-    "name": "Typefully", "domain": "typefully.com", "home": "https://typefully.com", "checked": "2026-12-30",
+    "name": "Typefully",
+    "domain": "typefully.com",
+    "home": "https://typefully.com",
+    "checked": "2026-12-30",
     "price": "Free, then $99 a year",
     "x": "Included",
-    "plans": ["Free: $0, 1 social set, 1 user, 10 posts a month", "Creator: $99 a year, yearly only, 1 social set, 1 user, 1,000 posts a month", "Business: $20 a month per social set, or $18 billed yearly, unlimited users"],
-    "sources": ["https://typefully.com/pricing"]
+    "plans": [
+      "Free: $0, 1 social set, 1 user, 10 posts a month",
+      "Creator: $99 a year, yearly only, 1 social set, 1 user, 1,000 posts a month",
+      "Business: $20 a month per social set, or $18 billed yearly, unlimited users"
+    ],
+    "sources": [
+      "https://typefully.com/pricing"
+    ]
   },
   "hypefury": {
-    "name": "Hypefury", "domain": "hypefury.com", "home": "https://hypefury.com", "checked": "2026-12-30",
+    "name": "Hypefury",
+    "domain": "hypefury.com",
+    "home": "https://hypefury.com",
+    "checked": "2026-12-30",
     "price": "From $6 a month per platform",
     "x": "Your own X developer app, and X bills you",
-    "plans": ["Flexible: $6 a month per platform", "Creator: $19 a month, or $190 a year", "Pro: $39 a month, or $390 a year"],
-    "sources": ["https://hypefury.com/features-pricing/", "https://hypefury.com/mcp/"]
+    "plans": [
+      "Flexible: $6 a month per platform",
+      "Creator: $19 a month, or $190 a year",
+      "Pro: $39 a month, or $390 a year"
+    ],
+    "sources": [
+      "https://hypefury.com/features-pricing/",
+      "https://hypefury.com/mcp/"
+    ]
   },
   "tweethunter": {
-    "name": "Tweet Hunter", "domain": "tweethunter.io", "home": "https://tweethunter.io", "checked": "2026-12-30",
+    "name": "Tweet Hunter",
+    "domain": "tweethunter.io",
+    "home": "https://tweethunter.io",
+    "checked": "2026-12-30",
     "price": "From $49 a month",
     "x": "Included",
-    "plans": ["$49 a month: everything except AI writing", "$99 a month: with AI writing"],
-    "sources": ["https://tweethunter.io/pricing"]
+    "plans": [
+      "$49 a month: everything except AI writing",
+      "$99 a month: with AI writing"
+    ],
+    "sources": [
+      "https://tweethunter.io/pricing"
+    ]
   },
   "postwise": {
-    "name": "Postwise", "domain": "postwise.ai", "home": "https://postwise.ai", "checked": "2026-12-30",
+    "name": "Postwise",
+    "domain": "postwise.ai",
+    "home": "https://postwise.ai",
+    "checked": "2026-12-30",
     "price": "From $37 a month",
     "x": "Included",
-    "plans": ["Basic: $37 a month", "Boss: $59 a month", "Unlimited: $97 a month"],
-    "sources": ["https://postwise.ai/pricing", "https://postwise.ai"]
+    "plans": [
+      "Basic: $37 a month",
+      "Boss: $59 a month",
+      "Unlimited: $97 a month"
+    ],
+    "sources": [
+      "https://postwise.ai/pricing",
+      "https://postwise.ai"
+    ]
   },
   "buffer": {
-    "name": "Buffer", "domain": "buffer.com", "home": "https://buffer.com", "checked": "2026-12-30",
+    "name": "Buffer",
+    "domain": "buffer.com",
+    "home": "https://buffer.com",
+    "checked": "2026-12-30",
     "price": "Free, then $5 a month per channel, billed yearly",
     "x": "Included",
-    "plans": ["Free: 3 channels, 10 scheduled posts per channel", "Essentials: $5 a month per channel, $60 billed yearly", "Team: $10 a month per channel, $120 billed yearly"],
-    "sources": ["https://buffer.com/pricing"]
+    "plans": [
+      "Free: 3 channels, 10 scheduled posts per channel",
+      "Essentials: $5 a month per channel, $60 billed yearly",
+      "Team: $10 a month per channel, $120 billed yearly"
+    ],
+    "sources": [
+      "https://buffer.com/pricing"
+    ]
   },
   "publer": {
-    "name": "Publer", "domain": "publer.com", "home": "https://publer.com", "checked": "2026-12-30",
+    "name": "Publer",
+    "domain": "publer.com",
+    "home": "https://publer.com",
+    "checked": "2026-12-30",
     "price": "Free without X, then from $5 a month",
     "x": "Paid plans only",
-    "plans": ["Free: $0, 3 accounts, no X", "Professional: from $5 a month, or $4 billed yearly", "Business: from $10 a month, or $8 billed yearly"],
-    "sources": ["https://publer.com/plans"]
+    "plans": [
+      "Free: $0, 3 accounts, no X",
+      "Professional: from $5 a month, or $4 billed yearly",
+      "Business: from $10 a month, or $8 billed yearly"
+    ],
+    "sources": [
+      "https://publer.com/plans"
+    ]
   },
   "postiz": {
-    "name": "Postiz", "domain": "postiz.com", "home": "https://postiz.com", "checked": "2026-12-30",
+    "name": "Postiz",
+    "domain": "postiz.com",
+    "home": "https://postiz.com",
+    "checked": "2026-12-30",
     "price": "From $29 a month",
     "x": "Included in the cloud version",
-    "plans": ["Standard: $29 a month, 5 channels, no team", "Team: $39 a month, 10 channels", "Pro: $49 a month, 30 channels", "Ultimate: $99 a month, 100 channels", "Self-hosted: free, open source (AGPL-3.0)"],
-    "sources": ["https://postiz.com/pricing", "https://github.com/gitroomhq/postiz-app", "https://postiz.com/channels/x"]
+    "plans": [
+      "Standard: $29 a month, 5 channels, no team",
+      "Team: $39 a month, 10 channels",
+      "Pro: $49 a month, 30 channels",
+      "Ultimate: $99 a month, 100 channels",
+      "Self-hosted: free, open source (AGPL-3.0)"
+    ],
+    "sources": [
+      "https://postiz.com/pricing",
+      "https://github.com/gitroomhq/postiz-app",
+      "https://postiz.com/channels/x"
+    ]
   },
   "circleboom": {
-    "name": "Circleboom", "domain": "circleboom.com", "home": "https://circleboom.com", "checked": "2026-12-30",
+    "name": "Circleboom",
+    "domain": "circleboom.com",
+    "home": "https://circleboom.com",
+    "checked": "2026-12-30",
     "price": "From $29.99 a month, or $12.99 billed yearly",
     "x": "Included",
-    "plans": ["Limited: $29.99 a month, or $12.99 billed yearly", "Pro: from $23.99 a month billed yearly, for up to 25,000 followers"],
-    "sources": ["https://circleboom.com/twitter-management-tool/pricing"]
+    "plans": [
+      "Limited: $29.99 a month, or $12.99 billed yearly",
+      "Pro: from $23.99 a month billed yearly, for up to 25,000 followers"
+    ],
+    "sources": [
+      "https://circleboom.com/twitter-management-tool/pricing"
+    ]
   },
   "fedica": {
-    "name": "Fedica", "domain": "fedica.com", "home": "https://fedica.com", "checked": "2026-12-30",
+    "name": "Fedica",
+    "domain": "fedica.com",
+    "home": "https://fedica.com",
+    "checked": "2026-12-30",
     "price": "Free, then $15 a month, or $10 billed yearly",
     "x": "Included",
-    "plans": ["Free: $0, 10 scheduled posts, 1 account per platform", "Publish: $15 a month, or $10 billed yearly", "Grow: $29 a month, or $19 billed yearly", "Research: $129 a month, or $79 billed yearly", "Agency: $399 a month, or $179 billed yearly"],
-    "sources": ["https://fedica.com/pricing/", "https://fedica.com"]
+    "plans": [
+      "Free: $0, 10 scheduled posts, 1 account per platform",
+      "Publish: $15 a month, or $10 billed yearly",
+      "Grow: $29 a month, or $19 billed yearly",
+      "Research: $129 a month, or $79 billed yearly",
+      "Agency: $399 a month, or $179 billed yearly"
+    ],
+    "sources": [
+      "https://fedica.com/pricing/",
+      "https://fedica.com"
+    ]
   },
   "metricool": {
-    "name": "Metricool", "domain": "metricool.com", "home": "https://metricool.com", "checked": "2026-12-30",
+    "name": "Metricool",
+    "domain": "metricool.com",
+    "home": "https://metricool.com",
+    "checked": "2026-12-30",
     "price": "Free without X, then from $25 a month, or $20 billed yearly",
     "x": "Paid add-on, on top of a paid plan",
-    "plans": ["Free: $0, 1 brand, no X or LinkedIn", "Starter: $25 a month, or $20 billed yearly, up to 5 brands", "Advanced: $67 a month, or $53 billed yearly, up to 15 brands"],
-    "sources": ["https://metricool.com/pricing/"]
+    "plans": [
+      "Free: $0, 1 brand, no X or LinkedIn",
+      "Starter: $25 a month, or $20 billed yearly, up to 5 brands",
+      "Advanced: $67 a month, or $53 billed yearly, up to 15 brands"
+    ],
+    "sources": [
+      "https://metricool.com/pricing/"
+    ]
   }
 }

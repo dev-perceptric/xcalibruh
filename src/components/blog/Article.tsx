@@ -82,7 +82,7 @@ function ToolTop({ id, text }: { id: string; text: string }) {
           </dd>
         </div>
         <div>
-          <dt>What I like</dt>
+          <dt>Stands out</dt>
           <dd>{nice(f.like!)}</dd>
         </div>
       </dl>

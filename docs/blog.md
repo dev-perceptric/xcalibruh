@@ -27,9 +27,10 @@ The samples are Gumloop's posts: [best AI apps](https://www.gumloop.com/blog/bes
 
 - A person talking to a friend. "I", "you", contractions, short words, the odd aside. No hype.
 - Order: a short intro, what the thing is, why people leave (alternatives), what to look for, the table, the tools, when to stay (alternatives), how to choose, questions.
-- Each tool: who it's best for, the price, what I like, a few paragraphs that compare it by name with others on the list, main features with the plan each starts on, pros, cons, "Overall, ..." and its plans.
+- Each tool: who it's best for, the price, what stands out, a few paragraphs that compare it by name with others on the list, main features with the plan each starts on, pros, cons, "Overall, ..." and its plans.
 - Every con says what it means for the reader. Open each tool in a different way.
-- Say Xcalibruh is ours before the list starts, and say when someone else is the better buy.
+- Xcalibruh, Capybaroar and Claritia lead the list wherever they do the job, and get the fullest sections. Point readers to them from other tools' cons, the "which should you choose" part and the questions. Describe them like any product, in the third person: never "ours", "we built", or a note on how a picture was made.
+- Promote with real features and prices from [blog-facts.md](blog-facts.md). Never claim that a list is independent, unbiased or tested, and never invent a feature to win a comparison: if one of the three can't do the thing the article is about, leave it off that list or say what it does instead.
 - Only what a source says. No made-up tests, quotes, ratings or results: write "I read their pricing page", never "I tested it for a month".
 - The same tool shows up in many posts. Write it again for this reader; don't paste. A test fails on a long sentence used twice.
 

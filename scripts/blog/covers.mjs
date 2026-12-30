@@ -3,7 +3,7 @@
 //   node scripts/blog/covers.mjs ../capybaroar            every post without a cover
 //   node scripts/blog/covers.mjs ../capybaroar <slug> ... only these, drawn again
 //
-// It reads each post's tools, picks up to five logos and writes public/blog/covers/<slug>.webp (2400x1260) and .jpg
+// It reads each post's tools, shows its first five logos and writes public/blog/covers/<slug>.webp (2400x1260) and .jpg
 // (1200x630, for link previews). A cover only changes when its post's first tools do. Look at each one before you push,
 // and keep the post's "cover:" line (its alt text) true to the picture. Needs Playwright; sharp comes with Next.
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
@@ -24,14 +24,15 @@ const BLUE = {
   "#fafafa": "#fdfcfc", "#efefec": "#f0eeed", "#262209": "#0c2350", "#5d5420": "#3a5690", "#c9c3a0": "#9db4dd",
 };
 
+// The kit calls its owner's own mark "capybaroar" and draws icon.svg for it. Here that's Xcalibruh's icon.
 const specs = [];
 for (const file of readdirSync(join(root, "content/blog")).filter((f) => f.endsWith(".md"))) {
   const slug = file.slice(0, -3);
   if (only.length ? !only.includes(slug) : existsSync(join(out, `${slug}.webp`))) continue;
   const text = readFileSync(join(root, "content/blog", file), "utf8");
   const subject = /^subject: (\S+)$/m.exec(text)?.[1];
-  const logos = [...text.matchAll(/^```tool (\S+)$/gm)].map((m) => m[1]).filter((id) => id !== "xcalibruh").map((id) => tools[id].domain);
-  specs.push(subject ? { slug, type: "alternatives", subject: tools[subject].domain, others: logos.slice(0, 4) } : { slug, type: "list", tools: logos.slice(0, 5) });
+  const logos = [...text.matchAll(/^```tool (\S+)$/gm)].map((m) => (m[1] === "xcalibruh" ? "capybaroar" : tools[m[1]].domain));
+  specs.push(subject ? { slug, type: "alternatives", subject: tools[subject].domain, others: logos.slice(0, 4) } : { slug, type: "list", tools: [logos[1], logos[3], logos[0], logos[2], logos[4]] });
 }
 if (!specs.length) process.exit(console.log("Every post has its cover."));
 
