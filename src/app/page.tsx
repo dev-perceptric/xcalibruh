@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Hairline } from "@/components/Hairline";
 import { CalendarDemo } from "@/components/home/CalendarDemo";
+import { SiteFoot, SiteTop } from "@/components/home/Frame";
 import { CopyLine, Hero, Route } from "@/components/home/Hero";
 import { Icon } from "@/components/home/parts";
 import { Code, Features, Final, Hours, Plans, Retry, Thread, UseCases, type PlanView } from "@/components/home/Sections";
 import "@/components/home/home.css";
-import { Logo } from "@/components/Logo";
 import { ToolLogo } from "@/components/ToolLogo";
-import { PixelField } from "@/components/PixelField";
 import { TRIAL_DAYS } from "@/lib/billing";
 import { PLANS, type PlanId } from "@/lib/plans";
 
@@ -61,29 +60,7 @@ export default function Home() {
   const app = (process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");
   return (
     <div className="home">
-      <header className="top">
-        <div className="in px">
-          <a className="logo" href="#home" aria-label="Xcalibruh">
-            <Logo title="" />
-          </a>
-          <nav aria-label="Site">
-            <a href="#how">How it works</a>
-            <a href="#product">Calendar</a>
-            <a href="#usecases">Use cases</a>
-            <a href="#developers">Developers</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#faq">FAQ</a>
-          </nav>
-          <div className="r">
-            <Link className="btn" href="/login">
-              Sign in
-            </Link>
-            <Link className="btn k" href="/signup">
-              Start free
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SiteTop home />
 
       <main>
         <Hero>
@@ -305,42 +282,7 @@ export default function Home() {
         <Final />
       </main>
 
-      <footer className="f">
-        <div className="fg">
-          <div>
-            <a className="logo" href="#home" aria-label="Xcalibruh">
-              <Logo title="" />
-            </a>
-            <p className="mut">Post to X from your chat. Not affiliated with X Corp.</p>
-          </div>
-          <div>
-            <h4>Product</h4>
-            <a href="#how">How it works</a>
-            <a href="#product">Calendar</a>
-            <a href="#usecases">Use cases</a>
-            <a href="#pricing">Pricing</a>
-          </div>
-          <div>
-            <h4>Developers</h4>
-            <a href="#developers">MCP server</a>
-            <a href="#developers">REST API</a>
-          </div>
-          <div>
-            <h4>Account</h4>
-            <Link href="/signup">Create an account</Link>
-            <Link href="/login">Sign in</Link>
-          </div>
-          <div>
-            <h4>More</h4>
-            <a href="#faq">FAQ</a>
-            <Link href="/terms">Terms</Link>
-            <Link href="/privacy">Privacy Policy</Link>
-          </div>
-        </div>
-        <div className="fw" data-field="">
-          <PixelField kind="word" />
-        </div>
-      </footer>
+      <SiteFoot home />
     </div>
   );
 }

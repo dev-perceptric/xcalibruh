@@ -8,7 +8,8 @@ import { SITE_PAGES, siteUrls } from "../src/lib/sitePages";
 const SRC = join(import.meta.dirname, "../src");
 
 test("every address is on the public address", () => {
-  assert.deepEqual(siteUrls("https://xcalibruh.com"), ["https://xcalibruh.com/", "https://xcalibruh.com/privacy", "https://xcalibruh.com/terms"]);
+  assert.deepEqual(siteUrls("https://xcalibruh.com"), ["https://xcalibruh.com/", "https://xcalibruh.com/blog", "https://xcalibruh.com/privacy", "https://xcalibruh.com/terms"]);
+  assert.equal(siteUrls("https://xcalibruh.com", ["a-post"]).at(-1), "https://xcalibruh.com/blog/a-post");
 });
 
 test("every page exists and opens signed out", () => {

@@ -30,8 +30,8 @@ const nextConfig: NextConfig = {
   // A native module: loaded by Node as it is, not bundled.
   serverExternalPackages: ["sharp"],
   // The Claude plugin's skills are served at
-  // /.well-known/agent-skills (src/lib/agentSkills.ts reads them from disk).
-  outputFileTracingIncludes: { "/**": ["./claude-plugin/skills/**/*"] },
+  // /.well-known/agent-skills (src/lib/agentSkills.ts reads them from disk). The sitemap reads the blog's posts.
+  outputFileTracingIncludes: { "/**": ["./claude-plugin/skills/**/*", "./content/blog/**/*"] },
   // Which build this is. Open tabs compare it with /api/version and reload after an update.
   // Tabs you just visited open from the browser's cache; saving anything refreshes them.
   experimental: { staleTimes: { dynamic: 30, static: 300 } },

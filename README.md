@@ -86,6 +86,7 @@ GitHub runs these on every push to `main`. The database tests start their own Po
 | `src/app` | Pages, API routes |
 | `src/components` | The interface. `home` is the homepage |
 | `src/vendor/hairline` | Our copy of the line figures |
+| `content/blog` | The blog's posts and other tools' prices. `docs/blog.md` says how to write one, `docs/blog-plan.md` lists all 200 |
 | `src/lib` | The rules: posting, billing, teams, AI |
 | `src/lib/providers` | Everything that talks to X: `x.ts` directly, `postforme.ts` through Post for Me |
 | `supabase/migrations` | The database |
