@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Article, Faq } from "@/components/blog/Article";
 import { Contents } from "@/components/blog/Contents";
 import { Cards } from "@/components/blog/PostCards";
@@ -10,16 +11,15 @@ import "@/components/blog/blog.css";
 import { SiteFoot, SiteTop } from "@/components/home/Frame";
 import { PixelField } from "@/components/PixelField";
 import { TRIAL_DAYS } from "@/lib/billing";
-import { FAQ, SITE, day, partsOf, plain, posts, slugOf, toolOf, type Post } from "@/lib/blog";
+import { FAQ, KINDS, SITE, day, partsOf, plain, posts, related, slugOf, toolOf, type Post } from "@/lib/blog";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Every post is made when the site is built; any other address is a 404.
-export const dynamicParams = false;
-export const generateStaticParams = () => posts().map((p) => ({ slug: p.slug }));
+// Drawn on each visit, so a post opens at its own time. Before that, and for any other address, it's a 404.
+export const dynamic = "force-dynamic";
 const postOf = async (params: Props["params"]) => {
   const { slug } = await params;
-  return posts().find((p) => p.slug === slug)!;
+  return posts().find((p) => p.slug === slug) ?? notFound();
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -54,7 +54,7 @@ function dataOf(p: Post, faq: ReturnType<typeof partsOf>["faq"]) {
 export default async function PostPage({ params }: Props) {
   const p = await postOf(params);
   const { body, faq, headings } = partsOf(p);
-  const more = posts().filter((x) => x.slug !== p.slug).sort((a, b) => Number(b.kind === p.kind) - Number(a.kind === p.kind)).slice(0, 3);
+  const more = related(p);
   const signup = `/signup?utm_source=blog&utm_medium=${p.slug}`;
   return (
     <div className="home bl">
@@ -65,7 +65,7 @@ export default async function PostPage({ params }: Props) {
           <PixelField kind="rise" />
           <div className="in px bl-hero">
             <nav aria-label="Breadcrumb" className="bl-crumb">
-              <Link href="/blog">Blog</Link> / <span>{p.kind === "list" ? "Best tools" : "Alternatives"}</span>
+              <Link href="/blog">Blog</Link> / <span>{KINDS[p.kind]}</span>
             </nav>
             <div className="bl-title">
               <h1>{p.title}</h1>

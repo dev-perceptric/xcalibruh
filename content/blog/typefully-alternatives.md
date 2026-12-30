@@ -4,17 +4,16 @@ description: Compare 12 Typefully alternatives for writing, scheduling and measu
 keyword: typefully alternatives
 kind: alternatives
 subject: typefully
-published: 2026-12-30
 updated: 2026-12-30
 cover: The Xcalibruh, Capybaroar and Claritia logos on blocks beside the Typefully logo
-math: 3 x $18 = $54; 3 x $20 = $60; 3 x $5 = $15; 100 x $0.015 = $1.50; 100 x $0.200 = $20
+math: 3 x $18 = $54; 3 x $10 = $30; 3 x $20 = $60; 3 x $5 = $15; 100 x $0.015 = $1.50; 100 x $0.200 = $20
 ---
 
 I get why people like Typefully. You open it, you see a clean page, and you write. For threads especially, it's hard to beat that feeling.
 
 But then you add a second account. Or a client. Or you'd like your old posts to come around again, and suddenly you're comparing tools at 11pm.
 
-So here are 12 Typefully alternatives, with what each one does, what it costs and who it suits. The prices come from each tool's own site, checked on December 30, 2026. There's also a short section on when it makes sense to stay with Typefully.
+So here are 12 Typefully alternatives, with what each one does, what it costs and who it suits. I read the prices on the tools' websites on December 30, 2026. There's also a short section on when it makes sense to stay with Typefully.
 
 ## What is a Typefully alternative?
 
@@ -88,7 +87,7 @@ Typefully has an MCP connection as well (that's the link that lets an AI app use
 
 #### Main features
 
-- Posts, threads of up to 25 parts, polls, quotes, pictures and video (every plan)
+- Single posts, polls, quotes, media and threads that run to 25 parts (every plan)
 - Works from Claude, ChatGPT and other MCP apps, plus a REST API and webhooks (every plan)
 - A calendar and a queue, with best times worked out from your own results (every plan)
 - Evergreen posts that repeat every 1 to 26 weeks (every plan)
@@ -124,7 +123,7 @@ Capybaroar is what you'd want if Typefully covered all of your social media and 
 
 You tell it what's coming up. "Our new shoe drops on Friday, plan the week around it." It checks your best times, writes the posts in your voice and puts them on your calendar. Nothing goes out until you approve it. You can do that from ChatGPT, Claude or Capybaroar's own agent.
 
-It posts to 14 networks, so this is where to go if Typefully's six leave out the ones you need, like Instagram, TikTok or YouTube. X gets proper care too, with threads of up to 25 posts, polls and a choice of who can reply. And when people answer, their comments from X land in the same inbox as everyone else's.
+It posts to 14 networks, so this is where to go if Typefully's six leave out the ones you need, like Instagram, TikTok or YouTube. X gets proper care too: you can post polls, pick who may reply, and write threads up to 25 posts long. And when people answer, their comments from X land in the same inbox as everyone else's.
 
 It can make the picture as well. There are 17 creative engines built in, so you don't have to leave to find an image for Thursday's post.
 
@@ -363,7 +362,7 @@ Next to Buffer, which charges in a similar way, Publer puts more into its Busine
 
 #### Pros
 
-- It's the lowest starting price on this list for a plan that includes X.
+- Few paid plans with X start lower than $5 a month.
 - Recycling is built in on Business, so your good posts can come back without you copying them.
 - You can add one account at a time, which suits a side project.
 
@@ -436,7 +435,7 @@ You can delete old posts in bulk, find accounts that look fake or inactive, and 
 
 #### Pros
 
-- It does cleanup jobs that no other tool on this list is built for.
+- Deleting years of old posts in one go is a job no other tool on this list is built for.
 - Billed yearly, Limited is $12.99 a month, and that includes the scheduler.
 - Working through X's official access means you're not trusting your account to a scraper.
 
@@ -495,7 +494,7 @@ best: Marketers who report on many channels and use X as one of them
 like: One place for the numbers from all your channels
 ```
 
-Metricool is last because of how it handles X. The free plan leaves out both X and LinkedIn. On paid plans, X is an add-on you buy on top, and I couldn't find its price on the pricing page. So ask about that before you do anything else.
+Metricool is last because of how it handles X. The free plan leaves out both X and LinkedIn. On paid plans, X is an add-on that costs $10 a month for each X account. Three accounts add $30, and that's before the plan itself.
 
 If X is a side channel for you, that may be fine. Metricool is made for the person who has to show a client how everything did last month. It groups your accounts by brand, so an agency can keep clients apart, and the Starter plan covers up to 5 brands.
 
@@ -506,7 +505,7 @@ Set next to Typefully, it's almost the opposite tool. Typefully is about writing
 - One brand with scheduling and analytics, without X or LinkedIn (Free)
 - Up to 5 brands (Starter)
 - Up to 15 brands, approvals, API access and full X analytics (Advanced)
-- X accounts (paid add-on)
+- X for $10 a month per account (add-on to any paid plan)
 
 #### Pros
 
@@ -516,11 +515,11 @@ Set next to Typefully, it's almost the opposite tool. Typefully is about writing
 
 #### Cons
 
-- X costs extra on every paid plan. For an X-first person that's paying twice to do one thing.
+- X costs extra on every paid plan. If X is all you do, Xcalibruh has three accounts in its $29 price.
 - Approvals wait until Advanced, at $67 a month or $53 billed yearly.
-- You can't test it with X for free, so you'd be deciding on trust.
+- The free plan can't show you how it handles X, so your first look there costs money.
 
-Overall, Metricool earns its place if you report on five channels and X is the smallest. If X is the big one, any other tool here is a better use of your money.
+Overall, Metricool earns its place if you report on five channels and X is the smallest. If X is the big one, look at the tools that have it in the price.
 
 ```pricing metricool
 ```
@@ -566,7 +565,7 @@ For three X accounts, Buffer Essentials comes to $15 a month billed yearly. Xcal
 
 ### Why do some tools charge extra for X?
 
-X charges developers for each post sent through its API, and a post with a link costs more than one without. Many tools build that into their price. Metricool sells X as an add-on, and Hypefury has you connect your own X developer app so X bills you directly.
+X charges developers for each post sent through its API, and a post with a link costs more than one without. Many tools build that into their price. Metricool sells X as an add-on for $10 a month per X account, and Hypefury has you connect your own X developer app so X bills you directly.
 
 ### Can I use a Typefully alternative with Claude or ChatGPT?
 

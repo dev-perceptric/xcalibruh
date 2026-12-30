@@ -12,6 +12,9 @@ const TITLE = "The Xcalibruh blog: tools and guides for X";
 const ABOUT = "The best tools to write, schedule and measure posts on X: what each one does, what it costs and who it suits.";
 export const metadata: Metadata = { metadataBase: new URL(SITE), title: TITLE, description: ABOUT, alternates: { canonical: "/blog" }, openGraph: { title: TITLE, description: ABOUT, type: "website", siteName: "Xcalibruh", url: "/blog" } };
 
+// Drawn on each visit, so a post shows up at its own time.
+export const dynamic = "force-dynamic";
+
 export default function Blog() {
   return (
     <div className="home bl">

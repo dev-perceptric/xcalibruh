@@ -2,15 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Token, Tokens } from "marked";
 import { Icon } from "../home/parts";
-import { fields, plain, slugOf, toolNamed, toolOf, type Tool } from "@/lib/blog";
+import { fields, plain, posts, slugOf, toolNamed, toolOf, type Tool } from "@/lib/blog";
 import { TRIAL_DAYS } from "@/lib/billing";
 
 // Draws a post's Markdown (src/lib/blog.ts reads it). Plain Markdown, plus three blocks: ```tool, ```pricing, ```tools and ```start.
 
 const signup = (slug: string) => `/signup?utm_source=blog&utm_medium=${slug}`;
 
-/** Our own pages open here. Other sites open in a new tab, and we don't vouch for them to search engines. */
+/** Our own pages open here. A link to a post that isn't live yet is only its words. Other sites open in a new tab, and we don't vouch for them to search engines. */
 function A({ href, children }: { href: string; children: React.ReactNode }) {
+  if (href.startsWith("/blog/") && !posts().some((p) => `/blog/${p.slug}` === href)) return children;
   if (href.startsWith("/") || href.startsWith("#")) return <Link href={href}>{children}</Link>;
   return (
     <a href={href} target="_blank" rel="nofollow noopener">
@@ -67,9 +68,11 @@ function ToolTop({ id, text }: { id: string; text: string }) {
   const ours = id === "xcalibruh";
   return (
     <>
-      <Shot src={f.shot ?? `/blog/shots/${id}.webp`} alt={f.alt ?? `${tool.name}'s homepage`} from={tool.domain}>
-        {f.caption ? nice(f.caption) : `${tool.name}’s homepage, ${month(tool.checked!)}`}
-      </Shot>
+      {(f.shot || !tool.noShot) && (
+        <Shot src={f.shot ?? `/blog/shots/${id}.webp`} alt={f.alt ?? `${tool.name}'s homepage`} from={tool.domain}>
+          {f.caption ? nice(f.caption) : `${tool.name}’s homepage, ${month(tool.pictured ?? tool.checked!)}`}
+        </Shot>
+      )}
       <dl className="bl-facts">
         <div>
           <dt>Best for</dt>

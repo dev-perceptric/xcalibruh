@@ -1,19 +1,18 @@
 ---
-title: 9 Best X Content Calendar Tools in 2027
-description: Nine X content calendars compared on how they plan a week or a month, fill the empty days, get posts approved and send them out on time.
+title: 13 Best X Content Calendar Tools in 2027
+description: Thirteen X content calendars compared on how they plan a week or a month, fill the empty days, get posts approved and send them out on time.
 keyword: twitter content calendar
 kind: list
-published: 2026-12-30
 updated: 2026-12-30
-cover: The logos of five X tools drawn as blocks, Xcalibruh and Capybaroar among them
-math: 2 x $5 = $10
+cover: The logos of Xcalibruh, Capybaroar, Claritia, Typefully and Buffer, each on a block
+math: 2 x $5 = $10; 3 x $10 = $30
 ---
 
 There's a spreadsheet somewhere with your name on it. It's called "Content plan", it has colors, and the last row is from March.
 
 Planning wasn't the problem. The sheet couldn't post anything, so every line was still a job for later. A content calendar that's connected to X fixes the second half: you put a post on Thursday, and on Thursday it goes out.
 
-Here are nine that do it, and how each one helps you see, fill and change a week or a month. Prices are from each tool's own site, checked on December 30, 2026.
+Here are thirteen that do it, and how each one helps you see, fill and change a week or a month. Prices are from each tool's own site, checked on December 30, 2026.
 
 ## What is a Twitter content calendar?
 
@@ -36,7 +35,7 @@ When you look at a calendar tool, try to picture an ordinary Monday with it:
 
 Then ask who will keep it up to date. If the answer is "me, on Sunday nights", choose the tool that takes the least effort.
 
-## 9 best X content calendar tools in 2027
+## 13 best X content calendar tools in 2027
 
 This is how they compare:
 
@@ -48,7 +47,11 @@ typefully | Planning threads for one account
 buffer | A simple free calendar
 publer | A low-cost calendar with post recycling
 fedica | Planning around when followers are online
+socialbee | Calendars planned by type of post
 postiz | A calendar you can host yourself
+planable | Getting a plan signed off
+socialpilot | Small teams with many accounts
+coschedule | Social posts inside a marketing plan
 metricool | A planner next to all your reports
 ```
 
@@ -332,7 +335,39 @@ Overall, Fedica is a smart calendar for accounts with followers in many time zon
 ```pricing fedica
 ```
 
-### 8. Postiz
+### 8. SocialBee
+
+```tool socialbee
+best: People who want a good mix each week without thinking about it
+like: Ten categories on the first plan to keep the week varied
+```
+
+Ask a different question of your calendar: what kind of post goes here? In SocialBee, you sort posts into categories such as tips, offers or behind the scenes, and use them to keep the week mixed. Older posts can be recycled too.
+
+It's a nice cure for the calendar that turns into a wall of sales posts. X sits next to nine other networks. One catch for X people: a help article says you can't create threads with several posts in it.
+
+#### Main features
+
+- 5 profiles and 10 categories (Bootstrap)
+- CSV upload, bulk editing and post approval (Accelerate)
+- 5 workspaces with 3 users each (Pro)
+
+#### Pros
+
+- Sorting by type makes it easy to see what your week is short of.
+- It's all open to you for 14 days, without a card.
+
+#### Cons
+
+- Threads need another home. Xcalibruh puts threads of up to 25 parts on the calendar like any other post.
+- Bootstrap is for one person and doesn't take a CSV. Capybaroar has both 3 seats and CSV upload for the same $29.
+
+Overall, SocialBee is a good calendar for short posts with a steady rhythm. If you live in threads, it isn't your tool.
+
+```pricing socialbee
+```
+
+### 9. Postiz
 
 ```tool postiz
 best: Planning on a tool that you control
@@ -369,7 +404,105 @@ Overall, Postiz is the calendar for people who like to build. Everyone else will
 ```pricing postiz
 ```
 
-### 9. Metricool
+### 10. Planable
+
+```tool planable
+best: Teams where three people have to like it first
+like: Unlimited users, and the first 50 posts are free
+```
+
+Every office has a post that was "nearly approved" for two weeks. Planable is made for getting that one out of the door. The plan sits where everyone can see it, reviewers don't cost extra, and you pay for the workspace.
+
+Watch the X numbers on Basic. It publishes one tweet every 24 hours and has room for 60 posts a month across your networks. Pro takes the tweet limit off, at $49 a month billed yearly, and allows 150 posts.
+
+#### Main features
+
+- 60 posts a month and 4 pages (Basic)
+- 150 posts a month and unlimited tweets (Pro)
+- Analytics, inbox and listening (paid add-ons)
+
+#### Pros
+
+- Your boss can look at next week without asking you for a screenshot.
+- There's no time limit on the free posts, so a slow team can still finish a fair test.
+
+#### Cons
+
+- X publishing doesn't seem to be part of the free trial, and neither do threads on any plan, so check both first.
+- A post count sits over your calendar. On Xcalibruh Pro, also $49, posts are unlimited and clients can approve them.
+
+Overall, Planable is the calendar for groups. If you're the only one who has to say yes, you can skip the meeting room.
+
+```pricing planable
+```
+
+### 11. SocialPilot
+
+```tool socialpilot
+best: Teams of a few people looking after a dozen accounts
+like: Seven accounts on the first plan, fifteen on the second
+```
+
+Some calendars get crowded because there are too many posts. Others get crowded because there are too many accounts, and SocialPilot is aimed at those.
+
+For X it has a calendar, RSS posting, suggested times and AI drafts for tweets and threads. Essentials gives one person 7 accounts for $30 a month. Standard is the one I'd compare for a team, with 15 accounts, 3 users and analytics for $50.
+
+If you plan in a spreadsheet, note that bulk scheduling begins on Premium at $100.
+
+#### Main features
+
+- Calendar with 7 accounts (Essentials)
+- Analytics, inbox and 3 users (Standard)
+- Bulk scheduling and client approval (Premium)
+
+#### Pros
+
+- There's plenty of room before you'd have to change plans.
+- It has iPhone and Android apps, so you can look at the plan from the bus.
+
+#### Cons
+
+- Essentials can't show you results, so you'd plan next month from memory. Xcalibruh has them from its first plan.
+- Uploading a month at once costs $100 a month here, and $29 on Xcalibruh or Capybaroar.
+
+Overall, SocialPilot is a practical calendar when accounts are what you have most of. With one or two, you'd be renting empty rooms.
+
+```pricing socialpilot
+```
+
+### 12. CoSchedule
+
+```tool coschedule
+best: Marketing teams that plan more than social posts
+like: ReQueue brings evergreen posts back, starting on Starter
+```
+
+At some companies, the X post is the last line of a longer list: blog article, webinar, email, then the tweet about all three. CoSchedule is a marketing calendar with social scheduling added, so it fits that way of working.
+
+X needs a paid plan. An X account counts as one of your profiles, with no extra fee, though there's a monthly limit on X posts and the help page doesn't say what it is. Ask for the figure if you post daily. Threads aren't mentioned either.
+
+#### Main features
+
+- 15 scheduled posts, without X (Free)
+- X, ReQueue and 3 profiles (Starter)
+- Approvals and white-label client calendars (Professional)
+
+#### Pros
+
+- Social posts sit in the same plan as the marketing they belong to.
+- ReQueue gives your older posts another turn in the schedule.
+
+#### Cons
+
+- Starter is $39 a month for one person. Xcalibruh plans X for three at $29, with no post limit.
+- The trial wants a card. If you need posts, emails and forms planned together, Claritia lets you start free.
+
+Overall, CoSchedule is best where social is one part of a marketing department. For an X calendar alone, it's a lot of building for one room.
+
+```pricing coschedule
+```
+
+### 13. Metricool
 
 ```tool metricool
 best: Marketers who plan and report on many channels
@@ -378,7 +511,7 @@ like: Drag content onto a planner, and see the results in the same tool
 
 Metricool has a proper planner. You drag content onto the calendar, preview it for each network and get ideas for good times. Your reports are in the same place, so last month's numbers are close by while you plan the next one.
 
-It's ninth because this list is about X. The free plan leaves X out, and on paid plans it's an add-on you pay for separately. The pricing page doesn't show how much.
+It's last because this list is about X. The free plan leaves X out, and paid plans charge $10 a month for every X account you add. With one account on Starter, that's $25 plus $10. Once it's there, you can plan threads and polls.
 
 If you already plan Instagram, Facebook and TikTok there, adding X can still be the easy answer. One calendar that costs a little more is often better than two.
 
@@ -387,7 +520,7 @@ If you already plan Instagram, Facebook and TikTok there, adding X can still be 
 - Planner for 1 brand, without X or LinkedIn (Free)
 - Up to 5 brands (Starter)
 - Up to 15 brands and approvals (Advanced)
-- X on the calendar (paid add-on)
+- X on the calendar, $10 a month per account (add-on for paid plans)
 
 #### Pros
 
@@ -397,7 +530,7 @@ If you already plan Instagram, Facebook and TikTok there, adding X can still be 
 
 #### Cons
 
-- The total for X isn't public, so you can't budget for it until you ask.
+- Three X accounts add $30 a month to your plan. Xcalibruh Creator holds three for $29, with nothing on top.
 - Approvals start at $67 a month. Xcalibruh Pro has them at $49, with X included.
 - If X is the only thing you plan, you'd pay for a lot of channels you don't use.
 
@@ -417,7 +550,12 @@ Think about why the last plan stopped working:
 - **You write better without boxes:** Typefully
 - **You batch once a month:** Publer, or Xcalibruh with a CSV file
 - **Your readers live all over the world:** Fedica
+- **Every week turned into sales posts:** SocialBee
 - **You need it on your own server:** Postiz
+- **It got stuck waiting for a yes:** Planable, or Xcalibruh Pro if it's all for X
+- **You had too many accounts to keep up with:** SocialPilot
+- **Social was cut off from the rest of marketing:** CoSchedule, or Claritia for posts, emails and forms
+- **You already plan everything else in Metricool:** stay there and add X
 
 ## How to plan your first week
 
@@ -442,7 +580,7 @@ Claritia's free plan has a social calendar for one account and an AI agent that 
 
 ### Can I make an X content calendar in a spreadsheet?
 
-You can, and it's a fine way to think. The trouble is that somebody still has to post every row by hand. If you like sheets, plan there and upload the file: Xcalibruh, Capybaroar and Postiz all take a CSV for X.
+You can, and it's a fine way to think. The trouble is that somebody still has to post every row by hand. If you like sheets, plan there and upload the file: Xcalibruh, Capybaroar and Postiz all take a CSV for X, and SocialBee does from its Accelerate plan.
 
 ### How far ahead should I plan my X posts?
 

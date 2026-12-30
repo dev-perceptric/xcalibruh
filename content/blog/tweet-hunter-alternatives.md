@@ -1,10 +1,9 @@
 ---
-title: 9 Best Tweet Hunter Alternatives in 2027
-description: Looking past Tweet Hunter? Compare 9 alternatives on price, AI writing, post ideas, auto DMs and X accounts, with pros and cons for each.
+title: 11 Best Tweet Hunter Alternatives in 2027
+description: Looking past Tweet Hunter? Compare 11 alternatives on price, AI writing, post ideas, auto DMs and X accounts, with pros and cons for each.
 keyword: tweet hunter alternatives
 kind: alternatives
 subject: tweethunter
-published: 2026-12-30
 updated: 2026-12-30
 cover: The Tweet Hunter logo beside the logos of Xcalibruh, Capybaroar, Claritia and Postwise, each on a block
 math: 12 x $49 = $588; 3 x $5 = $15
@@ -14,13 +13,13 @@ Tweet Hunter costs $49 a month, and the version with AI writing is $99. That's f
 
 I like the product's idea a lot. Seeing what worked for others is a real help on a slow morning. But the library is one piece, and it's easy to keep paying for it when what you need is a schedule, a second network or a decent first draft.
 
-These nine Tweet Hunter alternatives each replace a different piece. You'll find out what you keep, what you lose and what it costs, going by the pricing pages as they were on December 30, 2026.
+These eleven Tweet Hunter alternatives each replace a different piece. You'll find out what you keep, what you lose and what it costs, going by the pricing pages as they were on December 30, 2026.
 
 ## What is a Tweet Hunter alternative?
 
 Tweet Hunter packs several jobs into one subscription for X: finding ideas, writing, scheduling, automation and keeping track of people. An alternative is any tool that does the jobs you care about at a price you're happier with.
 
-I didn't find one that matches all of it. I didn't see a library of 2 million viral posts in any of the nine, for example. So this is really about swapping the library for another way of coming up with posts, like an AI that knows your notes.
+I didn't find one that matches all of it. I didn't see a library of 2 million viral posts in any of the eleven, for example. So this is really about swapping the library for another way of coming up with posts, like an AI that knows your notes.
 
 ## Why do people switch from Tweet Hunter?
 
@@ -39,12 +38,12 @@ These are the questions I'd ask of each one:
 - **Where will ideas come from?** It could be your RSS feed, an AI agent, audience data or your best old posts. Pick a source you'd really use.
 - **What does the AI cost?** Some plans include it, some meter it, and some let you connect the AI app you already have.
 - **How many X accounts do you run?** Tweet Hunter doesn't charge for extra ones. With six accounts, that's hard to beat, so do the math before leaving.
-- **Do you need automatic DMs?** Of the tools below, Hypefury is the one that lists them.
+- **Do you need automatic DMs?** Of the tools below, Hypefury is the one that lists them in its plans. Circleboom mentions DM outreach on its site without saying which plan it's in.
 - **Will you want other networks soon?** Moving twice is no fun.
 
-## 9 best Tweet Hunter alternatives in 2027
+## 11 best Tweet Hunter alternatives in 2027
 
-A quick look at all nine before we go one by one:
+A quick look at all eleven before we go one by one:
 
 ```tools
 xcalibruh | Growing on X with your own ideas and your own AI
@@ -56,6 +55,8 @@ typefully | Learning to write better threads yourself
 fedica | Finding ideas in who follows you
 circleboom | Follower research and competitor checks
 buffer | Cheap scheduling with AI help
+publer | Watching competitors on a budget
+meetedgar | Reusing your own best posts
 ```
 
 ### 1. Xcalibruh
@@ -115,7 +116,7 @@ There's something for the engagement side too. Tweet Hunter has lists of people 
 #### Main features
 
 - An AI agent that plans and writes, with 50 free AI credits (Creator)
-- X threads up to 25 posts, polls and control over who can reply (Creator)
+- Polls on X, reply settings and threads as long as 25 posts (Creator)
 - 14 networks, best times and unlimited posts (Creator)
 - 17 creative engines for media, charged by use (Creator)
 - Reports by link, PDF or email (Pro)
@@ -190,6 +191,7 @@ It also sends your work to LinkedIn and Threads. Do check the Basic limits with 
 #### Main features
 
 - AI posts and threads, plus scheduling (Basic)
+- Plugs under posts that reach the likes you set, and timed retweets on X
 - 1,000 AI posts and a full year of scheduling ahead (Boss)
 - Unlimited drafts, scheduled as far out as you like (Unlimited)
 
@@ -201,7 +203,7 @@ It also sends your work to LinkedIn and Threads. Do check the Basic limits with 
 
 #### Cons
 
-- Auto DMs and a CRM aren't part of the offer I read, so people selling on X lose some tools.
+- Auto DMs and a CRM aren't part of the offer I read. It can add a plug under a post that does well, but the rest of the sales kit is gone.
 - Drafts without your own stories in them tend to sound flat. You still have to add the good bits.
 - Already paying for ChatGPT? Connecting it to Xcalibruh gets you drafts and a calendar for $29.
 
@@ -346,7 +348,7 @@ That research can feed your ideas. If a rival's audience overlaps with yours, it
 #### Cons
 
 - Follower tools are priced by audience size, so check the figure for your account.
-- Selling features like auto DMs aren't in the plans I read. Hypefury has those.
+- Its site offers automated DM outreach but doesn't name the plan, so ask first. Hypefury has auto DMs from its cheapest one.
 - Paid by the month, Limited more than doubles to $29.99, the same range as Xcalibruh's $29.
 
 Overall, Circleboom is worth a look if research and cleanup matter more to you than inspiration. As a daily writing home, it's a bit plain.
@@ -390,6 +392,75 @@ Overall, Buffer is the sensible downgrade. You can always go bigger when you kno
 ```pricing buffer
 ```
 
+### 10. Publer
+
+```tool publer
+best: Spotting ideas in what rivals do, for a small monthly fee
+like: Competitor analysis, hashtag suggestions and recycling from $10 a month
+```
+
+Tweet Hunter shows you hits from all over X. Publer's Business plan points you at a smaller group: the competitors you'd name yourself.
+
+You can look at how they're doing, get hashtag suggestions and use its AI without a prompt limit. RSS automations help too, since they turn a feed you follow into posts. When something of yours lands well, recycling sends it out again.
+
+X needs a paid plan, but even Business is a fifth of what Tweet Hunter asks to start. The number rises as you add accounts and people.
+
+#### Main features
+
+- X threads, polls and RSS automations (Professional)
+- Best times, competitor analysis and unlimited AI prompts (Business)
+- API and MCP (Business)
+
+#### Pros
+
+- AI help costs $10 a month here, a long way from the $99 plan.
+- It has iPhone and Android apps, and Tweet Hunter says it has none.
+
+#### Cons
+
+- A post goes to one X account at a time, so sharing it from two profiles means doing it twice.
+- X DMs aren't mentioned, and neither is a library of hits. You get data and still have to find the idea. Capybaroar's agent brings you the draft.
+
+Overall, Publer is a careful spender's choice. You lose the inspiration shelf and keep most of the scheduling.
+
+```pricing publer
+```
+
+### 11. MeetEdgar
+
+```tool meetedgar
+best: People who already have a hundred good posts of their own
+like: Your own library, sorted by category and reshared each week
+```
+
+You could call this the opposite library. Tweet Hunter's is full of other people's posts. MeetEdgar's is full of yours.
+
+You sort them by type, give each type a time in the week, and the tool keeps going back to the shelf. On a week when nothing comes to mind, something still goes out, and it's something you wrote.
+
+Tweet Hunter does evergreen posts as well. Here they're the whole design, and they reach nine other networks, from LinkedIn to Pinterest.
+
+#### Main features
+
+- 5 accounts, 4 categories and unlimited scheduled posts (Eddie)
+- 25 accounts, a social inbox and unlimited categories (Edgar)
+- Room for 20 team members (both plans)
+
+#### Pros
+
+- It gets better the longer you've been posting, since old work turns into new weeks.
+- Billed yearly, Eddie is about half of Tweet Hunter's price.
+
+#### Cons
+
+- New ideas are up to you. With an empty shelf, start in Xcalibruh with your notes and an AI app.
+- Its pages say nothing about X threads, so ask if those are your main format.
+- The 30-day trial rolls into a paid plan unless you cancel.
+
+Overall, MeetEdgar is worth it if you have plenty of good posts and keep forgetting to reuse them. A brand-new account should write for a while first.
+
+```pricing meetedgar
+```
+
 ## When should you stay with Tweet Hunter?
 
 Stay if the library is part of your week. When searching it leads to posts you're proud of, $49 is a fair price for never being stuck.
@@ -407,6 +478,8 @@ Think about the job you were paying for:
 - **Auto DMs for less:** Hypefury
 - **Writing threads for one account:** Typefully
 - **Knowing your audience:** Fedica, or Circleboom for competitor checks
+- **Hashtags, competitors and recycling on a small budget:** Publer Business
+- **Repeating what already worked for you:** MeetEdgar, or Xcalibruh if you write threads
 
 Try this before you cancel. Write down five things a customer or friend asked you this month, and turn them into posts without opening the library. If that went well, you're ready to switch.
 
@@ -427,7 +500,7 @@ Yes, as long as you can live without the viral library. Claritia is free for one
 
 ### Which alternative has a viral post library?
 
-I didn't find one in the plans of these nine tools, and it's the best reason to keep Tweet Hunter. The closest replacement is your own history. Look up your ten best posts, work out what they share, and ask an AI app for new ideas along the same lines.
+I didn't find one in the plans of these eleven tools, and it's the best reason to keep Tweet Hunter. The closest replacement is your own history. Look up your ten best posts, work out what they share, and ask an AI app for new ideas along the same lines.
 
 ### What's a cheaper way to get AI writing for X?
 

@@ -1,11 +1,10 @@
 ---
-title: 8 Best X MCP Servers in 2027
-description: 8 MCP servers that can post to X, explained in plain words, with the plan each one starts on, who pays X's fees, and which suits you best.
+title: 12 Best X MCP Servers in 2027
+description: 12 MCP servers that can post to X, explained in plain words, with the plan each one starts on, who pays X's fees, and which suits you best.
 keyword: x mcp server
 kind: list
-published: 2026-12-30
 updated: 2026-12-30
-cover: The logos of five X tools drawn as blocks, Xcalibruh and Capybaroar among them
+cover: The logos of Xcalibruh, Capybaroar, Typefully, Buffer and Postiz, each on a block
 math: 50 x $0.015 = $0.75; 50 x $0.200 = $10
 ---
 
@@ -13,7 +12,7 @@ You've probably had this conversation with an AI app. You ask for a post about y
 
 An MCP server for X takes care of that last bit. The AI writes the post and also puts it on your schedule, because it's been given a way to reach your account.
 
-Quite a few tools offer one now. They differ in things you can't see from the word "MCP" on a homepage, like the plan it's on, whether X sends you a separate bill, and what's there to catch a mistake. So here are 8 X MCP servers side by side, with prices checked on December 30, 2026.
+Quite a few tools offer one now. They differ in things you can't see from the word "MCP" on a homepage, like the plan it's on, whether X sends you a separate bill, and what's there to catch a mistake. So here are 12 X MCP servers side by side, with prices checked on December 30, 2026.
 
 ## What is an X MCP server?
 
@@ -48,7 +47,7 @@ These are the points where they differ:
 
 Safety gets asked about a lot, so there's a question on it at the end.
 
-## 8 best X MCP servers in 2027
+## 12 best X MCP servers in 2027
 
 Each of these can post to X from an AI app. The table gives you the reason to pick each one:
 
@@ -61,6 +60,10 @@ postiz | Developers, and hosting your own
 hypefury | Creators who sell, with their own X app
 publer | Business features on a small budget
 fedica | Scheduling plus audience data
+metricool | Client reports you can ask questions about
+nuelink | A chat next to automatic feeds
+socialbu | Threads, feeds and keyword tracking
+zernio | Building your own posting app
 ```
 
 Let's take them one at a time.
@@ -117,7 +120,7 @@ like: Drafts wait for a yes, on X and everywhere else
 
 Every MCP connection is one more thing to sign in to. If X, LinkedIn and Instagram each needed their own, you'd get tired of it by Friday.
 
-With Capybaroar you add one, and your AI app can post to 14 networks. "Announce the new branch opening" turns into a short post for X, a longer one for LinkedIn and a caption for Instagram. Posts wait for your approval unless you tell it to schedule them, so you can let it write freely and still have the last word.
+With Capybaroar you add one, and your AI app can post to 14 networks. "Announce the new branch opening" turns into a short post for X, a longer one for LinkedIn and a caption for Instagram. Nothing goes live until you approve it or tell it to schedule, so you can let it write freely and still have the last word.
 
 For X, it handles threads of up to 25 posts, polls and who's allowed to reply. Pictures don't need a separate app either, since Capybaroar has 17 creative engines for images, video and voice.
 
@@ -247,7 +250,7 @@ If you host it, X goes through your own developer app and X bills you for it. Th
 #### Pros
 
 - You can check what each action does before you let an AI near it.
-- It's the only one here you can keep entirely on your own server.
+- You can keep the whole thing on your own server, chat connection and all.
 - Nothing technical is saved for a pricier plan, so you can start small.
 
 #### Cons
@@ -372,9 +375,143 @@ Overall, Fedica fits if you'd use its audience data anyway. The MCP server is a 
 ```pricing fedica
 ```
 
+### 9. Metricool
+
+```tool metricool
+best: Agencies that already keep their clients in Metricool
+like: The numbers for several networks are in the tool your AI talks to
+```
+
+Say Metricool is already open in a tab all day. Then connecting it to Claude or ChatGPT is a smaller step than moving nine clients to something new.
+
+On X it does threads of up to 80 posts, polls and reply settings, so there's plenty for an assistant to work with. Best times and a drag-and-drop calendar are there to check the results.
+
+X itself is the extra. Free doesn't have it, paid plans start at $25 a month, and every X account adds $10 to that. The pages I read name Claude and ChatGPT without tying them to a plan, so ask which one you need. The regular API is on Advanced, at $67.
+
+#### Main features
+
+- Up to 5 brands, unlimited posts and basic X analytics (Starter)
+- Approvals, full X analytics and the API (Advanced)
+- CSV upload and Autolists that repeat posts
+
+#### Pros
+
+- An 80-post thread is allowed here, if you and your readers have the stamina.
+- Each brand is kept apart, which helps when you ask an AI about one client only.
+
+#### Cons
+
+- Every X account is another $10. Xcalibruh fits three of them into its $29 plan.
+- Its inbox shows X DMs and no X comments. For comments next to other networks, there's Capybaroar.
+
+Overall, Metricool is worth connecting if you're there already. I wouldn't move in just for the MCP part.
+
+```pricing metricool
+```
+
+### 10. Nuelink
+
+```tool nuelink
+best: Blogs, shops and podcasts that want posts made from what they publish
+like: MCP and the API are on all plans, from $24 a month
+```
+
+Nuelink's main trick doesn't need an AI. It watches your blog, store, podcast or RSS feed and posts when something new shows up. MCP adds the part a feed can't do, like "write something nicer about Friday's episode."
+
+X is included, and it runs on daily credits. An ordinary post takes 1 credit and a link post takes 10. On Standard you also get 10 X link posts a month at most. When the credits run short, the post is skipped, and your AI won't be there to notice.
+
+So ask it for posts without links, and spend the links where they count.
+
+#### Main features
+
+- MCP, API, threads and automatic retweets (every plan)
+- 10 channels and 365 posts in the queue (Standard)
+- 30 channels, 3 brands and no queue limit (Premium)
+
+#### Pros
+
+- Ten channels for $24 is a lot of room for one brand.
+- The feeds keep running in weeks when you don't open a chat at all.
+
+#### Cons
+
+- Link posts eat the credits. Xcalibruh covers links without counting them.
+- Approval workflows are marked as coming soon. Capybaroar holds posts for a yes already.
+
+Overall, Nuelink is for people whose posts begin somewhere else, like a blog. Ask about the daily credit number before you plan around it.
+
+```pricing nuelink
+```
+
+### 11. SocialBu
+
+```tool socialbu
+best: Watching a topic on X and posting about it
+like: Full threads, RSS and keyword tracking from Starter
+```
+
+Posting is one half of X. Hearing what people say is the other, and SocialBu gives you a stream for that. Track a keyword, see what's being asked, and have your AI app help with the reply-worthy post.
+
+It covers 12 networks and lists MCP among its connections. X is only on paid plans, from $29 a month. Starter has 8 accounts and 750 posts a month, enough even for a chatty assistant. The pages don't say much about what the AI side can do, so try your own three requests in the 7-day trial.
+
+#### Main features
+
+- X posts, media and threads, 750 posts a month (Starter)
+- 1 listening stream and 1 automation (Starter)
+- Inbox with X replies, and workspaces (Growth)
+
+#### Pros
+
+- Eight accounts at $29 is roomy, if you're one person with many profiles.
+- You can post about what people are asking this week, because you've read it.
+
+#### Cons
+
+- Answering X replies takes Growth, at $79 a month. Capybaroar's inbox takes X comments from $29.
+- A week isn't long to test an AI setup. Xcalibruh gives you two.
+
+Overall, SocialBu is a fair pick if listening matters as much as posting. For MCP alone, the servers higher up tell you more about what you'll get.
+
+```pricing socialbu
+```
+
+### 12. Zernio
+
+```tool zernio
+best: Developers who are building the scheduler themselves
+like: Two accounts free, with all the features
+```
+
+Zernio sells the plumbing. It's an API for posting and messaging across networks, and an MCP connection is on its list next to n8n, Make and Zapier.
+
+You might use it because your own product needs to post for its users, or because your agent does more than social media and X is one step in the chain. It can send posts, threads and replies to X, and it says you don't need a developer app.
+
+X's charges are separate. They're passed on at X's rates from a prepaid balance, so 50 link posts would take $10 out of it.
+
+#### Main features
+
+- 2 accounts, scheduling, analytics and inbox (Free)
+- Accounts 3 to 10 at $6 a month each, and less after that
+- White label, for posting inside your own product
+
+#### Pros
+
+- You can build and test for nothing, apart from what X charges.
+- The price per account falls as you grow, down to $1 past 100.
+
+#### Cons
+
+- It expects you to know what an API call is. Xcalibruh works for the colleague who doesn't.
+- An empty balance means X posts have nothing to run on. With Capybaroar, X's fees are in the plan.
+
+Overall, Zernio belongs in a developer's toolbox. If you only want to talk to your calendar, you'll be happier near the top of this list.
+
+```pricing zernio
+```
+
 ## An MCP server to add for forms and emails
 
-Posting is half of it. If your posts ask people to sign up, book or join something, you'll want a form and an email to go with them, and none of the eight above are about that.
+Posting is half of it. If your posts ask people to sign up, book or join something, you'll want a form and an email to go with them, and none of the 12 above are about that.
 
 [Claritia](https://tryclaritia.com) is a lovely one to add beside them. From Claude, ChatGPT or Cursor, it can build a form, read the answers, write your emails and show you how they did. So in one chat you could have Claritia make the sign-up form for your workshop, then have Xcalibruh schedule the posts that link to it. It doesn't schedule X posts from those apps, which is why it isn't in the numbered list. If you'd like posts, emails and forms planned together, you can do that inside Claritia with Tia, its AI agent, and there's a free plan to start on.
 
@@ -389,6 +526,10 @@ A quick way to decide:
 - **You sell through DMs and plugs:** Hypefury
 - **You want analytics and recycling for the least money:** Publer
 - **You plan around your audience:** Fedica
+- **Your clients are in Metricool:** stay there and connect it, or give X to Xcalibruh
+- **Your blog or podcast feeds your posts:** Nuelink
+- **You follow keywords on X:** SocialBu
+- **You're building your own app:** Zernio
 - **You need forms and emails from the same chat:** add Claritia beside any of them
 
 Then test it with something harmless. Ask for one draft, open the calendar and see if the text, the account and the time zone are right. If they are, ask for a week. If you're still comparing the schedulers themselves, the list of [X scheduling tools](/blog/x-scheduling-tools) covers the parts that have nothing to do with AI.
@@ -406,11 +547,11 @@ Xcalibruh, if X is where you put your effort. It covers threads, polls and sched
 
 ### Is there a free X MCP server?
 
-Typefully includes MCP on its free plan, with 10 posts a month. Buffer connects to ChatGPT and Claude for free too. Postiz can be self-hosted without paying for it, but you'll need a server and an X developer app, and X charges you for posts.
+Typefully includes MCP on its free plan, with 10 posts a month. Buffer connects to ChatGPT and Claude for free too. Zernio has 2 free accounts, with X's fees on top. Postiz can be self-hosted without paying for it, but you'll need a server and an X developer app, and X charges you for posts.
 
 ### Do I need an X developer account to use one?
 
-With most of them, no. Xcalibruh, Capybaroar, Typefully, Buffer, Publer, Fedica and the cloud version of Postiz let you connect X with a sign-in. Hypefury and a self-hosted Postiz need your own developer app.
+With most of them, no. Xcalibruh, Capybaroar, Typefully, Buffer, Publer, Fedica and the cloud version of Postiz let you connect X with a sign-in. Zernio says you don't need one there either. The exceptions are Hypefury and Postiz on your own server, which both ask for one.
 
 ### Is it safe to let an AI post to my X account?
 

@@ -1,11 +1,10 @@
 ---
-title: 8 Best Free X Schedulers in 2027
+title: 11 Best Free X Schedulers in 2027
 description: Free ways to schedule posts on X, with free plans and free trials clearly labeled, what each one gives you and where the limits start to hurt.
 keyword: free twitter scheduler
 kind: list
-published: 2026-12-30
 updated: 2026-12-30
-cover: The logos of five X tools drawn as blocks, Xcalibruh and Capybaroar among them
+cover: The logos of Claritia, Xcalibruh, Capybaroar, Buffer and Fedica, each on a block
 math: 3 x $5 = $15; 30 x $0.015 = $0.45; 30 x $0.200 = $6
 ---
 
@@ -13,10 +12,10 @@ math: 3 x $5 = $15; 30 x $0.015 = $0.45; 30 x $0.200 = $6
 
 X is the one that gets left out most, because X charges apps for posting. So when you search for a free Twitter scheduler, you can easily sign up, get your hopes up and then find X grayed out.
 
-I've sorted that out for you here. This list has 8 tools, in two groups that I've mixed together but labeled everywhere:
+I've sorted that out for you here. This list has 11 tools, in two groups that I've mixed together but labeled everywhere:
 
-- **Free plans:** Claritia, Buffer, Fedica and Typefully cost nothing for as long as you use the free plan. Postiz is free too, if you run it on your own server.
-- **Free trials:** Xcalibruh, Capybaroar and Hypefury are paid tools you can try first, for 7 or 14 days.
+- **Free plans:** Claritia, Buffer, Fedica, Typefully, Pallyy and Zernio cost nothing for as long as you use the free plan. Postiz is free too, if you run it on your own server. With Zernio, X's own charges come on top.
+- **Free trials:** Xcalibruh, Capybaroar, Hypefury and Zoho Social's paid plans can be tried first, for 7 to 15 days.
 
 You'll see what each gives you before you pay, and what runs out first. Limits and prices come from each company's site on December 30, 2026.
 
@@ -28,16 +27,16 @@ A free plan has limits on how much you can line up, how many accounts you connec
 
 ## Watch out for free plans without X
 
-Two well-known tools have good free plans that don't include X: **Publer** and **Metricool**. Publer adds X on its paid plans, from $5 a month. Metricool sells X as an add-on on top of a paid plan.
+A few well-known tools have good free plans that don't include X: **Publer**, **Metricool**, **SocialBu** and **Social Champ**. Publer adds X on its paid plans, from $5 a month. Metricool charges $10 a month for each X account, on top of a paid plan. SocialBu and Social Champ keep X for people who pay as well.
 
-There's nothing sneaky about it, and both say so on their pricing pages. It's easy to miss, though, so I've left them off the list. If you're using Metricool already and want X, have a look at these [X scheduling tools](/blog/x-scheduling-tools) instead of signing up twice.
+There's nothing sneaky about it, and they say so on their own pages. It's easy to miss, though, so I've left them off the list. If you're using Metricool already and want X, have a look at these [X scheduling tools](/blog/x-scheduling-tools) instead of signing up twice.
 
 ## What to look for in a free Twitter scheduler
 
 Free tools differ in where they stop, so check the stopping points:
 
 - **What the limit counts.** "10 posts" can mean 10 a month or 10 waiting in line at once. The second kind refills as posts go out.
-- **How many accounts you get.** One is common. Buffer's three are generous.
+- **How many accounts you get.** It runs from one with Claritia to three with Buffer and a whole set with Pallyy.
 - **Threads.** Some free plans take them, and some only allow one at a time.
 - **What happens at the end.** With a trial, look at whether it wants your card on the first day.
 - **Hidden costs from X.** If a tool asks for your own X developer app, X bills you even when the tool is free.
@@ -45,7 +44,7 @@ Free tools differ in where they stop, so check the stopping points:
 
 My advice is to write down how many posts you really send in a week. If it's three, nearly every free plan here will do.
 
-## 8 best free X schedulers in 2027
+## 11 best free X schedulers in 2027
 
 The table shows which are free plans and which are trials. The price column is what you'd pay later, if you ever do.
 
@@ -56,7 +55,10 @@ capybaroar | Free trial, 14 days: X and 13 more networks
 buffer | Free plan: 3 channels with 10 posts queued
 fedica | Free plan: threads and polls
 typefully | Free plan: 10 well-written posts a month
+pallyy | Free plan: 15 image posts a month
 postiz | Free to self-host, or a 7-day trial
+zernio | Free plan for 2 accounts, X's fees extra
+zoho | Free trial, 15 days: posting and monitoring
 hypefury | Free trial, 7 days: selling from X
 ```
 
@@ -213,7 +215,7 @@ You also get three channels. X, LinkedIn and Instagram, for example, with room f
 #### Pros
 
 - A daily poster can stay free by topping up the queue, which Typefully's monthly cap doesn't allow.
-- Three channels beat the single account you get on most free plans.
+- Three channels let you run X next to two other networks, where Claritia Free has you pick one.
 - Upgrading one channel is $5 a month billed yearly, so the next step is a small one.
 
 #### Cons
@@ -236,7 +238,7 @@ like: One free account on each platform, X included
 
 **Free plan, no end date.**
 
-Polls are a cheap way to get people talking on X, and they're oddly hard to find on free plans. Fedica has them. It has threads as well.
+Polls are a cheap way to get people talking on X, and Buffer doesn't make them on any plan. Fedica has them for free. It has threads as well.
 
 You can schedule 10 posts, with one account per platform. Since Fedica supports 15 platforms, the free plan stretches wide even if it doesn't go deep. You could put the same update on X, Bluesky and a few others and call it a day.
 
@@ -284,7 +286,7 @@ The media allowance is limited, so it suits words better than photo-heavy accoun
 #### Main features
 
 - 10 posts a month for 1 user and 1 social set (Free)
-- Scheduling, API and MCP (Free)
+- Scheduling, X polls, API and MCP (Free)
 - 1,000 posts a month, analytics and unlimited media (Creator)
 - AI writing (Creator)
 
@@ -292,7 +294,7 @@ The media allowance is limited, so it suits words better than photo-heavy accoun
 
 - A thread looks tidy while you write it, so you catch the awkward break before your followers do.
 - Your free set can hold accounts on several networks, which helps if you also write on LinkedIn.
-- You can connect Claude or ChatGPT without paying, a rare find on a free plan.
+- You can connect Claude or ChatGPT without paying, so a rough draft from the chat can land in the editor.
 
 #### Cons
 
@@ -305,7 +307,43 @@ Overall, Typefully Free is lovely for slow, careful posting. If you outgrow it, 
 ```pricing typefully
 ```
 
-### 7. Postiz
+### 7. Pallyy
+
+```tool pallyy
+best: Accounts that post pictures, on X and elsewhere
+like: One free social set can hold up to 11 accounts
+```
+
+**Free plan, no end date.**
+
+A bakery, a tattoo artist, somebody who photographs dogs for a living. If your posts are mostly pictures, Pallyy's free plan was drawn up with you in mind.
+
+You get 15 scheduled posts a month and one social set, which is Pallyy's word for a client or brand. X can sit in there with Instagram, Pinterest, Bluesky and others. Pictures go out by themselves with alt text, and you don't need to pay X for a Premium account.
+
+It's images only on Free, so save the video for later. The 15 posts are also counted by the month, like Typefully's 10. A post every other day fits, and a daily one doesn't.
+
+#### Main features
+
+- 15 scheduled image posts a month, 1 user, no card (Free)
+- Unlimited posts, video and AI captions (Pro)
+- 10 social sets and custom reports (Agency)
+
+#### Pros
+
+- You can cover more accounts here for nothing than on Buffer's three channels.
+- Pro is $25 a month with a 14-day trial, so you can test video before you pay for it.
+
+#### Cons
+
+- X threads aren't mentioned, and there are no X analytics. Xcalibruh's trial has both.
+- You write every caption yourself on Free. Claritia's free plan comes with Tia, who drafts them.
+
+Overall, Pallyy is a good free home for a picture account. If you mainly write, Typefully or Buffer will suit you better.
+
+```pricing pallyy
+```
+
+### 8. Postiz
 
 ```tool postiz
 best: People with a server and a free Saturday
@@ -344,7 +382,79 @@ Overall, Postiz is a gift if you're technical. If you had to look up "self-host"
 ```pricing postiz
 ```
 
-### 8. Hypefury
+### 9. Zernio
+
+```tool zernio
+best: Free scheduling through code, n8n or Zapier
+like: The first 2 accounts come with every feature
+```
+
+**Free plan for 2 accounts, no end date. X's charges are extra.**
+
+Zernio is an API, so the idea is that your own app or an automation does the talking. If you've built something in n8n and it needs a way onto X, that's the person this is for.
+
+Two accounts are free, with scheduling, analytics, an inbox and unlimited posts. You don't need a developer app at X, which spares you the step that self-hosted Postiz asks for.
+
+X isn't free here, though. Zernio passes on X's rates without a markup, and you pay from a balance you top up first. Plain posts cost very little. Links are the pricey ones, so keep those for the posts that earn it.
+
+#### Main features
+
+- 2 accounts with all features and no card (Free)
+- X posts, threads and replies by API (Free, plus X's fees)
+- More accounts at $6 a month each (accounts 3 to 10)
+
+#### Pros
+
+- Nothing is locked away on the free tier, so your test shows you the real product.
+- It works with n8n, Make and Zapier if you'd rather drag boxes than write code.
+
+#### Cons
+
+- It's made for people who can work with an API. For a calendar you just open, take Claritia or Buffer.
+- You have to load a balance before X posts go out. Xcalibruh's trial covers X's fees, links too.
+
+Overall, Zernio is generous to builders. Everyone else on this list is easier to start with.
+
+```pricing zernio
+```
+
+### 10. Zoho Social
+
+```tool zoho
+best: Trying out X monitoring together with a scheduler
+like: 15 days without a card, and then you drop to a free plan
+```
+
+**Free trial: 15 days, no card. The free plan after it can't schedule.**
+
+This is the fine print I'd want a friend to warn me about. Zoho Social has a free plan, and X is on its channel list. Scheduling isn't. That begins on Standard, at $15 a month.
+
+So treat it as a trial, and a decent one. Standard has threads. Professional adds bulk scheduling, X polls, repeat posts and columns that watch for mentions and keywords. If people talk about your business on X without tagging you, those columns will show you. Check which plan your trial opens, so you get to see them.
+
+When the time's up, your account moves to the free plan. Nothing gets charged, but you'll need another tool for scheduled posts.
+
+#### Main features
+
+- 1 brand and 6 channels, without scheduling (Free)
+- Scheduling and threads (Standard)
+- Bulk scheduling, polls, RSS and monitoring (Professional)
+
+#### Pros
+
+- It's one day longer than the trials from Xcalibruh and Capybaroar.
+- $15 a month, or $10 billed yearly, is a gentle price if you decide to stay.
+
+#### Cons
+
+- As a free scheduler it doesn't work out. Claritia keeps scheduling to X for free.
+- Best times come with Premium, at $65 a month, while Xcalibruh has them on every plan.
+
+Overall, Zoho Social is a trial for the curious business owner. Go in for the monitoring, and have a plan for day 16.
+
+```pricing zoho
+```
+
+### 11. Hypefury
 
 ```tool hypefury
 best: Testing whether your X posts can sell something
@@ -391,7 +501,10 @@ Start from how you'll use it:
 - **You want a simple queue on three channels:** Buffer
 - **You like polls and threads:** Fedica
 - **You post twice a week and love a good sentence:** Typefully
+- **You post pictures more than words:** Pallyy
 - **You run your own server:** Postiz
+- **You're wiring up an app or an automation:** Zernio
+- **You want to see who's mentioning you:** the Zoho Social trial
 - **You have a launch coming and X is the place for it:** the Xcalibruh trial
 - **You want to test every network at once:** the Capybaroar trial
 
@@ -408,7 +521,7 @@ line: 14 days, no card and no limit on posts. Bring your notes and fill two week
 
 ### Is there a completely free Twitter scheduler?
 
-Yes. Claritia, Buffer, Fedica and Typefully all have free plans that post to X with no end date. Claritia adds an AI agent, emails and forms, and Buffer gives you the most channels. Postiz is free as well if you host it yourself, though X will send you a bill for the posts.
+Yes. Claritia, Buffer, Fedica, Typefully and Pallyy all have free plans that post to X with no end date. Claritia adds an AI agent, emails and forms, and Buffer has the queue that refills. Postiz is free as well if you host it yourself, though X will send you a bill for the posts.
 
 ### Can I schedule posts on X without any tool?
 
@@ -416,7 +529,7 @@ X has its own scheduling in the post box on its website, so check there if you o
 
 ### How many posts can I schedule for free?
 
-Buffer holds 10 waiting posts per channel and lets you add more as they go out. Typefully allows 10 posts a month, and Fedica's free plan comes with 10 scheduled posts. During a trial of Xcalibruh or Capybaroar, there's no limit on posts.
+Buffer holds 10 waiting posts per channel and lets you add more as they go out. Typefully allows 10 posts a month, Pallyy 15 with pictures, and Fedica's free plan comes with 10 scheduled posts. During a trial of Xcalibruh or Capybaroar, there's no limit on posts.
 
 ### Can I schedule threads for free?
 
@@ -424,8 +537,8 @@ You can. Fedica's free plan includes threads, and Buffer allows one scheduled th
 
 ### Do free trials turn into paid plans by themselves?
 
-Not if the tool never had your card. Xcalibruh, Capybaroar and Hypefury all let you try them without one. For any trial that does ask, put the end date in your calendar on the day you sign up.
+Not if the tool never had your card. Xcalibruh, Capybaroar, Hypefury and Zoho Social all let you try them without one. For any trial that does ask, put the end date in your calendar on the day you sign up.
 
 ### Why don't all free plans include X?
 
-Because each post costs the tool money. X charges apps $0.015 for a post and $0.200 for one with a link, so a busy free user can turn into a loss. That's why Publer and Metricool keep X for people who pay, and why it's kind of Claritia, Buffer and the others to include it.
+Because each post costs the tool money. The rate is $0.015 for a plain one, and a link pushes it to $0.200, so a busy free user can turn into a loss. That's why Publer and Metricool keep X for people who pay, and why it's kind of Claritia, Buffer and the others to include it.

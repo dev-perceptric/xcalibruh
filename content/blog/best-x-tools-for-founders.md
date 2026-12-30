@@ -1,11 +1,10 @@
 ---
-title: 9 Best X Tools for Founders in 2027
-description: Nine X tools for founders, sorted by the job they do, from launches and sign-ups to ideas, scheduling and audience data, with prices and limits.
+title: 11 Best X Tools for Founders in 2027
+description: Eleven X tools for founders, sorted by the job they do, from launches and sign-ups to ideas, scheduling and audience data, with prices and limits.
 keyword: twitter tools for founders
 kind: list
-published: 2026-12-30
 updated: 2026-12-30
-cover: The logos of five X tools drawn as blocks, Xcalibruh and Capybaroar among them
+cover: The logos of Claritia, Xcalibruh, Capybaroar, Typefully and Tweet Hunter, each on a block
 math: 3 x $5 = $15
 ---
 
@@ -13,7 +12,7 @@ You shipped something on Tuesday. By Friday you still haven't told anyone, becau
 
 That's the founder version of the X problem. You have better stories than most marketing teams, and no time to tell them.
 
-These nine tools each take a piece of that off you. A few handle launches and sign-ups, others help with ideas or show you who's following. I've matched each one to a job, with its price from the tool's own site on December 30, 2026.
+These eleven tools each take a piece of that off you. A few handle launches and sign-ups, others help with ideas, show you who's following or find people talking about your problem. I've matched each one to a job, with its price from the tool's own site on December 30, 2026.
 
 ## What are X tools for founders?
 
@@ -35,7 +34,7 @@ Before you add another subscription, it helps to be honest about where you get s
 
 Count accounts too. Two or three is normal for a founder: you, the company, and maybe a side project that refuses to die.
 
-## 9 best X tools for founders in 2027
+## 11 best X tools for founders in 2027
 
 Here's who does what:
 
@@ -45,9 +44,11 @@ xcalibruh | Posting on X without leaving Claude or Cursor
 capybaroar | Handing all your social media to an AI agent
 typefully | Writing launch threads
 tweethunter | Ideas and keeping track of people
+chatgpt | First drafts from messy notes
 hypefury | Selling from your posts
 fedica | Finding out who follows you
 buffer | A free, simple start
+awario | Hearing people describe your problem
 postiz | Technical founders who self-host
 ```
 
@@ -66,7 +67,7 @@ Claritia puts all of that in one workspace. You tell Tia, its AI agent, what you
 
 The next part is why it's first here. Claritia counts sign-ups for each post. So when your funny post gets the likes and your dull one about invoices gets the users, you'll know. That's hard to see from a scheduler alone.
 
-You can start for nothing, with one social account, unlimited forms, landing pages, 500 emails a month and 100 AI credits. For a first waitlist, that can be all you need.
+Starting costs nothing. You get one social account, as many forms as you like, landing pages, 500 emails a month and 100 AI credits. For a first waitlist, that can be all you need.
 
 #### Main features
 
@@ -149,7 +150,7 @@ Give Capybaroar the news in a sentence. Its AI agent looks at your best times, w
 
 It can make pictures, videos and voices as well, with 17 creative engines that you pay for as you use them. For a founder without a designer, that saves a favor or two.
 
-Then people reply. Comments from X, Instagram, Threads, LinkedIn Pages and more come into one inbox, so a buying question on Thursday doesn't sit there until Sunday.
+Then people reply. Their comments land in one inbox, whether they came from X, Instagram, Threads or a LinkedIn Page, so a buying question on Thursday doesn't sit there until Sunday.
 
 #### Main features
 
@@ -251,7 +252,41 @@ Overall, Tweet Hunter is worth trying once X has brought you a customer or two. 
 ```pricing tweethunter
 ```
 
-### 6. Hypefury
+### 6. ChatGPT
+
+```tool chatgpt
+best: Founders who have the story but can't start the sentence
+like: Paste rough notes, and get something you can argue with
+```
+
+Your best post is probably sitting in a voice note, a bug report or an angry email to your co-founder. ChatGPT is good at getting it out of there.
+
+Paste the mess in and ask for three short posts, or a thread with one point per part. Then fix what it got wrong, because it will be a bit too cheerful about your outage. It can make a picture as well.
+
+By itself it doesn't post to X. You copy the text over, or you connect a tool that does the last step. Xcalibruh and Capybaroar both work from inside ChatGPT, so "put these on Tuesday and Thursday" can be the end of the same chat.
+
+#### Main features
+
+- Drafts, rewrites and pictures, with limits (Free)
+- More messages and images (Go)
+- Projects and scheduled tasks (Plus)
+
+#### Pros
+
+- You may already pay for it, so better posts can cost you nothing extra.
+- It's useful for the other 40 things a founder writes in a week.
+
+#### Cons
+
+- There's no post calendar and no X numbers. Add Xcalibruh and you'll have both.
+- It only knows what you tell it. Lazy notes come back as the same post every other founder has.
+
+Overall, ChatGPT is the writing half of an X setup. Give it something real, and give it a scheduler to hand the work to.
+
+```pricing chatgpt
+```
+
+### 7. Hypefury
 
 ```tool hypefury
 best: Founders with something to sell today, like a course, a template or a newsletter
@@ -288,7 +323,7 @@ Overall, Hypefury works for founders who already have an offer that sells. If yo
 ```pricing hypefury
 ```
 
-### 7. Fedica
+### 8. Fedica
 
 ```tool fedica
 best: Founders who aren't sure their followers are their customers
@@ -325,7 +360,7 @@ Overall, use Fedica when you have an audience and doubts about it. It's a check-
 ```pricing fedica
 ```
 
-### 8. Buffer
+### 9. Buffer
 
 ```tool buffer
 best: Founders who want a habit first and features later
@@ -362,7 +397,41 @@ Overall, Buffer is an easy first step. Stay as long as it's enough, and move whe
 ```pricing buffer
 ```
 
-### 9. Postiz
+### 10. Awario
+
+```tool awario
+best: Founders looking for people who complain about the thing they fix
+like: Keyword alerts across X, Reddit, forums and the wider web
+```
+
+Somewhere on X, a stranger is moaning about the exact problem you solve. They haven't heard of you, so they won't tag you.
+
+Awario looks for those posts. You set up a topic with your keywords, like a rival's name next to "too expensive", and it collects what people say on X, Reddit, YouTube, blogs and more. It finds your own brand without the handle too, and its X page says you can answer from inside the tool.
+
+It doesn't write or schedule posts. Think of it as the ears. For the mouth, you'd still want Xcalibruh or one of the others above. Hypefury's Sonar does a smaller version of this job, with 5 keywords on its Pro plan.
+
+#### Main features
+
+- 3 topics, 30,000 new mentions a month, 1 person (Starter)
+- 15 topics, 10 people and CSV export (Pro)
+- 100 topics and unlimited people (Enterprise)
+
+#### Pros
+
+- A helpful reply to someone with the problem can beat ten posts about your product.
+- You hear what people call the problem, and that's free copy for your next landing page.
+
+#### Cons
+
+- At $49 a month to start, it costs more than your scheduler might. Claritia's free plan is a gentler first step.
+- New alerts only look back 7 days on X, so set yours up well before a launch.
+
+Overall, Awario is for founders ready to go and find conversations. Get your own posts going first, so there's something to see when people click your name.
+
+```pricing awario
+```
+
+### 11. Postiz
 
 ```tool postiz
 best: Technical founders who'd rather run their own tools
@@ -409,10 +478,13 @@ Pick by the thing that's stuck this month:
 - **You love writing long threads:** Typefully
 - **You're out of ideas, or selling person to person:** Tweet Hunter
 - **You already sell something small online:** Hypefury
+- **You've got notes and no posts:** ChatGPT, connected to Xcalibruh so the drafts reach a calendar
+- **You want to find people who have the problem:** Awario
 - **You doubt your audience:** Fedica
+- **You like running your own server:** Postiz
 - **You want to start today for free:** Claritia for a launch, Buffer for a habit
 
-Two of these can work well side by side. For example, you might plan daily posts in Xcalibruh and run the launch itself in Claritia. I'd still begin with one and give it a month, since every new tool is one more login to forget. If scheduling is the only thing you need, this list of [X scheduling tools](/blog/x-scheduling-tools) goes deeper on that.
+Two of these can work well side by side. For example, you might plan daily posts in Xcalibruh and run the launch itself in Claritia. I'd still begin with one and give it a month, since every new tool is one more login to forget. If scheduling is the only thing you need, there's a longer comparison of [X scheduling tools](/blog/x-scheduling-tools) for that.
 
 ```start
 title: Turn this week's work into posts
@@ -427,7 +499,7 @@ Write about what happened. A customer said something surprising, a feature flopp
 
 ### What is the best free X tool for founders?
 
-Claritia's free plan does the most, with a social account, forms, landing pages, 500 emails a month and an AI agent. If you only want to queue posts, Buffer is free for 3 channels. Fedica is free for 10 scheduled posts and includes polls.
+Claritia's free plan does the most, with a social account, forms, landing pages, 500 emails a month and an AI agent. If you only want to queue posts, Buffer is free for 3 channels. Fedica is free for 10 scheduled posts and includes polls. ChatGPT's free plan can help you write, but it won't post for you.
 
 ### How often should a founder post on X?
 

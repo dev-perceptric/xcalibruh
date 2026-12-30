@@ -1,10 +1,9 @@
 ---
-title: 9 Best Postwise Alternatives in 2027
-description: 9 Postwise alternatives for AI-written posts on X, LinkedIn and Threads, compared on AI limits, voice, scheduling, networks and monthly price.
+title: 11 Best Postwise Alternatives in 2027
+description: 11 Postwise alternatives for AI-written posts on X, LinkedIn and Threads, compared on AI limits, voice, scheduling, networks and monthly price.
 keyword: postwise alternatives
 kind: alternatives
 subject: postwise
-published: 2026-12-30
 updated: 2026-12-30
 cover: The Postwise logo beside the logos of Capybaroar, Xcalibruh, Claritia and Typefully, each on a block
 math: 12 x $37 = $444
@@ -14,11 +13,11 @@ There's a good reason AI writers like Postwise caught on. A rough draft at 8am i
 
 But you may have Claude or ChatGPT open all day already, and other schedulers have AI of their own. So $37 a month for an AI writer with a calendar attached deserves a second look.
 
-Here are nine Postwise alternatives to look at. Some write for you, some work with the AI you already use, and one or two are better if you've decided to write more yourself. All prices are from the tools' own pages, as of December 30, 2026.
+Here are eleven Postwise alternatives to look at. Some write for you, some work with the AI you already use, and one or two are better if you've decided to write more yourself. All prices are from the tools' own pages, as of December 30, 2026.
 
 ## What is a Postwise alternative?
 
-Postwise does two things. Its AI, GhostWriter, writes posts and threads, and a scheduler sends them to X, LinkedIn and Threads.
+Postwise does two things. Its AI, GhostWriter, writes posts and threads, and a scheduler sends them to X, LinkedIn and Threads. On X it can also retweet your posts for you and add a plug under one that gets enough likes.
 
 A good alternative covers both halves, even if it splits them differently. Capybaroar has an agent inside that writes and schedules. Xcalibruh lets your own AI app do the writing and takes care of the calendar. Either way, you go from a thought to a planned post without copying text between windows.
 
@@ -42,7 +41,7 @@ Good AI help is a bit personal, so weigh these against how you work:
 - **Where posts go.** A thread on X and a LinkedIn post need different shapes, and some tools handle that for you.
 - **What's left without the AI.** On weeks when you write by hand, the scheduler still has to be worth the money.
 
-## 9 best Postwise alternatives in 2027
+## 11 best Postwise alternatives in 2027
 
 The table shows what each one is best at and how it treats X:
 
@@ -56,6 +55,8 @@ hypefury | AI posts plus sales automation
 circleboom | A budget AI writer for X
 buffer | A free AI Assistant and a queue
 fedica | Better timing for posts you write
+postiz | AI and plugs for the technical crowd
+predis | Turning products into ads and videos
 ```
 
 ### 1. Capybaroar
@@ -294,7 +295,7 @@ like: AI writing, a queue and bulk scheduling for $12.99 a month, billed yearly
 
 You may not need custom voices or a year of posts planned ahead. You may need help with a sentence now and then, and a queue to put it in.
 
-Circleboom's Limited plan covers that. The AI writer comes with a planner, bulk scheduling and automatic reposts. It's an X tool with a talent for housekeeping, so you can delete old posts in bulk while you're at it. That's nice if last year's AI drafts make you wince.
+Circleboom's Limited plan covers that. The AI writer comes with a planner, bulk scheduling and automatic reposts. It's an X tool with a talent for housekeeping, so you can delete old posts in bulk while you're at it. New ones can be shared to LinkedIn, Threads, Instagram, Facebook and Bluesky too. That's nice if last year's AI drafts make you wince.
 
 #### Main features
 
@@ -311,7 +312,7 @@ Circleboom's Limited plan covers that. The AI writer comes with a planner, bulk 
 #### Cons
 
 - Its writing side is one feature among many, so expect less than from a tool built around AI.
-- The X tool won't publish to LinkedIn or Threads, so one idea stays in one place.
+- It's built around X, and other networks get a shared copy of your post. Capybaroar writes a version for each one.
 - Monthly billing is $29.99. At that price, Xcalibruh gives you three X accounts and your own AI app.
 
 Overall, Circleboom is a thrifty choice for a single X account. People who lean on AI every day will want something stronger.
@@ -328,7 +329,7 @@ like: The AI Assistant is on the free plan
 
 Before you pay anyone for AI writing, it's worth seeing how far free gets you.
 
-Buffer includes an AI Assistant on its free plan, along with 3 channels and 10 scheduled posts for each. X and LinkedIn are both among its 12 networks. You can also link it to ChatGPT or Claude and do your drafting there.
+Buffer includes an AI Assistant on its free plan, along with 3 channels and 10 scheduled posts for each. X, LinkedIn and Threads are all among its 12 networks. You can also link it to ChatGPT or Claude and do your drafting there.
 
 It's lighter than GhostWriter, and custom voices aren't something it lists. The upside is that you'll learn how much AI you really use. It might turn out to be twice a month.
 
@@ -364,7 +365,7 @@ like: Best times and follower locations on the Grow plan
 
 Fedica is the odd choice here, since it isn't an AI writer first. I've included it because sometimes the drafts are fine and the timing is the problem.
 
-If your posts are good and nobody answers, find out who your followers are. Grow shows their locations and demographics and tells you the best times to post. You can write in any AI app you like and connect through MCP from the Publish plan, at $15 a month or $10 billed yearly.
+If your posts are good and nobody answers, find out who your followers are. Grow shows their locations and demographics and tells you the best times to post. You can write in any AI app you like and connect it through MCP. That starts with Publish, the $15 plan, which is $10 a month if you pay for the year.
 
 #### Main features
 
@@ -389,9 +390,78 @@ Overall, Fedica makes sense next to an AI app you already like. On its own, it w
 ```pricing fedica
 ```
 
+### 10. Postiz
+
+```tool postiz
+best: Tinkerers who want AI writing and plugs across many channels
+like: AI for text, pictures and short videos, plus an API on the first plan
+```
+
+If you know what a webhook is and it made you smile, read this one twice.
+
+Postiz has AI that writes posts and makes images and short clips. It also shares a trick with Postwise: a plug can add a comment, or repost, when a post passes the number of likes you set. So moving here doesn't mean giving that up.
+
+The rest is a different size. It reaches more than 30 networks, connects to Claude or ChatGPT and works with Zapier, Make and n8n. The code is open, so you can host it for free, though you'd then need your own X app and pay X.
+
+#### Main features
+
+- 5 channels, unlimited posts, threads, API and MCP (Standard)
+- 10 channels, members and approvals (Team)
+- 30 channels (Pro)
+
+#### Pros
+
+- It starts at $29, which is $8 less than Postwise Basic.
+- The AI makes images and short videos too, and Postwise's pages don't mention video.
+
+#### Cons
+
+- Custom voices aren't something I found in its features. Claritia writes in your brand voice from the free plan.
+- There's plenty to set up, and a writer who wants drafts and a calendar may feel lost. Xcalibruh is a simpler home for X.
+
+Overall, Postiz is the technical upgrade. Pick it for reach and automation, and expect to spend an evening on setup.
+
+```pricing postiz
+```
+
+### 11. Predis.ai
+
+```tool predis
+best: Online shops that need pictures and ads more than threads
+like: A product link can become an ad, a carousel or a short video
+```
+
+Words are only half of some posts. If you sell candles, people want to see the candle.
+
+Predis.ai starts from a product link, a prompt or a photo, and makes image posts, carousels, short videos and ads. X and LinkedIn are on its posting list, along with Instagram, Facebook, TikTok, Pinterest and YouTube. That's a long way from GhostWriter, which gives you sentences.
+
+Read the plan names closely. Core has no auto posting, according to the pricing page, and that starts on Rise at $79 a month. For a Postwise user, that's the plan to compare.
+
+#### Main features
+
+- 1 brand, 10 channels and 1,300 credits a month (Core)
+- Auto posting, 4 brands and 20 channels (Rise)
+- API access (every plan)
+
+#### Pros
+
+- You get finished visuals without opening a design app.
+- Rivals can be a source of ideas, since competitor analysis is part of the tool.
+
+#### Cons
+
+- Posting by itself costs more than twice what Postwise Basic does. Capybaroar posts from its $29 plan, and its media engines are pay as you go.
+- The trial is 3 days, asks for a card and charges you at the end.
+- Threads on X aren't mentioned, so it won't replace GhostWriter for long posts.
+
+Overall, Predis.ai is for selling things people look at. If your posts are mostly words, stay with a writer.
+
+```pricing predis
+```
+
 ## When should you stay with Postwise?
 
-If you've set up your custom voices and the drafts come out sounding like you, that's worth keeping. Getting an AI to that point takes time, and you'd start over somewhere else.
+If you've set up your custom voices and the drafts come out sounding like you, that's worth keeping. The same goes for its plugs and timed retweets on X, if they bring you readers. Getting an AI to that point takes time, and you'd start over somewhere else.
 
 It also fits people who post a lot on X, LinkedIn and Threads and nowhere else. The Unlimited plan has no cap on AI posts, so heavy drafting won't surprise you on the bill. And if you don't use a separate AI app, having the writer and the scheduler together is a comfort.
 
@@ -405,6 +475,8 @@ Let your writing habits decide:
 - **You'd like to write more yourself:** Typefully
 - **You want to study what works:** Tweet Hunter
 - **You want lots of AI posts for a small price:** Hypefury
+- **You want AI, plugs and thirty channels:** Postiz
+- **You need product ads and short videos:** Predis.ai
 - **You'd rather not pay at all:** Claritia or Buffer, both with X on the free plan
 
 For a fair comparison, give two tools the same rough note and the same ten minutes. Post the better result and see which one needed less fixing. You can read more about the scheduling side in this list of [X scheduling tools](/blog/x-scheduling-tools).
@@ -434,7 +506,7 @@ Give it something real to work with. Paste a note, a customer question or a stor
 
 ### Which Postwise alternative also posts to LinkedIn and Threads?
 
-Capybaroar, Typefully and Hypefury all cover X, LinkedIn and Threads. Claritia does X and LinkedIn without Threads. Xcalibruh, Tweet Hunter and Circleboom's X tool are for X.
+Capybaroar, Typefully, Hypefury, Buffer, Postiz and Fedica all cover X, LinkedIn and Threads, and Circleboom can share X posts to the other two. Claritia and Predis.ai do X and LinkedIn without Threads. Xcalibruh and Tweet Hunter are for X.
 
 ### Does Postwise have a free trial?
 

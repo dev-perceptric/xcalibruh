@@ -1,11 +1,10 @@
 ---
-title: 9 Best X Schedulers With Unlimited Posts in 2027
-description: Nine X schedulers with no monthly post cap listed, what "unlimited" means on each pricing page, which limits remain, and what every plan costs.
+title: 12 Best X Schedulers With Unlimited Posts in 2027
+description: Twelve X schedulers with no monthly post cap listed, what "unlimited" means on each pricing page, which limits remain, and what every plan costs.
 keyword: unlimited tweet scheduler
 kind: list
-published: 2026-12-30
 updated: 2026-12-30
-cover: The logos of five X tools drawn as blocks, Xcalibruh and Capybaroar among them
+cover: The logos of Xcalibruh, Capybaroar, Claritia, Buffer and Publer, each on a block
 math: 300 x $0.015 = $4.50; 300 x $0.200 = $60
 ---
 
@@ -13,7 +12,7 @@ math: 300 x $0.015 = $4.50; 300 x $0.200 = $60
 
 If you post five times a day, batch a month in one go or run a few accounts, a cap changes how you work. You start saving posts for later, or skipping a reply thread because the counter is getting low.
 
-Below are nine X schedulers with no monthly cap on posts in their plans, along with the exact wording each one uses and the other limits that can still catch you. Prices were checked on each tool's site on December 30, 2026.
+Below are twelve X schedulers with at least one plan that lists no monthly cap on posts, along with the exact wording each one uses and the other limits that can still catch you. Prices were checked on each tool's site on December 30, 2026.
 
 ## What is an unlimited tweet scheduler?
 
@@ -36,7 +35,7 @@ Pricing pages count different things, so here's what I'd look for:
 
 Are the capped tools bad? Not at all. A thousand posts a month is more than 30 a day, and plenty of people never get near it. You'd skip them if you run several busy accounts, or if you'd rather never think about a counter.
 
-## 9 best X schedulers with unlimited posts in 2027
+## 12 best X schedulers with unlimited posts in 2027
 
 Here's the short version:
 
@@ -47,8 +46,11 @@ claritia | Campaigns, with no post cap listed
 buffer | Unlimited scheduling on one or two channels
 publer | Unlimited scheduling on a small budget
 postiz | Unlimited posts on lots of channels
+pallyy | Unlimited posts for one brand on many networks
+meetedgar | Unlimited posts from a recycled library
 postwise | Unlimited AI drafts on the top plan
 tweethunter | Many X accounts on one price
+statusbrew | Support and marketing teams that post a lot
 hypefury | Evergreen posts, with your own X app
 ```
 
@@ -148,7 +150,7 @@ like: Its plans are sized by accounts, emails and AI credits, and list no cap on
 
 Claritia measures different things. Its plans are sized by social accounts, emails and AI credits. They list no cap on posts, and they don't use the word "unlimited" for posts either, so ask first if you plan to publish hundreds a month.
 
-What you get around the posts is the reason to look. Tia, its AI agent, takes a goal like "fill our spring workshop" and plans the whole campaign: posts for X, LinkedIn, Instagram and Facebook, the emails, and the form people sign up on. You go through the drafts and approve the ones you like.
+What you get around the posts is the reason to look. Tia, its AI agent, takes a goal like "fill our spring workshop" and plans the whole campaign. That's posts for all four of its social networks, the emails that follow, and the form people sign up on. You go through the drafts and approve the ones you like.
 
 The number to watch here is AI credits. Free comes with 100 a month and Growth with 2,000. If you ask Tia to write everything, you'll feel that sooner than any post limit.
 
@@ -292,7 +294,75 @@ Overall, Postiz is the pick when you have many channels and like to automate. Fo
 ```pricing postiz
 ```
 
-### 7. Postwise
+### 7. Pallyy
+
+```tool pallyy
+best: One brand with a long list of social accounts
+like: Pro has unlimited posts for up to 11 accounts in one set
+```
+
+Suppose you run a single shop, but it's on everything: X, Instagram, TikTok, Pinterest, the lot. Buffer would count each of those as a channel. Pallyy counts the shop.
+
+Pro is $25 a month for one social set, and posts are unlimited there. That makes it a cheap way to publish a lot in many places. The free plan is the opposite, with 15 scheduled posts a month and pictures only, so don't judge the unlimited part by it.
+
+What gives me pause is what comes after publishing. Pallyy has no analytics for X and no X inbox. Its X pages also leave out threads. If you post 200 times in a month, you'd like to know which 10 were any good.
+
+#### Main features
+
+- 15 scheduled image posts a month (Free)
+- Unlimited posts, video and approvals (Pro)
+- 10 social sets and 3 users (Agency)
+
+#### Pros
+
+- The price stays the same when you add your sixth network to a set.
+- Posts of up to 25,000 characters work if your X account is a paid one.
+
+#### Cons
+
+- High volume without X numbers is guesswork. Xcalibruh shows what worked by format and by day.
+- Pro is for one person. Capybaroar has unlimited posts and 3 seats at $29.
+
+Overall, Pallyy is good value for one busy brand on lots of networks. For an account where X matters most, you'd be posting in the dark.
+
+```pricing pallyy
+```
+
+### 8. MeetEdgar
+
+```tool meetedgar
+best: People who'd rather refill from old posts than write new ones
+like: Unlimited scheduled posts and evergreen resharing on both plans
+```
+
+How do you use an unlimited plan if you only have one good idea a week? You let the old ones take turns.
+
+MeetEdgar keeps your posts in categories, gives each category weekly time slots, and reshares from that library. Both plans list unlimited scheduled posts. The number to read closely is the one beside it: Eddie has 10 weekly automations and 4 categories, while Edgar has 1,000 automations and no category limit.
+
+So Eddie is unlimited in posts and small in moving parts. That's fine for one tidy account. Someone who wants five accounts running on their own schedules will bump into the smaller numbers first.
+
+#### Main features
+
+- Unlimited posts to 5 accounts, 10 weekly automations (Eddie)
+- 25 accounts, 1,000 weekly automations and an inbox (Edgar)
+- 20 team members (both plans)
+
+#### Pros
+
+- A full calendar doesn't depend on you having a clever week.
+- Twenty seats on the smaller plan is a lot more than most tools here give you.
+
+#### Cons
+
+- The listed prices are for a full year, $299 or $499, and the 30-day trial rolls into payment by itself.
+- Its pages don't mention X threads. Xcalibruh has unlimited threads, and evergreen posts beside them.
+
+Overall, MeetEdgar makes sense if your archive is big and your writing time is short. If you mostly write fresh posts, you'd be paying for the filing system.
+
+```pricing meetedgar
+```
+
+### 9. Postwise
 
 ```tool postwise
 best: Writers who want an endless supply of AI drafts
@@ -329,7 +399,7 @@ Overall, Postwise makes sense when drafting is your bottleneck. If you already h
 ```pricing postwise
 ```
 
-### 8. Tweet Hunter
+### 10. Tweet Hunter
 
 ```tool tweethunter
 best: People with several X accounts who also want ideas
@@ -367,7 +437,41 @@ Overall, look at Tweet Hunter if you have more X accounts than ideas. With one o
 ```pricing tweethunter
 ```
 
-### 9. Hypefury
+### 11. Statusbrew
+
+```tool statusbrew
+best: Teams that publish a lot and answer even more
+like: Unlimited posts, and threads with no limit on their length
+```
+
+Post twenty times a day and your replies become the bigger job. Statusbrew is built with that half in mind.
+
+Its Lite plan has unlimited posts for 5 profiles, along with an inbox. X threads can be as long as you like, and that's the only tool on this list I saw promise it. Polls, quotes, retweets, DMs and hiding replies are on its X list as well.
+
+Then comes the price. Lite is $69 a month billed yearly, for one user. Reports begin on Standard at $129, and approvals on Premium at $229. A support team may find that normal. A creator with a lot to say will feel a bit overdressed.
+
+#### Main features
+
+- Unlimited posts, 5 profiles, inbox (Lite)
+- Reports, 10 profiles and 3 users (Standard)
+- Approvals and listening (Premium)
+
+#### Pros
+
+- Publishing and answering share a tool, so a busy account doesn't leave people waiting.
+- X DMs are covered, apart from some encrypted chats.
+
+#### Cons
+
+- One user for $69 is steep if all you need is volume. Xcalibruh Creator gives 3 people unlimited X posts for $29.
+- Reviewing posts as a team takes the $229 plan, while Capybaroar has client approvals from $49.
+
+Overall, Statusbrew suits companies where social media is also the help desk. For posting alone, you can get the same freedom for much less.
+
+```pricing statusbrew
+```
+
+### 12. Hypefury
 
 ```tool hypefury
 best: Sellers who want their queue topped up with old hits
@@ -376,7 +480,7 @@ like: Scheduling has no per-use fee from Hypefury, on any plan
 
 Hypefury doesn't charge you per scheduled post, and its plan details don't give a monthly number. The limits it does list are on AI posts: 20 a month on Flexible, 300 on Creator and 1,000 on Pro.
 
-So why is it ninth? Because of who pays X. You connect your own X developer app and X bills you for each post you publish. If you share links all day, "unlimited" turns into a running tab, and the cheap $6 plan isn't the full price anymore.
+So why is it last? Because of who pays X. Posting runs through a developer app in your name, so X charges you for each post you publish. If you share links all day, "unlimited" turns into a running tab, and the cheap $6 plan isn't the full price anymore.
 
 Its evergreen feature is well thought out, on the other hand. When a slot is empty, an older post fills it, on X, Bluesky or LinkedIn. You can write for a few good weeks and still look busy in a slow one.
 
@@ -413,8 +517,11 @@ Think about what makes your number go up:
 - **You run campaigns and care about sign-ups:** Claritia
 - **You have one busy account and a small budget:** Buffer Essentials or Publer Professional
 - **You have dozens of channels and some code:** Postiz
+- **You have one brand on ten networks:** Pallyy Pro, or Capybaroar if you want an agent to help fill it
+- **You'd like old posts to do the heavy lifting:** MeetEdgar, or evergreen posts in Xcalibruh
 - **You want AI drafts without a cap:** Postwise Unlimited
 - **You run lots of X accounts:** Tweet Hunter, or the Agency plan on Xcalibruh for up to 30
+- **You answer as much as you post:** Statusbrew
 
 If you turn out to post less than you thought, a tool with a high cap may be fine. I'd look at [these Typefully alternatives](/blog/typefully-alternatives) to see how the two styles of pricing compare.
 
@@ -429,7 +536,7 @@ line: Connect X, upload a file or ask your AI for a month of posts, and stop cou
 
 ### Which X scheduler has truly unlimited posts?
 
-Xcalibruh and Capybaroar include unlimited posts on every plan, and both pay X's charges for you. Postiz lists unlimited posts per month on its cloud plans too. Buffer does from Essentials, with a fair use line of 5,000 posts per channel.
+Xcalibruh and Capybaroar include unlimited posts on every plan, and both pay X's charges for you. Postiz lists unlimited posts per month on its cloud plans too, and so do Pallyy Pro, MeetEdgar and Statusbrew on their paid plans. Buffer does from Essentials, with a fair use line of 5,000 posts per channel.
 
 ### Is there a free unlimited tweet scheduler?
 

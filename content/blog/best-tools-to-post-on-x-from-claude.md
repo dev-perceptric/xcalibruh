@@ -1,11 +1,10 @@
 ---
-title: 8 Best Tools to Post to X From Claude in 2027
-description: 8 tools that let you post to X from Claude, with prompts to copy, how to connect one, how to check drafts, and what each tool costs.
+title: 10 Best Tools to Post to X From Claude in 2027
+description: 10 tools that let you post to X from Claude, with prompts to copy, how to connect one, how to check drafts, and what each tool costs.
 keyword: post to x from claude
 kind: list
-published: 2026-12-30
 updated: 2026-12-30
-cover: The logos of five X tools drawn as blocks, Xcalibruh and Capybaroar among them
+cover: The logos of Xcalibruh, Capybaroar, Buffer, Typefully and Hypefury, each on a block
 math: 20 x $0.015 = $0.30; 20 x $0.200 = $4
 ---
 
@@ -13,7 +12,7 @@ Picture a Sunday evening. You open Claude, paste in the messy notes from your we
 
 Claude can't do that alone. It's a good writer without a way into your X account. You need a tool in the middle, something that takes what Claude writes and posts it when it's time.
 
-This article is about those tools. I've listed 8 that connect Claude to X, along with prompts you can copy, how the setup goes and how to avoid posting something you'll regret. Prices are from each tool's site on December 30, 2026.
+This article is about those tools. I've listed 10 that connect Claude to X, along with prompts you can copy, how the setup goes and how to avoid posting something you'll regret. Prices are from each tool's site on December 30, 2026.
 
 ## Can you post to X from Claude?
 
@@ -60,7 +59,7 @@ Claude's Free plan can add one custom connector. So you can do all of this witho
 - **Room for Claude's enthusiasm.** Ask for ideas and you'll get twenty. A tool with 10 posts a month will feel small.
 - **What happens at posting time.** Claude has left the building by then, so the tool needs to handle errors by itself.
 
-## 8 best tools to post to X from Claude
+## 10 best tools to post to X from Claude
 
 Here's who each one is for:
 
@@ -73,6 +72,8 @@ hypefury | Turning Claude's posts into sales
 postiz | Claude, scripts and your own server
 fedica | Giving Claude facts about your followers
 publer | A low price once you need MCP
+nuelink | Claude on top of an automatic blog feed
+metricool | Agencies with clients in Metricool
 ```
 
 And here's how each one works with Claude.
@@ -353,7 +354,7 @@ best: A cheap Claude connection with best times and recycling
 like: You get analytics on the same plan, from $10 a month
 ```
 
-Publer comes last mainly because of a trap. You'll see "$5 a month" and "MCP" on the same website and think they go together. They don't. MCP is on Business, which starts at $10, or $8 billed yearly.
+Publer sits this low mainly because of a trap. You'll see "$5 a month" and "MCP" on the same website and think they go together. They don't. MCP is on Business, which starts at $10, or $8 billed yearly.
 
 Even so, that's a fair deal. Claude can add the posts, Publer's best times help with the when, and recycling brings the good ones back later.
 
@@ -383,11 +384,79 @@ Overall, Publer is a sensible buy for one person with a small setup. Go for Busi
 ```pricing publer
 ```
 
+### 9. Nuelink
+
+```tool nuelink
+best: Letting a feed do the routine posts and Claude do the good ones
+like: Claude can connect on the first plan, with 10 channels
+```
+
+Every blog has two kinds of posts to share. There's "new article, here's the link", which a machine can do. And there's the story behind the article, which needs some thought.
+
+Nuelink takes the first kind off your hands by reading your RSS feed, store or podcast. Then you ask Claude for the second kind, over MCP. "Take the bit about the flooded kitchen and make it a thread" is a better use of its time than writing link number 40.
+
+Mind the credits on X. A plain post costs 1 and a link costs 10, and Standard stops at 10 link posts a month. If you're out, Nuelink skips the post.
+
+#### Main features
+
+- MCP, API and posting from feeds (every plan)
+- Threads, with long text split for you (every plan)
+- 30 channels and 3 brands (Premium)
+
+#### Pros
+
+- Your channels stay active in the weeks you forget to open Claude.
+- It costs $24 a month, or $16 billed yearly, with 12 networks to choose from.
+
+#### Cons
+
+- Claude likes adding links, and links drain your credits. Xcalibruh includes them.
+- There are no approval workflows yet. In Capybaroar, Claude's posts wait for you.
+
+Overall, Nuelink works for people who publish somewhere else first. Tell Claude about the link limit in your first prompt, and it'll remember for that chat.
+
+```pricing nuelink
+```
+
+### 10. Metricool
+
+```tool metricool
+best: Asking Claude about clients you already manage in Metricool
+like: Threads of up to 80 posts, and polls, once X is added
+```
+
+You've got six clients set up in Metricool, their reports go out on the first, and you've no wish to move them. Fine. Metricool works with Claude, so you can bring the chat to where the clients are.
+
+The bill for X has two lines. You need a paid plan, which starts at $25 a month, and then $10 a month for each X account. Six clients on X would mean Advanced anyway, since Starter stops at 5 brands.
+
+I'd look over the calendar carefully after a long chat. With several brands in one place, the mistake to fear is the dentist's joke on the lawyer's account.
+
+#### Main features
+
+- Up to 5 brands, with best times and a calendar (Starter)
+- 15 brands and client approvals (Advanced)
+- X as an add-on for each account (paid plans)
+
+#### Pros
+
+- Nothing has to move, so your clients keep the reports they're used to.
+- Approvals on Advanced let the client catch what you and Claude both missed.
+
+#### Cons
+
+- X adds to the price with every account. Capybaroar's $49 plan has five accounts with X included.
+- Claude won't find X comments in its inbox, only DMs. If X is most of your work, Xcalibruh is the closer fit.
+
+Overall, connect Metricool if your work lives there. Starting fresh with Claude and X, I'd begin at the top of this list.
+
+```pricing metricool
+```
+
 ## What if you want forms and emails from Claude too?
 
 Say Claude has written five posts about your workshop, and now you need somewhere for people to sign up.
 
-That's where [Claritia](https://tryclaritia.com) comes in, and it's a very good companion to the tools above. Connected to Claude, it builds the form, reads the answers as they come in, writes the reminder email and tells you how that email did. "Who signed up since yesterday, and what did they ask about?" is a wonderful question to be able to type. It doesn't schedule X posts from Claude, so you'd use it next to one of the eight. If you'd like the posts done there as well, open Claritia itself and plan them with Tia, its AI agent. You can begin on the free plan.
+That's where [Claritia](https://tryclaritia.com) comes in, and it's a very good companion to the tools above. Connected to Claude, it builds the form, reads the answers as they come in, writes the reminder email and tells you how that email did. "Who signed up since yesterday, and what did they ask about?" is a wonderful question to be able to type. It doesn't schedule X posts from Claude, so you'd use it next to one of the ten. If you'd like the posts done there as well, open Claritia itself and plan them with Tia, its AI agent. You can begin on the free plan.
 
 Keep the one-connector limit on Claude's Free plan in mind if you want two of these side by side.
 
@@ -412,6 +481,8 @@ It takes about five minutes for a week of posts.
 - **You write code:** Postiz
 - **You want Claude to know your audience:** Fedica
 - **You have a small setup and a small budget:** Publer Business
+- **You want your blog shared without asking:** Nuelink
+- **You report to clients from Metricool:** connect that, and think about Xcalibruh for the X accounts
 
 If you can't decide, take the notes from your last week and give them to Claude with one of these connected. Either you'll have five posts you like, or you'll know what's missing. For help with the scheduling side, there's also this comparison of [X scheduling tools](/blog/x-scheduling-tools).
 
@@ -444,4 +515,4 @@ It can, with a tool that supports threads. Xcalibruh and Capybaroar both take up
 
 ### Does it cost extra to post links from Claude?
 
-With Xcalibruh and Capybaroar it doesn't, as X's fees are in the plan. If your tool uses your own X developer app, X charges $0.200 for a post with a link and $0.015 for one without. That applies to Hypefury and to Postiz when you host it yourself.
+With Xcalibruh and Capybaroar it doesn't, as X's fees are in the plan. If your tool uses your own X developer app, X bills you directly, at $0.200 each time there's a link and $0.015 when there isn't. That applies to Hypefury and to Postiz when you host it yourself.

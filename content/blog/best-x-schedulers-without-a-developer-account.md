@@ -1,11 +1,10 @@
 ---
-title: 9 Best X Schedulers Without a Developer Account in 2027
-description: No API keys, no developer portal. 9 X schedulers you can use by signing in with X, with prices, what they include, pros and cons.
+title: 12 Best X Schedulers Without a Developer Account in 2027
+description: No API keys, no developer portal. 12 X schedulers you can use by signing in with X, with prices, what they include, pros and cons.
 keyword: x scheduler without api key
 kind: list
-published: 2026-12-30
 updated: 2026-12-30
-cover: The logos of five X tools drawn as blocks, Xcalibruh and Capybaroar among them
+cover: The logos of Xcalibruh, Capybaroar, Claritia, Typefully and Buffer, each on a block
 math: 30 x $0.015 = $0.45; 30 x $0.200 = $6; 3 x $5 = $15; 3 x $20 = $60
 ---
 
@@ -13,7 +12,7 @@ You signed up for a scheduler, clicked "Connect X", and it asked for an API key 
 
 That's a fair reaction. Some tools do need you to register as an X developer before they can post for you. Plenty of others have done that part already, so you sign in with X and get going.
 
-This list has only the second kind. There are 9 schedulers here that don't send you to a developer portal, with what they cost, what they include and who they suit. I went by the prices and plan details on their sites as of December 30, 2026.
+This list has only the second kind. There are 12 schedulers here that don't send you to a developer portal, with what they cost, what they include and who they suit. I went by the prices and plan details on their sites as of December 30, 2026.
 
 ## What is an X developer account?
 
@@ -25,9 +24,9 @@ It isn't impossible. Developers do it before breakfast. But if you don't write c
 
 ### What does X charge?
 
-X charges apps for what they send. Its listed rates are $0.015 for a post and $0.200 for a post with a link. So a plain post every day comes to about $0.45 a month, and a link every day comes to about $6.
+X charges apps for what they send. The current price list says $0.015 for each post, or $0.200 if there's a link in it. So a plain post every day comes to about $0.45 a month, and a link every day comes to about $6.
 
-With your own developer app, X bills you for that. With the schedulers below, X posting comes with the plan, so there's no second invoice.
+With your own developer app, X bills you for that. With the schedulers below, X posting comes with the plan, so X doesn't send you an invoice. One of them, Nuelink, limits how many links you can post instead.
 
 ### Which schedulers do ask for your own app?
 
@@ -47,9 +46,9 @@ They aren't bad tools, and there's a reason for doing it that way: you pay X its
 
 You can check the first one in about a minute, before you've paid for anything.
 
-## 9 best X schedulers without a developer account in 2027
+## 12 best X schedulers without a developer account in 2027
 
-All nine let you skip the developer portal. Here's what sets them apart:
+All twelve let you skip the developer portal. Here's what sets them apart:
 
 ```tools
 xcalibruh | Everything for X, with fees and links included
@@ -60,7 +59,10 @@ buffer | An easy free queue
 tweethunter | Post ideas and automatic DMs
 publer | A low price for X on a paid plan
 fedica | Learning about your followers
+pallyy | Picture posts, with a small free plan
+zoho | X beside your Zoho CRM
 postwise | AI drafts in your voice
+nuelink | Turning blogs and feeds into posts
 ```
 
 ### 1. Xcalibruh
@@ -157,7 +159,7 @@ Tired of technical setup in general? Then Claritia might save you from the next 
 
 A developer app is only one of the walls people hit. After X there's the email tool, then the form, then getting the form to talk to the email. Claritia puts those in one place from the start. You make the X post, the sign-up form and the welcome email together, and they already know about each other.
 
-Tia, its AI agent, does the drafting. You describe the goal, she plans the campaign and writes the pieces in your voice, and you approve them. Then you can see how many sign-ups each post brought in, which would be a proper project to build yourself.
+Tia, its AI agent, does the drafting. You describe the goal, she plans the campaign and writes the pieces in your voice, and you approve them. Sign-ups are then counted post by post, which would be a proper project to build yourself.
 
 The free plan is for one person and one social account, and it includes the calendar, queue, analytics and 500 emails a month.
 
@@ -359,7 +361,75 @@ Overall, Fedica is for people who'd have used the API to study their followers. 
 ```pricing fedica
 ```
 
-### 9. Postwise
+### 9. Pallyy
+
+```tool pallyy
+best: Visual brands that post to X alongside Instagram and TikTok
+like: X is on the free plan, with 15 image posts a month
+```
+
+A bakery doesn't need an API. It needs Friday's croissant photo to go up at 8, when people are still deciding about breakfast.
+
+Pallyy is good at that sort of thing. It puts text, pictures, carousels and video on X by itself, with alt text, and it doesn't matter if your X account is a paid one. You pay by the client or brand. One "social set" can hold up to 11 accounts, so X comes along with all the others.
+
+The free plan has no card step and allows 15 scheduled posts a month, pictures only. Pro is $25 a month and lifts the monthly count. Its X pages don't mention threads, though, and there are no X analytics to look at afterwards.
+
+#### Main features
+
+- 1 social set, 15 image posts a month (Free)
+- Unlimited posts, video, AI captions and approvals (Pro)
+- 10 social sets and 3 users (Agency)
+
+#### Pros
+
+- All your networks fit in one set, so adding X doesn't raise the price.
+- You can see it work for free before any money moves.
+
+#### Cons
+
+- You won't learn how your X posts did. Xcalibruh shows views, top posts and your best times.
+- Pro is for one user. Capybaroar Creator has 3 seats for $29.
+
+Overall, Pallyy is a nice no-keys option when pictures come first and X is one of several stops. Writers will miss threads.
+
+```pricing pallyy
+```
+
+### 10. Zoho Social
+
+```tool zoho
+best: Businesses that already have Zoho open all day
+like: Scheduling with X for $15 a month, and a link to Zoho CRM
+```
+
+If your invoices, contacts and email already live in Zoho, one more Zoho tab is less trouble than one more company.
+
+You can add an X profile even on the free plan. Scheduling is another matter: that starts on Standard, at $15 a month or $10 billed yearly, and threads are listed from there too. So treat Free as a look around the building.
+
+Professional is where people who wanted the API for monitoring should look. It has columns for X mentions, keyword searches and lists, along with X polls, X messages and scheduled reposts. Setting that up with your own keys would take a lot more than $40 worth of patience.
+
+#### Main features
+
+- Scheduling and threads for 1 brand (Standard)
+- Monitoring columns, polls, RSS and bulk scheduling (Professional)
+- Best times, inbox and approvals for 3 users (Premium)
+
+#### Pros
+
+- Keyword searches and mentions on X come ready made, with no code to look after.
+- After the 15-day trial you drop to the free plan, so nobody bills you by surprise.
+
+#### Cons
+
+- Best times wait until the $65 plan. Xcalibruh has them on its first.
+- It's priced per brand, so a second business means paying again. Capybaroar Pro holds 5 brands for $49.
+
+Overall, Zoho Social is the sensible pick for a Zoho company. If you aren't one, there are lighter ways to post without a developer account.
+
+```pricing zoho
+```
+
+### 11. Postwise
 
 ```tool postwise
 best: Going from an idea to a scheduled AI post with nothing to set up
@@ -393,6 +463,40 @@ Overall, Postwise is right for heavy AI writers. Everyone else can find a schedu
 ```pricing postwise
 ```
 
+### 12. Nuelink
+
+```tool nuelink
+best: Bloggers, podcasters and shops that want new items posted for them
+like: It connects to the place you publish and posts from there
+```
+
+This is the closest thing here to a bot you didn't have to write. You connect a blog, a store, a podcast or an RSS feed, and Nuelink turns new items into posts on X and 11 other networks. Long text can be split into a thread by itself.
+
+You don't bring keys, but X's costs still show up in a different coat. X runs on daily credits: a normal post takes 1 and a post with a link takes 10. Standard also stops at 10 link posts to X a month. If you're out of credits, the post is skipped.
+
+For a feed of blog posts, where every item is a link, that matters. Count how many you publish in a month before you choose it.
+
+#### Main features
+
+- 10 channels, RSS and API access (Standard)
+- X threads and automatic retweets (every plan)
+- 30 channels and 3 brands (Premium)
+
+#### Pros
+
+- New articles reach X without anyone remembering to share them.
+- Ten channels for $24 a month is generous if you're on many networks.
+
+#### Cons
+
+- When credits run out, a post is skipped and your day has a hole in it. Xcalibruh turns feeds into drafts or queued posts too, and it doesn't ration links.
+- Standard has one member. Xcalibruh and Capybaroar start with 3.
+
+Overall, Nuelink is handy for getting content out of one place and into many. Just check the link limit against your own feed.
+
+```pricing nuelink
+```
+
 ## When is your own X developer account worth it?
 
 Sometimes it is. If you're building your own software, you'll want one. The same goes for running a self-hosted Postiz, or for wanting Hypefury's selling tools badly enough to do the setup.
@@ -413,7 +517,10 @@ You've already ruled out the ones with homework. From here, go by what you need:
 - **You want auto DMs without an app:** Tweet Hunter
 - **You want the smallest paid plan:** Publer
 - **You want to understand your followers:** Fedica
+- **You post photos to lots of networks:** Pallyy
+- **Your company runs on Zoho:** Zoho Social
 - **You want AI to write most of it:** Postwise
+- **You want your blog or podcast to post itself:** Nuelink, or Xcalibruh if most of your posts have links
 
 Try connecting X to your first choice right now. If you're looking at your calendar a couple of minutes later, you picked well. For a wider comparison that includes the bring-your-own-app tools, see the [13 X scheduling tools](/blog/x-scheduling-tools).
 
@@ -426,7 +533,7 @@ line: Sign in with X, write a post and choose a time. You get 14 days to try it,
 
 ### Can I schedule posts on X without an API key?
 
-Yes. Xcalibruh, Capybaroar and Claritia all let you connect X by signing in, and so do the other six tools here. The company behind the tool has already registered with X, so you don't have to.
+Yes. Xcalibruh, Capybaroar and Claritia all let you connect X by signing in, and so do the other nine tools here. The company behind the tool has already registered with X, so you don't have to.
 
 ### Which schedulers need my own X developer account?
 
@@ -434,7 +541,7 @@ Hypefury does for posting to X, and so does Postiz when you host it yourself. In
 
 ### Is there a free X scheduler that doesn't need an API key?
 
-Claritia's free plan covers one social account, with a calendar, a queue and AI drafts. Buffer, Typefully and Fedica have free plans with X as well, each with a limit on posts. Publer is free too, but not for X.
+Claritia's free plan covers one social account, with a calendar, a queue and AI drafts. Buffer, Typefully and Fedica have free plans with X as well, each with a limit on posts. Pallyy's allows 15 picture posts a month. Publer is free too, but not for X, and Zoho Social's free plan takes an X profile without scheduling.
 
 ### Is it safe to connect X without using my own keys?
 

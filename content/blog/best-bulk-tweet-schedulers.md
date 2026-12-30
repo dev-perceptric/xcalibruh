@@ -1,11 +1,10 @@
 ---
-title: 9 Best Bulk Tweet Schedulers in 2027
-description: Load a month of posts to X in one go. 9 bulk tweet schedulers compared on CSV upload, AI batches, post limits, X's fees and price.
+title: 12 Best Bulk Tweet Schedulers in 2027
+description: Load a month of posts to X in one go. 12 bulk tweet schedulers compared on CSV upload, AI batches, post limits, X's fees and price.
 keyword: bulk schedule tweets
 kind: list
-published: 2026-12-30
 updated: 2026-12-30
-cover: The logos of five X tools drawn as blocks, Xcalibruh and Capybaroar among them
+cover: The logos of Xcalibruh, Capybaroar, Claritia, Postiz and Circleboom, each on a block
 math: 90 x $0.015 = $1.35; 90 x $0.200 = $18; 3 x $18 = $54
 ---
 
@@ -13,7 +12,7 @@ Somewhere on your computer there's a spreadsheet with 80 good tweets in it. They
 
 A bulk tweet scheduler gets them out of the file and onto your calendar. Some read a CSV. Some take a big request from an AI app. A few write the batch for you.
 
-I've put 9 of them side by side here, with the limits that matter once you're loading posts by the dozen. Prices are from each tool's own pages, read on December 30, 2026.
+I've put 12 of them side by side here, with the limits that matter once you're loading posts by the dozen. Prices are from each tool's own pages, read on December 30, 2026.
 
 ## What does it mean to bulk schedule tweets?
 
@@ -32,13 +31,13 @@ Bulk is where small print gets big. Check these before you load the file:
 - Is the upload for X, or only for other networks? Hypefury, for one, takes CSV files for Threads, Bluesky and LinkedIn, but leaves X out. That's why it isn't on this list.
 - How many posts can wait at once, and how many can go out in a month
 - How far ahead you can schedule, since some plans stop at 3 months
-- Who pays X. At its listed rates, 90 plain posts are about $1.35, but 90 posts with links are $18
+- Who pays X. At its listed rates, 90 plain posts are about $1.35, but 90 posts with links are $18. Metricool charges $10 a month for each X account instead
 - What happens to a post that fails, because you won't be watching all 90
 - Whether you can look over the batch on a calendar afterwards
 
 And one about you: will you read all of them before they go? Bulk mistakes are bulk-sized. A wrong date in one row is a small thing, and a wrong date in every row is a long evening.
 
-## 9 best bulk tweet schedulers in 2027
+## 12 best bulk tweet schedulers in 2027
 
 Here's how they compare:
 
@@ -47,8 +46,11 @@ xcalibruh | Loading X posts from a CSV, a feed or a chat
 capybaroar | Files of up to 500 posts, for X and beyond
 claritia | A whole campaign written in one go
 postiz | CSV upload with open source code
-circleboom | Bulk scheduling after a bulk cleanup
+circleboom | A CSV of new posts after a bulk cleanup
 publer | Bulk upload on a small budget
+fedica | Up to 2,000 posts waiting in line
+socialbu | Uploading whole threads from a file
+metricool | Client batches, with X as an extra
 postwise | Big batches of AI posts
 typefully | Up to 1,000 posts a month from one writer
 buffer | An unlimited queue for one channel
@@ -108,7 +110,7 @@ like: One CSV can hold up to 500 rows
 
 Capybaroar takes that file on its first plan, and X is one of 14 networks it posts to. So if your spreadsheet covers more than Twitter, you don't need a second tool for the other half.
 
-It's good at the part before the file as well. Its AI agent can plan and write a batch for you, and it knows your best times. Those posts wait for your approval unless you tell it to schedule them. When you're looking at 40 new drafts, that pause is welcome.
+It's good at the part before the file as well. Its AI agent can plan and write a batch for you, and it knows your best times. They stay drafts until you approve them, or say up front that it can schedule. When you're looking at 40 new drafts, that pause is welcome.
 
 Need pictures for the batch? There are 17 creative engines inside, paid for as you use them. That's helpful around row 30, when you've run out of photos.
 
@@ -217,7 +219,7 @@ best: Clearing out old tweets in bulk, then loading new ones
 like: Bulk delete and bulk scheduling are on the same plan
 ```
 
-Bulk works in both directions at Circleboom. You can delete old posts by the pile and schedule new ones by the pile, and both come with the Limited plan.
+Bulk works in both directions at Circleboom. You can delete old posts by the pile and load new ones from a CSV, and both come with the Limited plan.
 
 That's a neat fit for a fresh start. Say you've changed careers. Out go the old tweets, in goes a month of new ones, and anyone who looks you up sees the person you are now.
 
@@ -225,7 +227,7 @@ The plan costs $12.99 a month when billed yearly, or $29.99 if you go month to m
 
 #### Main features
 
-- Bulk scheduling, bulk delete and a queue (Limited)
+- Bulk scheduling by CSV, bulk delete and a queue (Limited)
 - AI writer and automatic reposts (Limited)
 - Follower analytics and competitor view (Pro)
 
@@ -237,7 +239,7 @@ The plan costs $12.99 a month when billed yearly, or $29.99 if you go month to m
 #### Cons
 
 - Deleted posts are gone, so save a copy of the old ones before you clear them out.
-- Paid monthly, it costs a little more than Xcalibruh, which also takes your batches from a CSV, a feed or an AI app.
+- Paid monthly, it costs a little more than Xcalibruh, where a batch can also come from an RSS feed or an AI app.
 
 Overall, go to Circleboom when the old posts are as much of a problem as the new ones. If your timeline's already tidy, you'd be paying for a broom you don't need.
 
@@ -251,7 +253,7 @@ best: Bulk upload for one or two accounts at a low price
 like: Paid plans with X start at $5 a month
 ```
 
-Publer has bulk upload, and it has the lowest starting price here for a paid plan with X. Those two facts explain most of its appeal.
+Publer has bulk upload, and its paid plans with X start at $5 a month, as low as this list goes. Those two facts explain most of its appeal.
 
 There's a small catch in the word "unlimited". Scheduling is unlimited on Professional, but daily limits still apply. Publer can lift them. If you plan to send a lot in one day, write to support before you load the file, so the batch doesn't hit a wall on day one.
 
@@ -267,7 +269,7 @@ The free plan has no X in it, so do your test run on a trial of a paid plan. Tri
 
 - For a side project with one X account, you can load a lot of posts for very little.
 - Recycling on Business lets part of an old batch fill next month's gaps.
-- It handles many networks, so one upload habit can serve all of them.
+- It handles many networks, so one upload habit can serve all of them. (One post goes to one X account at a time, though.)
 
 #### Cons
 
@@ -279,7 +281,109 @@ Overall, Publer is a thrifty way to bulk schedule tweets for a small setup. Ask 
 ```pricing publer
 ```
 
-### 7. Postwise
+### 7. Fedica
+
+```tool fedica
+best: Batches timed around when your followers are awake
+like: Grow holds 2,000 scheduled posts for $29 a month
+```
+
+Two thousand posts is a silly number in the best way. At three a day, you'd be set for well over a year.
+
+Fedica has bulk upload from Publish, at $15 a month. That plan stops at 100 scheduled posts, so it covers one good month and not much more. Grow raises the ceiling and adds best times, together with where your followers live. That's useful for a batch, because one wrong guess about the hour gets repeated in every row.
+
+You can also bring posts in from an RSS feed, or ask Claude or ChatGPT to add them.
+
+#### Main features
+
+- 10 scheduled posts, with threads and polls (Free)
+- Bulk upload, MCP and 100 scheduled posts (Publish)
+- Best times and 2,000 scheduled posts (Grow)
+
+#### Pros
+
+- On yearly billing, Publish is $10 a month, a small price for loading a month at a time.
+- Follower locations help you spread a batch over time zones instead of stacking it at 9am.
+
+#### Cons
+
+- 100 is a hard stop on the cheap plan. Xcalibruh doesn't cap your posts at $29.
+- A colleague who checks the batch needs Research, at $129 a month. Capybaroar has three seats from the start.
+
+Overall, Fedica is good for a big solo batch with careful timing. Skip Publish if you like to plan further than a month.
+
+```pricing fedica
+```
+
+### 8. SocialBu
+
+```tool socialbu
+best: People whose spreadsheet is full of threads
+like: It can import threads from a CSV, not only single posts
+```
+
+Threads are the awkward guest at a bulk upload. A plain row is one post, so where do parts two to seven go?
+
+SocialBu says you can import threads from a CSV file, and that alone earns it a spot here. Starter costs $29 a month with 8 accounts and 750 posts a month, about 25 a day. RSS feeds can feed the calendar as well.
+
+X isn't on the free plan, so use the 7-day trial to load one real file. Check how it wants the parts laid out before you format 40 threads the wrong way.
+
+#### Main features
+
+- Threads from CSV, media posts and RSS (paid plans)
+- 750 posts a month on 8 accounts (Starter)
+- 3,000 posts a month, inbox and workspaces (Growth)
+
+#### Pros
+
+- Long threads don't have to be pasted in part by part, which is the dullest job in this whole topic.
+- 750 posts is room for several busy accounts.
+
+#### Cons
+
+- The monthly count is still a count. Xcalibruh and Capybaroar don't have one.
+- You get a week to try it, half of what those two give you.
+
+Overall, SocialBu is the one to test if your backlog is made of threads. For single tweets, it has no big edge over the tools above it.
+
+```pricing socialbu
+```
+
+### 9. Metricool
+
+```tool metricool
+best: Loading a client's whole month, X included, beside their reports
+like: Autolists can send a batch round again
+```
+
+If you manage clients, one file rarely covers one network. Metricool takes a CSV and has a calendar you can drag things around on, for up to 5 brands on Starter.
+
+Autolists are the nice extra. Put your timeless tips in one, and it can repeat them, so a batch of 30 keeps working after day 30.
+
+For X, add $10 a month per account to the plan's $25. It's a flat fee, which is good news for a link-heavy file: the tenth link costs you the same as the first. The catch is that a client with no other networks makes it a pricey way to post on X.
+
+#### Main features
+
+- CSV upload, Autolists and best times
+- Unlimited posts under fair use, 5 brands (Starter)
+- Approvals and full X analytics (Advanced)
+
+#### Pros
+
+- X threads can run to 80 posts, more than any other limit I read for this list.
+- Reports as PDF or PowerPoint show the client what last month's batch did.
+
+#### Cons
+
+- The free plan has no X, and 20 posts a month wouldn't be bulk anyway.
+- X costs extra per account. For five clients on X, Xcalibruh Pro is $49 with nothing to add.
+
+Overall, Metricool suits bulk work that's mainly for Instagram and friends, with X along for the ride.
+
+```pricing metricool
+```
+
+### 10. Postwise
 
 ```tool postwise
 best: Filling months with AI posts for one voice
@@ -314,7 +418,7 @@ Overall, Postwise is good at making the pile. Just leave time to go through it, 
 ```pricing postwise
 ```
 
-### 8. Typefully
+### 11. Typefully
 
 ```tool typefully
 best: Writers who like to batch on Sundays, in a proper editor
@@ -349,7 +453,7 @@ Overall, Typefully is for batch writers more than batch uploaders. If that's you
 ```pricing typefully
 ```
 
-### 9. Buffer
+### 12. Buffer
 
 ```tool buffer
 best: Keeping one or two channels topped up
@@ -360,7 +464,7 @@ With Buffer, bulk is a habit more than an event. You set your times, tip your po
 
 The free plan holds 10 scheduled posts per channel, so a big batch won't fit. Essentials removes that ceiling. For one X account that's $60 a year, and you can keep as many posts and threads waiting as you like.
 
-I'd ask about file uploads before you count on them. My reasons for including Buffer are the unlimited queue, the API and its connections to ChatGPT and Claude, which can do the adding for you.
+File uploads aren't something I found in its features, so ask before you count on them. My reasons for including Buffer are the unlimited queue, the API and its connections to ChatGPT and Claude, which can do the adding for you.
 
 #### Main features
 
@@ -402,6 +506,9 @@ It mostly comes down to what you have right now:
 - **A file plus some scripts:** Postiz
 - **Old tweets to delete first:** Circleboom
 - **One account and a tiny budget:** Publer, or Buffer Essentials
+- **A year of posts for a small price:** Fedica Grow
+- **A file full of threads:** SocialBu
+- **Five clients, mostly on other networks:** Metricool
 - **A need for hundreds of AI drafts:** Postwise
 - **A Sunday writing habit:** Typefully
 
@@ -416,11 +523,11 @@ line: Upload your CSV or ask your AI for a batch, then look it over on the calen
 
 ### Can I upload a CSV of tweets to X?
 
-You can through a scheduler that accepts CSV files for X. Xcalibruh does it on every plan, and Capybaroar takes up to 500 rows in a file. Postiz has CSV upload too. Always check that X is covered, since Hypefury's upload skips it.
+You can through a scheduler that accepts CSV files for X. Xcalibruh does it on every plan, and Capybaroar takes up to 500 rows in a file. Postiz, Circleboom and Metricool have CSV upload too, and SocialBu reads threads from a file. Always check that X is covered, since Hypefury's upload skips it.
 
 ### How many tweets can I schedule at once?
 
-It depends on the tool. Xcalibruh and Capybaroar don't limit your posts, with 500 rows as the most for a single Capybaroar file. Buffer Free holds 10 per channel. Fedica, which isn't on this list, allows 2,000 scheduled posts on its Grow plan.
+It depends on the tool. Xcalibruh and Capybaroar don't limit your posts, with 500 rows as the most for a single Capybaroar file. Buffer Free holds 10 per channel. Fedica allows 100 scheduled posts on Publish and 2,000 on Grow.
 
 ### Is there a free bulk tweet scheduler?
 
@@ -432,7 +539,7 @@ Yes, if your ChatGPT plan allows custom connections. Connect Xcalibruh or Capyba
 
 ### Does bulk scheduling cost more because of X's fees?
 
-Only with some tools. X charges apps $0.015 per post and $0.200 for a post with a link, and most tools on this list include that. If you host Postiz yourself, those charges come to you, so count the links in your file first.
+Only with some tools. X charges apps $0.015 per post and $0.200 for a post with a link, and most tools on this list include that. If you host Postiz yourself, those charges come to you, so count the links in your file first. Metricool's add-on is a flat $10 a month for each X account.
 
 ### Will my account get in trouble for bulk scheduling?
 

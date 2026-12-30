@@ -3,10 +3,9 @@ title: 13 Best X (Twitter) Scheduling Tools in 2027
 description: The 13 best X scheduling tools in 2027, compared on price, threads, analytics, X's posting fees and what happens when a post fails.
 keyword: x scheduling tools
 kind: list
-published: 2026-12-30
 updated: 2026-12-30
 cover: The logos of five X scheduling tools on blocks, with Xcalibruh in the middle and a blue clock behind it
-math: 5 x $5 = $25; 1 x $0.200 = $0.20
+math: 5 x $5 = $25; 1 x $0.200 = $0.20; 3 x $10 = $30
 ---
 
 Posting on X every day sounds easy until it's 9am, you're in a meeting, and the post is still in your head.
@@ -513,7 +512,7 @@ like: Up to 5 brands on the first paid plan
 
 Metricool is last for one reason. It's a good product, but X is where its pricing works against you.
 
-The free plan has no X. Paid plans don't either, until you add it as a paid extra, and the pricing page didn't show me how much that is. So the real cost for X is the plan plus something you'll have to ask about.
+The free plan has no X. Paid plans don't either, until you add it for $10 a month per X account. So the real cost of one X account is $25 for Starter plus that $10, and a second account adds another.
 
 Why include it, then? Because you may already be paying for it. If your clients live on Instagram and Facebook, and one of them wants X as well, adding it here is easier than teaching everyone a new tool.
 
@@ -522,7 +521,7 @@ Why include it, then? Because you may already be paying for it. If your clients 
 - Scheduling and analytics for 1 brand, without X or LinkedIn (Free)
 - Up to 5 brands (Starter) or 15 brands (Advanced)
 - Approvals, API access and full X analytics (Advanced)
-- X itself (paid add-on)
+- X itself, for $10 a month per account (add-on to a paid plan)
 
 #### Pros
 
@@ -532,9 +531,9 @@ Why include it, then? Because you may already be paying for it. If your clients 
 
 #### Cons
 
-- You pay twice for X: once for the plan and once for the add-on.
+- You pay twice for X: once for the plan, and $10 a month again for each account. Three X accounts add $30, more than all of Xcalibruh Creator.
 - Client approvals start at $67 a month, or $53 billed yearly. With a few channels, Buffer's $10 per channel comes to less.
-- You can't see the full price for X upfront, which makes it hard to compare.
+- Its inbox shows X DMs and not X comments, so replies to your posts are answered on X. Capybaroar brings those comments into its inbox.
 
 Overall, Metricool is for people who already need its reports. If you're choosing a tool for X, pick any of the twelve above.
 
@@ -578,7 +577,7 @@ It usually is, as long as the tool signs in through X itself and never asks for 
 
 ### Why does posting links cost more on some tools?
 
-X's listed rate for apps is $0.20 for a post with a link and $0.015 for one without. Most schedulers pay that for you. If you use your own X developer app, as with Hypefury or a self-hosted Postiz, that bill comes to you.
+It comes from X's price list for apps: $0.20 when a post has a link, $0.015 when it doesn't. Most schedulers pay that for you. If you use your own X developer app, as with Hypefury or a self-hosted Postiz, that bill comes to you.
 
 ### Can ChatGPT or Claude schedule X posts for me?
 

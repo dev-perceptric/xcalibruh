@@ -1,20 +1,19 @@
 ---
-title: 8 Best Postiz Alternatives in 2027
-description: Eight Postiz alternatives for people who'd rather not run a server, compared on price, channels, teammates, API access and how they handle X.
+title: 11 Best Postiz Alternatives in 2027
+description: Eleven Postiz alternatives for people who'd rather not run a server, compared on price, channels, teammates, API access and how they handle X.
 keyword: postiz alternatives
 kind: alternatives
 subject: postiz
-published: 2026-12-30
 updated: 2026-12-30
 cover: The Postiz logo beside the logos of Capybaroar, Xcalibruh, Claritia and Publer, each on a block
-math: 5 x $5 = $25; 10 x $10 = $100; 100 x $0.015 = $1.50; 100 x $0.200 = $20
+math: 5 x $5 = $25; 3 x $6 = $18; 3 x $10 = $30; 10 x $10 = $100; 100 x $0.015 = $1.50; 100 x $0.200 = $20
 ---
 
 The idea behind Postiz is a lovely one. The code is open, you can run it on your own machine, and nobody can take your scheduler away from you.
 
 Living with it can be another story. Maybe the server needed an update on the same morning as your launch. Maybe you're on the cloud version, and you've noticed that two people need a different plan than one. Or you want something that helps with the posts themselves, once the pipes are working.
 
-These are eight Postiz alternatives to look at, all of them hosted for you. For each one I've put down the cost, what replaces the parts of Postiz you use, and what you'd be giving up.
+These are eleven Postiz alternatives to look at. Ten are hosted for you, and the last one lets you choose. Every price here was on the tool's own page on December 30, 2026. For each one I've put down the cost, what replaces the parts of Postiz you use, and what you'd be giving up.
 
 ## What is Postiz, and what would replace it?
 
@@ -22,7 +21,7 @@ Postiz is an open source social media scheduler. It connects to more than 30 net
 
 So a replacement needs to schedule posts, of course. But if you're the kind of person who chose Postiz, you probably also care about automation. That's why I've noted who has an API or MCP and which plan it's on.
 
-Be aware of one thing from the start. None of the eight below is listed here as something you can host yourself. If owning the code is the whole point for you, Postiz is still your tool.
+Be aware of one thing from the start. Only n8n, at the end of the list, can run on your own server, and it's a workflow builder without a post calendar. If you want to host a real scheduler yourself, Postiz is still your tool.
 
 ## Why do people switch from Postiz?
 
@@ -45,7 +44,7 @@ Before you shut down that server, check a few things:
 - **Getting posts in.** If you load posts by CSV today, find out if your next tool can read one.
 - **Failure handling.** You could read the logs on your own server. On somebody else's, you want it to retry by itself.
 
-## 8 best Postiz alternatives in 2027
+## 11 best Postiz alternatives in 2027
 
 Here's the short version:
 
@@ -58,6 +57,9 @@ buffer | Free scheduling with API access
 typefully | Drafting threads, by hand or by API
 hypefury | Creators who sell through their posts
 metricool | Agencies that think in brands
+zernio | Posting from code, with nothing to host
+ayrshare | Adding social posting to your own product
+n8n | Self-hosted workflows that post to X
 ```
 
 Now for the longer one.
@@ -155,7 +157,7 @@ like: Posts, emails, forms and landing pages come out of one plan
 
 You can connect Postiz to an email tool, a form tool and a CRM. Lots of people do, and then they own four connections that can break.
 
-With Claritia they're the same product. Describe your beta launch to Tia, its AI agent, and she'll draft the posts for X and LinkedIn, the welcome email, and a landing page with a form on it. You go through and approve. After launch, you can see how many sign-ups each post brought in, which is the question a scheduler usually leaves open.
+With Claritia they're the same product. Describe your beta launch to Tia, its AI agent, and she'll draft the posts for X and LinkedIn, the welcome email, and a landing page with a form on it. You go through and approve. After launch, sign-ups are counted per post, and that answers the question a scheduler usually leaves open.
 
 There's a free plan too, something Postiz only offers if you bring a server. It includes one social account, 500 emails a month, and 100 AI credits.
 
@@ -302,7 +304,7 @@ like: Auto DMs and Autoplug start at $6 a month
 
 If you've self-hosted Postiz, you've already done the part of Hypefury that scares other people off. It also posts to X through your own developer app, with X billing you.
 
-For you, then, the question is what you get on top. Postiz can repost things automatically. Hypefury adds a link under a post that's climbing, sends DMs for you on X and Instagram, and fills empty slots with evergreen posts. Those are tools for selling something.
+For you, then, the question is what you get on top. Less than you'd think on plugs, since Postiz can already comment on a post or repost it once it passes a number of likes. What Hypefury adds is auto DMs on X and Instagram, evergreen posts that fill empty slots, and Engagement Builder for finding posts to reply to.
 
 The Flexible plan covers one platform at a time for $6 a month each. To let an AI assistant post for you over MCP, you'd need Creator, at $19.
 
@@ -316,7 +318,7 @@ The Flexible plan covers one platform at a time for $6 a month each. To let an A
 #### Pros
 
 - You've been through X's developer setup before, so that step won't slow you down.
-- It gives your posts a sales job, which you'd have to script yourself around Postiz.
+- Auto DMs are ready to use, and you'd have to script those yourself around Postiz.
 
 #### Cons
 
@@ -338,16 +340,16 @@ like: Each client gets a brand, with its own accounts and results
 
 A Postiz plan counts channels. Metricool counts brands, and that small change helps if you do client work, because one client often means four or five channels.
 
-Starter includes up to 5 brands for $25 a month, or $20 billed yearly. You schedule and you report from the same place. If your week ends with screenshots pasted into a slide deck, you'll like that.
+Five brands fit on Starter, which is $25 a month, or $20 on the yearly plan. You schedule and you report from the same place. If your week ends with screenshots pasted into a slide deck, you'll like that.
 
-I've put it at number eight because of X. It's a paid add-on on top of a paid plan, and the pricing page doesn't say how much. The API is also saved for Advanced, so automation people will find it a step back from Postiz.
+I've put it this low because of X. That's an add-on for $10 a month per X account, on top of a paid plan. Three clients on X add $30, while the Postiz cloud has X in the price. The API is also saved for Advanced, so automation people will find it a step back from Postiz.
 
 #### Main features
 
 - Scheduling and analytics for 1 brand (Free)
 - Up to 5 brands (Starter)
 - API, approvals and up to 15 brands (Advanced)
-- X, sold as an add-on
+- X for $10 a month per account, on any paid plan
 
 #### Pros
 
@@ -357,18 +359,120 @@ I've put it at number eight because of X. It's a paid add-on on top of a paid pl
 #### Cons
 
 - API access costs $67 a month here, or $53 billed yearly. It's on every plan at Postiz, Xcalibruh and Capybaroar.
-- You can't work out the full X price from the website, so you'll need to ask.
+- Every X account adds to the bill. Xcalibruh Creator covers three of them, with X's fees, in one price.
 
 Overall, Metricool is a reporting tool that also schedules. Take it for the reports, and only if X isn't a big part of your work.
 
 ```pricing metricool
 ```
 
+### 9. Zernio
+
+```tool zernio
+best: Developers who want an API for posting and no server
+like: Two connected accounts are free, with all features
+```
+
+Maybe you never opened the Postiz calendar at all. You called the API, posts went out, and the screen was for other people.
+
+Zernio is made for that. It's an API for posts, threads, replies and messages across X, Instagram, TikTok, LinkedIn, Bluesky and others, and it links to n8n, Make and Zapier. You don't bring your own developer apps.
+
+The bill has two parts. Accounts three to ten are $6 a month each, and X's rates are passed on without a markup from a balance you fill in advance. With a self-hosted Postiz you pay X too, so that half may look familiar.
+
+#### Main features
+
+- 2 accounts with every feature (Free)
+- Scheduling, analytics and an inbox for each account
+- Unlimited posts, apart from X's own fees
+
+#### Pros
+
+- You can swap out your Postiz calls and test the result for next to nothing.
+- Extra accounts get cheaper as you add them: $3 each after the tenth.
+
+#### Cons
+
+- X's fees come on top. Xcalibruh has an API with those fees included.
+- It's meant for people who can make API calls, so a colleague who wants a calendar and an agent is happier in Capybaroar.
+
+Overall, Zernio is the neat choice if Postiz was plumbing to you. Five accounts work out at $18 a month, before X.
+
+```pricing zernio
+```
+
+### 10. Ayrshare
+
+```tool ayrshare
+best: Software companies whose customers post from inside their product
+like: One API for 14 networks, sold per customer profile
+```
+
+There's a second kind of Postiz user: the one building a product and using it as the posting engine. Ayrshare sells that engine.
+
+You pay by profile, meaning one customer or brand with as many networks as they like. Launch has up to 10 of them and adds webhooks and unlimited team members. Reddit is on its list too, along with X, Bluesky and Instagram.
+
+X won't get easier, sadly. You still register your own X app on X's pay-per-use package and send its keys with each request. One app does cover all your profiles.
+
+#### Main features
+
+- 1 profile, one user and basic analytics (Premium)
+- 10 profiles, webhooks and advanced analytics (Launch)
+- 30 profiles, with more at $8.99 a month each (Business)
+
+#### Pros
+
+- Your customers get posting, comments and messages without you building fourteen connections.
+- The 28-day trial on Launch is long enough to build something small.
+
+#### Cons
+
+- It's $149 a month for a single profile. For your own accounts, Xcalibruh and Capybaroar have an API for $29.
+- The X developer app stays, so it doesn't fix that reason for leaving Postiz.
+
+Overall, Ayrshare is for a product with paying customers behind it. For a personal project, it's far too much.
+
+```pricing ayrshare
+```
+
+### 11. n8n
+
+```tool n8n
+best: People who loved self-hosting and only need the automation
+like: The Community Edition is free on your own server
+```
+
+This is the one for readers who winced at the word "hosted." n8n is a workflow builder you can run yourself, with more than 500 integrations.
+
+A workflow might watch your releases, ask an AI for a short post and send it to X. The X step can also reply, search, like, retweet or send a direct message. Postiz connects to n8n, so you may have both already, and the question is if you need the scheduler in the middle.
+
+Often you do. n8n's pages don't mention a post calendar or X analytics, and it needs your own X app, just like Postiz on your server.
+
+#### Main features
+
+- Every integration and unlimited workflows (every plan)
+- Self-hosting for free (Community Edition)
+- 2,500 workflow runs a month, hosted for you (Starter)
+
+#### Pros
+
+- One tool can run your posts and a lot of your other chores.
+- Users are unlimited, even on the free version.
+
+#### Cons
+
+- You can't look at next week and drag Tuesday's post to Thursday. Sending n8n's drafts to Xcalibruh by API gives you that calendar.
+- Server work and X's bill both stay with you if you host it.
+
+Overall, n8n replaces the automation in Postiz and leaves the planning to you. It works best with a calendar at the end of the line.
+
+```pricing n8n
+```
+
 ## When should you keep using Postiz?
 
-Keep it if you want to own the thing. No tool above gives you open code, your own server and no subscription, and if you enjoy running it, that's a good enough reason.
+Keep it if you want to own the thing. No other scheduler here gives you open code, your own server and no subscription, and if you enjoy running it, that's a good enough reason.
 
-The cloud version holds up well too when you have lots of channels. Thirty for $49 a month, or a hundred for $99, is hard to beat with any flat plan here. It also reaches more networks than any tool above, so check that yours are covered before you cancel.
+The cloud version holds up well too when you have lots of channels. Thirty for $49 a month, or a hundred for $99, is hard to beat with any flat plan here. It also reaches more networks than any scheduler above, so check that yours are covered before you cancel.
 
 If only the hosting is getting on your nerves, try the Postiz cloud first. It takes care of X for you, and you won't have to learn a new tool.
 
@@ -383,7 +487,9 @@ Find the line that sounds like you:
 - **I write threads about what I'm working on:** Typefully
 - **I sell a product to my followers:** Hypefury
 - **I report to clients, and X isn't a big deal:** Metricool
-- **I want to host it myself:** stay right where you are
+- **I'm building posting into my own app:** Zernio, or Ayrshare if you have customers' profiles to manage
+- **I want workflows on my own server, and don't need a calendar:** n8n
+- **I want to host a scheduler myself:** stay right where you are
 
 When you've picked one, move a single account and leave the rest running for a week. You'll find the missing pieces while your old setup still has your back.
 
@@ -404,15 +510,15 @@ For several networks, it's Capybaroar: you get an API, MCP, an AI agent and 3 pe
 
 ### Which Postiz alternatives have an API?
 
-Capybaroar and Xcalibruh include a REST API on every plan. Buffer and Typefully have API access on their free plans as well. Publer's begins on Business, and Metricool's on Advanced.
+Capybaroar and Xcalibruh include a REST API on every plan. Buffer, Typefully and Zernio have API access without paying as well. Ayrshare is an API first, from $149 a month. Publer's begins on Business, and Metricool's on Advanced.
 
 ### Do I need an X developer account for these tools?
 
-For most of them, no. You sign in with X and the tool handles the rest. Hypefury is the exception here, since it runs X through your own developer app. A self-hosted Postiz works that way too.
+For most of them, no. You sign in with X and the tool handles the rest. The exceptions are Hypefury, Ayrshare and n8n, which all run X through your own developer app. A self-hosted Postiz works that way too.
 
 ### Is there a free alternative to the Postiz cloud?
 
-Yes. Claritia, Buffer and Typefully all have free plans that can post to X. Claritia's adds emails, forms and an AI agent for one social account, Buffer's holds 10 scheduled posts per channel on 3 channels, and Typefully's allows 10 posts a month.
+Yes. Claritia, Buffer and Typefully all have free plans that can post to X. Zernio is free for two accounts, plus X's own fees. Claritia's adds emails, forms and an AI agent for one social account, Buffer's holds 10 scheduled posts per channel on 3 channels, and Typefully's allows 10 posts a month.
 
 ### How do I move from Postiz without posting twice?
 

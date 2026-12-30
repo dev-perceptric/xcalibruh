@@ -32,7 +32,11 @@ for (const file of readdirSync(join(root, "content/blog")).filter((f) => f.endsW
   const text = readFileSync(join(root, "content/blog", file), "utf8");
   const subject = /^subject: (\S+)$/m.exec(text)?.[1];
   const logos = [...text.matchAll(/^```tool (\S+)$/gm)].map((m) => (m[1] === "xcalibruh" ? "capybaroar" : tools[m[1]].domain));
-  specs.push(subject ? { slug, type: "alternatives", subject: tools[subject].domain, others: logos.slice(0, 4) } : { slug, type: "list", tools: [logos[1], logos[3], logos[0], logos[2], logos[4]] });
+  const kind = /^kind: (\S+)$/m.exec(text)[1];
+  const heads = (/^heads: (.+)$/m.exec(text)?.[1] ?? "").split(",").map((id) => (id.trim() === "xcalibruh" ? "capybaroar" : tools[id.trim()]?.domain));
+  if (kind === "versus") specs.push({ slug, type: "versus", subject: heads[0], vs: heads[1] });
+  else if (kind === "pricing") specs.push({ slug, type: "price", tool: tools[subject].domain });
+  else specs.push(subject ? { slug, type: "alternatives", subject: tools[subject].domain, others: logos.slice(0, 4) } : { slug, type: "list", tools: [logos[1], logos[3], logos[0], logos[2], logos[4]] });
 }
 if (!specs.length) process.exit(console.log("Every post has its cover."));
 

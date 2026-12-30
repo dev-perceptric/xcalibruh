@@ -1,11 +1,10 @@
 ---
-title: 8 Best Evergreen Tweet Tools in 2027
-description: Bring your best tweets back without copying them. 8 evergreen tweet tools compared on repeats, reposts, recycling, X's fees and price.
+title: 11 Best Evergreen Tweet Tools in 2027
+description: Bring your best tweets back without copying them. 11 evergreen tweet tools compared on repeats, reposts, recycling, X's fees and price.
 keyword: evergreen tweets tool
 kind: list
-published: 2026-12-30
 updated: 2026-12-30
-cover: The logos of five X tools drawn as blocks, Xcalibruh and Capybaroar among them
+cover: The logos of Xcalibruh, Capybaroar, Hypefury, Tweet Hunter and MeetEdgar, each on a block
 math: 13 x $0.200 = $2.60
 ---
 
@@ -13,7 +12,7 @@ Think about the best tweet you wrote last year. How many of your followers have 
 
 Very few, probably. Some were asleep, some weren't following you yet, and the rest were looking at a video of a raccoon. The tweet is still true and still useful. It's just buried.
 
-Evergreen tweet tools dig it back up on a schedule. You choose the posts worth repeating, and they come around again while you work on new ones. Below are 8 that can do it, each in its own way, with prices taken from their sites on December 30, 2026.
+Evergreen tweet tools dig it back up on a schedule. You choose the posts worth repeating, and they come around again while you work on new ones. Below are 11 that can do it, each in its own way, with prices taken from their sites on December 30, 2026.
 
 ## What is an evergreen tweet?
 
@@ -21,7 +20,7 @@ It's a tweet that doesn't go stale. "Our sale ends Friday" is dead by Saturday. 
 
 An evergreen tweet tool takes posts like the second one and sends them out again for you. But tools mean different things by that, so here are the words you'll run into:
 
-- **Evergreen posts** go out again as posts, on a repeat you choose or in empty queue slots.
+- **Evergreen posts** go out again as posts, on a repeat you choose, in empty queue slots or from a library sorted by topic.
 - **Recycling** is another name for much the same idea.
 - **Automatic reposts** usually share the original post again, as the repost button does. People see the old post with its old date and its likes.
 - **Auto-plugs** aren't evergreen at all. They add a follow-up under a post that's doing well right now.
@@ -36,11 +35,11 @@ The word "evergreen" on a pricing page doesn't tell you much. I'd look closer at
 - **Picking posts yourself.** Your best posts deserve a second life. The joke about last week's weather doesn't.
 - **Finding the winners.** Analytics in the same tool save you from scrolling back through a year of tweets.
 - **The plan it starts on.** Some tools include this from the first plan, and others save it for a higher one.
-- **X's fees.** X charges apps $0.015 a post, or $0.200 with a link, so every repeat counts. If one link post goes out weekly for a quarter, that's 13 posts and $2.60. Most tools here pay that for you.
+- **X's fees.** X charges apps $0.015 a post, or $0.200 with a link, so every repeat counts. If one link post goes out weekly for a quarter, that's 13 posts and $2.60. Most tools here pay that for you, and I'll point out the ones that don't.
 
 There's one more thing to know. X doesn't love identical posts, and it can refuse a copy that comes too soon after the last one. Longer gaps help. So does changing the wording now and then.
 
-## 8 best evergreen tweet tools in 2027
+## 11 best evergreen tweet tools in 2027
 
 A quick look at all of them first:
 
@@ -49,8 +48,11 @@ xcalibruh | Choosing exactly how often a tweet returns
 capybaroar | Evergreen posts on X and other networks
 hypefury | Filling empty slots by itself
 tweethunter | Evergreen posts plus new ideas
+meetedgar | A sorted library that posts from itself
+socialbee | Recycling a balanced mix of topics
 publer | Post recycling for less
-postiz | Automatic reposts with open source code
+recurpost | Recurring libraries for text tweets
+postiz | Repeated posts with open source code
 circleboom | Reposts after an account cleanup
 typefully | Automatic reposts for thread writers
 ```
@@ -211,7 +213,76 @@ Overall, Tweet Hunter is a good match for people still building their pile of wi
 ```pricing tweethunter
 ```
 
-### 5. Publer
+### 5. MeetEdgar
+
+```tool meetedgar
+best: People with dozens of good posts who want them sorted by topic
+like: Categories and weekly slots decide what gets reshared and when
+```
+
+Picture a filing cabinet that posts. You drop each tweet into a category, such as tips, stories or offers, and give every category its own slots in the week. When Tuesday's tip slot arrives, MeetEdgar takes something from the tips drawer.
+
+That's a different idea from Xcalibruh's. There, one tweet has its own gap. Here the category has the timetable, and the more you put in a drawer, the longer it takes for the same post to come up again.
+
+It covers text, pictures, video and links on X, and you can connect several X accounts. Scheduled posts are unlimited on both plans. I didn't see threads mentioned, so ask about those if your best work has more than one part.
+
+#### Main features
+
+- 5 accounts and 4 categories (Eddie)
+- 25 accounts and as many categories as you want (Edgar)
+- Room for 20 team members (both plans)
+
+#### Pros
+
+- You set up the week once, and a well-filled library can feed it for months.
+- The trial is 30 days, so you'll get to watch your categories go around a few times.
+
+#### Cons
+
+- Four categories fill up quickly on Eddie, and the next plan is $499 for a year.
+- Your card is charged when the trial ends, so put a note in your calendar. Xcalibruh's trial doesn't ask for a card.
+- To give a single tweet its own schedule, Xcalibruh is more direct.
+
+Overall, MeetEdgar is a proper evergreen tool, and a very good one if you think in topics. Bring a big pile of posts, because an empty library has nothing to say.
+
+```pricing meetedgar
+```
+
+### 6. SocialBee
+
+```tool socialbee
+best: Small businesses that want a steady mix of tips, offers and stories
+like: Ten content categories come with the first plan
+```
+
+Three sales posts in a row can empty a room. SocialBee has you sort posts into categories, which makes a pile-up like that easier to spot, and it can recycle the older ones as you go.
+
+On paper it looks a lot like MeetEdgar. The first plan has 10 categories where Eddie has 4, and you can pay by the month, at $29. MeetEdgar answers with unlimited categories on its bigger plan and far more seats.
+
+Two things to know for X. A help article says SocialBee can't create multi-post threads, which rules out recycling your long ones. And CSV upload waits for the Accelerate plan, so on Bootstrap you'd be adding that archive of old tweets by hand.
+
+#### Main features
+
+- 5 profiles, 10 categories and 3 months of analytics (Bootstrap)
+- 10 profiles, CSV upload and post approval (Accelerate)
+- 25 profiles in 5 workspaces (Pro)
+
+#### Pros
+
+- With posts sorted by kind, you'll notice when offers start to crowd out the useful stuff.
+- You can try the full Pro plan for 14 days without entering a card.
+
+#### Cons
+
+- Threads aren't part of it. Xcalibruh repeats threads of up to 25 parts.
+- Bootstrap has a single user. For the same $29, Capybaroar has seats for 3 people and evergreen posts too.
+
+Overall, SocialBee is a tidy way to keep short evergreen tweets going next to your other networks. Thread writers should look further up.
+
+```pricing socialbee
+```
+
+### 7. Publer
 
 ```tool publer
 best: Recycling posts across networks on a small budget
@@ -245,14 +316,48 @@ Overall, Publer is the budget choice for repeating good posts. Put your real num
 ```pricing publer
 ```
 
-### 6. Postiz
+### 8. RecurPost
+
+```tool recurpost
+best: Freelancers who repeat plain text tweets for a few accounts
+like: Recurring libraries start at $9 a month
+```
+
+The name tells you what it does. You fill a library with posts, and RecurPost keeps them coming back.
+
+Before you fall for the $9, look at your tweets. Do they have links? RecurPost charges $0.20 whenever an X post has a link in it, and the money comes from a wallet you top up in advance. One of those is nothing. A library full of blog links, going around all year, is a second subscription that nobody warned you about. (Well, now somebody has.)
+
+Without links, it's a fair deal. Threads are supported, and there's a daily limit of 10 posts per account on Starter, which is far more than an evergreen plan should ever need.
+
+#### Main features
+
+- 2 accounts, 10 posts a day on each (Starter)
+- 5 accounts and a Chrome extension (Personal)
+- 20 accounts, 3 users and approvals (Agency)
+
+#### Pros
+
+- It's a cheap way to test whether repeating posts does anything for you.
+- Threads can go out too, which MeetEdgar and SocialBee don't promise.
+
+#### Cons
+
+- You pay extra each time a link comes around. Xcalibruh and Capybaroar have X's fees in the price, links too.
+- One user is all you get on Starter and Personal, so a helper means the $79 plan.
+
+Overall, RecurPost is a bargain for evergreen tweets without links. If yours send people to your site, work out the wallet before you sign up.
+
+```pricing recurpost
+```
+
+### 9. Postiz
 
 ```tool postiz
 best: People who like open source and want posts shared again by themselves
-like: Automatic reposts are on every plan, next to an API
+like: Repeated posts are on every plan, next to an API
 ```
 
-With Postiz, the feature to look for is automatic reposts. It's part of every plan, and so are the API and command line tool.
+With Postiz, the feature to look for is repeated posts. It's part of every plan, and so are the API and command line tool. There's also a plug that can repost something by itself once it passes a number of likes you set.
 
 That second bit opens a door for the handy ones among you. If the built-in repeat isn't quite how you'd do it, you could write a small script that sends your old posts back on your own terms. Xcalibruh and Capybaroar have APIs too, but Postiz also lets you change the tool itself.
 
@@ -260,7 +365,7 @@ Self-hosting costs nothing in fees to Postiz, but X charges your developer app f
 
 #### Main features
 
-- Automatic reposts, threads and CSV upload on 5 channels (Standard)
+- Repeated posts, threads and CSV upload on 5 channels (Standard)
 - API, MCP and command line tool (Standard)
 - 10 channels with members and approvals (Team)
 
@@ -272,7 +377,7 @@ Self-hosting costs nothing in fees to Postiz, but X charges your developer app f
 
 #### Cons
 
-- If you don't write scripts, you get less say over timing than with Xcalibruh's six gaps.
+- I couldn't see which gaps you can choose for a repeat, so check that in the 7-day trial. Xcalibruh lists all six of its own.
 - Working with someone else takes the $39 plan. On Xcalibruh and Capybaroar, the $29 plan is for up to 3 people.
 
 Overall, Postiz suits tinkerers. If you'd like to flip a switch on a tweet and move on, it's more tool than the task needs.
@@ -280,7 +385,7 @@ Overall, Postiz suits tinkerers. If you'd like to flip a switch on a tweet and m
 ```pricing postiz
 ```
 
-### 7. Circleboom
+### 10. Circleboom
 
 ```tool circleboom
 best: Sorting old tweets into "delete" and "share again"
@@ -315,7 +420,7 @@ Overall, Circleboom is right for an old account with a messy past. Clean first, 
 ```pricing circleboom
 ```
 
-### 8. Typefully
+### 11. Typefully
 
 ```tool typefully
 best: Writers who put real effort into a few posts and want them seen
@@ -373,6 +478,8 @@ Here's where I'd send you:
 - **You worry about empty days:** Hypefury
 - **You don't have many winners yet:** Tweet Hunter
 - **You have one or two accounts and a tight budget:** Publer Business
+- **You think in topics and have a big archive:** MeetEdgar, or SocialBee for a smaller start
+- **Your evergreen tweets have no links:** RecurPost
 - **You like building your own system:** Postiz
 - **Your archive needs a sweep first:** Circleboom
 - **You publish a few careful threads:** Typefully
@@ -389,7 +496,7 @@ line: Connect X, publish a post worth repeating and choose how often it comes ba
 
 ### What is the best evergreen tweet tool?
 
-Xcalibruh is the best fit if X is your main channel, because you choose a gap of 1 to 26 weeks for each post and X's fees are included. If you post on other networks too, Capybaroar has evergreen posts on every plan. Hypefury is a good choice for filling empty queue slots.
+Xcalibruh is the best fit if X is your main channel, because you choose a gap of 1 to 26 weeks for each post and X's fees are included. If you post on other networks too, Capybaroar has evergreen posts on every plan. Hypefury is a good choice for filling empty queue slots, and MeetEdgar for a library sorted by topic.
 
 ### Is it OK to post the same tweet again?
 
@@ -401,11 +508,11 @@ Every 8 to 12 weeks is a comfortable place to start for tips and how-to posts. A
 
 ### What's the difference between an evergreen tweet and a retweet?
 
-An evergreen tweet goes out as a new post, so it starts with no likes and a fresh date. A retweet of your own post shows the original, along with the likes it already has. Hypefury does both on X.
+An evergreen tweet goes out as a new post, so it starts with no likes and a fresh date. A retweet of your own post shows the original, along with the likes it already has. Hypefury and Tweet Hunter do both on X.
 
 ### Can I run evergreen tweets for free?
 
-I didn't find a free plan among these tools that lists evergreen posts. The trials of Xcalibruh and Capybaroar last 14 days without a card, which is long enough to pick your posts and set them up. You can always repost by hand for nothing, if you remember to.
+I didn't find a free plan among these tools that lists evergreen posts. The trials of Xcalibruh and Capybaroar last 14 days without a card, which is long enough to pick your posts and set them up. MeetEdgar gives you 30 days, but it charges you when they're over. You can always repost by hand for nothing, if you remember to.
 
 ### Can threads be evergreen too?
 
